@@ -3,4 +3,10 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
-/src/DD9015_supplier.step
+/hardware/scripts/DD9015_supplier.step
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz
+_tmp_*.xml

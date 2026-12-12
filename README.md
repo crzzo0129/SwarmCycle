@@ -1,50 +1,133 @@
-# GyroRoll CAD · R1B
+# SwarmCycle
 
-GyroRoll 双飞轮独轮机器人的 CAD 与机械采购清单。R1B 采用两只 Ø100 mm、通孔 Ø8 mm 的三辐条惯性轮。MAD M6C12 经同步带驱动双飞轮，SteadyWin DD9015-1 驱动滚动轮。
+**SwarmCycle: Reconfigurable Locomotion with Collectives of Balancing Unicycles**
 
-## R1B 磁吸平肩半球版
+SwarmCycle 是一套基于极简双电机自平衡独轮模块（**R1B 齐平顶四向磁吸版**）的可重构多机器人集群研究平台。单机自身开环不稳定、欠驱动且受圆冠胎非完整纯滚动约束；通过腰部**四向非对称电磁对接接口**（左右刚性 V 槽 + 前刚性母棱台 / 后置 `±30°` 被动偏航铰链公棱台），同构模块可在运动中动态耦合与拓扑重构，涌现出单机不具备的**零飞轮静稳定驻留、零速原地差速转向、窄通道多节铰接穿行、外链解耦无搓地转弯（Break-1-Keep-1）以及免改装共享重载搬运**等多种运动模态。
 
-最新版采用四向电磁连接，后磁头可绕竖轴摆动。Ø154 mm 正半球直接落在水平肩面上，双飞轮以 20T → 40T、2∶1 同步驱动。
+![SwarmCycle R1B MuJoCo 三视图](simulation/mujoco/preview.png)
 
-![R1B 磁吸平肩半球版](cad/magnetic/preview.png)
+---
 
-[离线三维预览](cad/magnetic/index.html) · [总装 STEP](cad/magnetic/GyroRoll_R1B_magnetic_dome.step) · [打印件清单](cad/magnetic/print_fit_check/parts.tsv) · [设计说明](cad/magnetic/README.md)
+## 项目目录结构
 
-## R1B 齐平机身与中央车钩版
+项目按功能划分为六大顶层模块：
 
-![R1B 齐平机身](cad/preview.png)
-
-齐平机身的承力框、储物箱和顶平台共用 **180 × 154 mm** 外廓，储物通行净尺寸 **170 × 128 × 106 mm**。电子舱有可拆式检修板。
-
-支架和外壳改用 3D 打印方案后，单机空载估算 **4.69 kg**，含 225 g 电池。打印件净质量约 **1.09 kg**。按 PETG **1.27 g/cm³**、承力件 **85% 有效实料**、薄壁件实心估算。三维页面可调整耗材密度和实料比例。[机身与质量说明](cad/body-print.md) · [逐件质量与质心](cad/mass_properties.json)
-
-## CAD 与采购
-
-| 文件 | 用途 |
-|---|---|
-| [单机三维预览](cad/index.html) | 下载仓库后在浏览器中打开，可查看零件、传动、爆炸图和质心 |
-| [总装 STEP](cad/GyroRoll_stock_inertia_R1B.step) | 毫米制总装，含零件名称 |
-| [单片飞轮 STEP](cad/GyroRoll_R1B_flywheel_D100_bore8_envelope.step) | 三辐条轮盘、轮毂及螺钉的试装模型 |
-| [外壳与舱体试装件](cad/print_fit_check/parts.tsv) | 清单和同目录的 11 个 STL |
-| [机械 BOM（Excel）](bom/GyroRoll_机械采购BOM_R1B.xlsx) · [CSV](bom/mechanical-bom-r1b.csv) | 单台用量、采购入口、规格与试装条件 |
-| [飞轮采购与规格说明](bom/flywheel-sourcing.md) | 商品规格、参考照片及验收项目 |
-| [电磁铁选型与采购说明](bom/electromagnet-sourcing.md) | 四向电磁铁淘宝/京东选型、驱动与验收项目 |
-
-飞轮盘厚、轮毂宽度、辐宽和小孔尺寸以样件复核为准。滚动轮用 Ø175 × 50 mm 模型占位。承力打印件需要验证刚度、层间强度及轴承座保持方式。
-
-## 四机连接
-
-同排主轮距 340 mm，直行排距 450 mm。两排由中央 H 铰接，刚性货架通过前转盘与后转盘滑块支承。交互模型支持单机收纳、四机折转及隐藏货架。[交互模型](cad/coupling/index.html) · [四机总装 STEP](cad/coupling/GyroRoll_R1B_connection_four.step) · [连接件说明](cad/coupling/README.md)
-
-## 重建
-
-使用 Python 3.12。在 [SteadyWin DD9015 官方页面](https://steadywin.cn/en/h-pd-172.html) 下载电机 STEP，放到 `src/DD9015_supplier.step`。
-
-```sh
-python -m pip install -r requirements.txt
-python src/build.py
-python src/coupling/build_connections.py
-python src/magnetic/build_magnetic.py
+```text
+SwarmCycle/
+├── hardware/                    # 硬件工程：参数化 CAD、SolidWorks 原生工程、BOM 与离线 3D 演示
+│   ├── cad/                     # 主线 R1B 齐平顶四向磁吸版 STEP、1×2/2×2 跨桥、打印件 STL 与 3D 预览
+│   ├── solidworks/              # SolidWorks 2025 原生特征树工程（64 零件 + 9 子装配体 + 爆炸视图）
+│   ├── bom/                     # 机械与电控完整采购 BOM（Excel / CSV）及选型接线说明
+│   ├── demos/                   # 离线 3D 交互拓扑演示（4 机十场景、货运全方案、16 机 Zipper 网络）
+│   ├── scripts/                 # OpenCascade 参数化建模、SolidWorks COM 自动化与预览页生成脚本
+│   └── legacy/                  # 早期硬件迭代归档（初版齐平机身、中央 H 车钩、Ø154 半球拱顶版）
+├── simulation/                  # 动力学建模与高保真 MuJoCo 物理仿真
+│   ├── dynamics/                # 基于 CAD 精确提取的 3×3 惯量张量与拉格朗日线性化动力学模型
+│   ├── mujoco/                  # 单机 (swarmcycle_r1b.xml) 与多机编队 (swarms/*.xml) MJCF 及渲染图
+│   └── scripts/                 # MJCF 自动生成、多机拓扑拼装、交叉校验与爆炸渲染脚本
+├── control/                     # 统一构型感知模型控制与强化学习
+│   ├── swarmcycle_controllers.py # 全构型共享 CARE LQR + 临界压弯速度调速 + 形态降维控制器
+│   ├── eval_and_render_all_ctrl.py # 6 构型 8 指令标准评测与全真机 CAD 视频渲染
+│   └── rl/                      # Gymnasium 多机环境 (SwarmCycleEnv)、PPO 训练与基线对比脚本
+├── experiments/                 # 仿真评测基准数据 (.json)、训练轨迹 (.npz) 与高清评测视频 (.mp4)
+├── paper/                       # 学术论文与实验绘图脚本
+│   ├── swarmcycles/             # RSS 2027 论文 LaTeX 源码与图表（独立绑定 Overleaf Git 同步）
+│   ├── scripts/                 # 论文基准测试、图表自动生成与 Overleaf 打包检查脚本
+│   └── archive/                 # 历史版本论文归档
+└── docs/                        # 技术报告与离线展示发布包
+    ├── system_report.md         # 总体硬件收敛、拓扑机构学与四机黄金最小集场景报告
+    ├── dynamics_modeling.md     # 精确刚体惯量提取与非线性/线性化动力学推导报告
+    ├── control_and_turning.md   # 统一模型控制与多构型形态计算定量评估报告
+    ├── pack_report.py           # 离线交互报告展示包一键构建脚本
+    └── release/                 # 打包完成的离线交互 3D 展示与 STEP 压缩包
 ```
 
-齐平版单机输出位于 `cad/`，中央车钩版输出位于 `cad/coupling/`，磁吸平肩半球版输出位于 `cad/magnetic/`。[第三方资料与来源](THIRD_PARTY.md)
+---
+
+## 核心模块导航
+
+### 1. 硬件 CAD、SolidWorks 与采购清单 (`hardware/`)
+
+单机收敛构型采用 **SteadyWin DD9015-1**（3∶1 同步带驱动 Ø175×50 圆冠橡胶轮）与 **MAD M6C12 150KV**（2∶1 同步带同向驱动双 Ø100 惯性飞轮），顶部为 `Z = 400 mm` 齐平承力甲板（含 `144 × 118 × 2.5 mm` 载荷沉槽），腰部布置 `Z = 295 mm`、对接晶格距 `U = 320 mm` 的四向 24 V 电磁铁与公母同构抗剪止口，整机质量 **5.50 kg**。
+
+| 资产 / 文档 | 路径 | 说明 |
+|---|---|---|
+| **单机离线三维拆解预览** | [`hardware/cad/index.html`](hardware/cad/index.html) | 浏览器离线查看 170 零件、传动、爆炸图与质心 |
+| **单机总装 STEP** | [`hardware/cad/SwarmCycle_R1B_magnetic_flat.step`](hardware/cad/SwarmCycle_R1B_magnetic_flat.step) | 毫米制精确总装，带中文零件分层命名 |
+| **1×2 / 2×2 跨桥与转盘** | [`bridge_1x2_viewer.html`](hardware/cad/bridge_1x2_viewer.html) · [`spmt_bridge_viewer.html`](hardware/cad/spmt_bridge_viewer.html) | 425 mm 超薄跨桥、平面推力转盘与 5 mm 弹性垫 |
+| **SolidWorks 2025 原生工程** | [`hardware/solidworks/README.md`](hardware/solidworks/README.md) | 100% 原生草图特征树总装 [`SwarmCycle_R1B_MagneticFlat.SLDASM`](hardware/solidworks/SwarmCycle_R1B_MagneticFlat.SLDASM) |
+| **机械采购 BOM** | [`SwarmCycle_机械采购BOM_R1B.xlsx`](hardware/bom/SwarmCycle_机械采购BOM_R1B.xlsx) · [`CSV`](hardware/bom/mechanical-bom-r1b.csv) | 含 [四向电磁铁选型](hardware/bom/electromagnet-sourcing.md) 与 [成品飞轮说明](hardware/bom/flywheel-sourcing.md) |
+| **电控与配电采购 BOM** | [`SwarmCycle_电控采购BOM_R1B.xlsx`](hardware/bom/SwarmCycle_电控采购BOM_R1B.xlsx) · [`CSV`](hardware/bom/electrical-bom-r1b.csv) | 含 [供电配电、FOC 驱动选型与防烧检查清单](hardware/bom/electronics-sourcing.md) |
+
+### 2. 离线 3D 拓扑与场景交互演示 (`hardware/demos/` & `docs/release/`)
+
+- [`hardware/demos/four_robot_demo/index.html`](hardware/demos/four_robot_demo/index.html) — **4 机黄金最小集 10 场景全演示**（四幕性能剧本 + 连续任务动态重组）
+- [`hardware/demos/swarm_demo/index.html`](hardware/demos/swarm_demo/index.html) — 基础拼接拓扑与大件货运全方案 3D 交互仿真（含 SPMT 3A/3B/3C/3D）
+- [`hardware/demos/zipper_demo/index.html`](hardware/demos/zipper_demo/index.html) — 16 机 Zipper 拉链链条与双链动态网络非完整纯滚动仿真
+- [`hardware/cad/cargo_support_verify/index.html`](hardware/cad/cargo_support_verify/index.html) — 地坪起伏偏载与 5 mm 弹性垫实时力学求解面板
+- [`docs/release/SwarmCycle_R1B_Report_Package.zip`](docs/release/SwarmCycle_R1B_Report_Package.zip) — 完整离线汇报展示压缩包（解压双击 `index.html` 即可浏览）
+
+### 3. 动力学建模、MuJoCo 仿真与多构型控制 (`simulation/` & `control/`)
+
+- **解析动力学与惯量提取**：[`docs/dynamics_modeling.md`](docs/dynamics_modeling.md)（对应 [`simulation/dynamics/`](simulation/dynamics/)）
+- **高保真 MuJoCo 物理模型**：[`simulation/mujoco/README.md`](simulation/mujoco/README.md)（单机 7 刚体 + 同步带约束 + 凸包圆冠胎碰撞网格，惯量误差 `< 1.4e-7 kg·m²`）
+- **统一构型感知模型控制与评测**：[`docs/control_and_turning.md`](docs/control_and_turning.md)（基于同一套 CARE LQR 框架覆盖 `single`、`side_1x2/1x3`、`snake_3x1/4x1`、`t_shape_3p1`、`grid_2x2`，全真机 CAD 渲染视频位于 [`experiments/videos_ctrl/`](experiments/videos_ctrl/)）
+
+### 4. 学术论文 (`paper/`)
+
+- **RSS 2027 论文源码**：[`paper/swarmcycles/`](paper/swarmcycles/)（*SwarmCycle: Reconfigurable Locomotion with Collectives of Balancing Unicycles*）
+- **仿真基准与图表生成脚本**：[`paper/scripts/`](paper/scripts/)
+
+---
+
+## 快速运行指南
+
+环境要求：Python 3.12+，先安装依赖：
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 1. 启动 MuJoCo 交互仿真与动力学复核
+
+```bash
+# 打开单机交互式 MuJoCo 仿真界面
+python -m mujoco.viewer --mjcf=simulation/mujoco/scene.xml
+
+# 从 CAD STEP 重新提取精确惯量、求解线性化动力学并校验 MuJoCo 模型
+python simulation/dynamics/extract_inertia.py
+python simulation/dynamics/dynamics_model.py
+python simulation/scripts/build_mujoco.py
+python simulation/scripts/compose_mjcf.py
+python simulation/scripts/verify_mujoco.py
+```
+
+### 2. 运行多构型统一控制器评测
+
+```bash
+# 评估全部构型 8 指令跟踪性能并渲染全真机 CAD 视频至 experiments/videos_ctrl/
+python control/eval_and_render_all_ctrl.py
+```
+
+### 3. 重建参数化 CAD、离线 3D 演示与汇报展示包
+
+如需从零重建初始驱动几何，可从 [SteadyWin DD9015 官方页面](https://steadywin.cn/en/h-pd-172.html) 下载电机 STEP 置于 `hardware/scripts/DD9015_supplier.step`（若未放置，主线构建脚本会自动从现有总装 STEP 提取该电机实体）：
+
+```bash
+# 重建主线齐平顶四向磁吸单机 CAD 及 1×2 / 2×2 跨桥
+python hardware/scripts/magnetic_flat/build_magnetic_flat.py
+python hardware/scripts/magnetic_flat/build_1x2_bridge.py
+python hardware/scripts/magnetic_flat/build_bridge_viewer.py
+
+# 重建离线 3D 交互拓扑演示页并打包 docs/release/SwarmCycle_R1B_Report_Package.zip
+python hardware/scripts/demos/four_robot_demo/build_demo.py
+python hardware/scripts/demos/swarm_demo/build_demo.py
+python hardware/scripts/demos/zipper_demo/build_demo.py
+python docs/pack_report.py
+```
+
+---
+
+## 开源许可与第三方资料
+
+详见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。

@@ -1,0 +1,948 @@
+{
+  "mujoco": "4.1.0",
+  "inertia_sha256": "8908c4098aeaea84a603f1143cc1702cd05203d5e44a719750d4e9fdbcb2cb98",
+  "inventory": {
+    "instances": 310,
+    "part_codes": 136,
+    "groups": {
+      "A01": 15,
+      "A02": 27,
+      "A03D": 87,
+      "A04": 8,
+      "A05D": 35,
+      "A06D": 69,
+      "A07": 9,
+      "A08": 42,
+      "A09": 18
+    },
+    "massless_references": 3,
+    "source_files_checked": true,
+    "visual_meshes": 27,
+    "xml_files": 18
+  },
+  "topologies": {
+    "single": {
+      "robots": 1,
+      "welds": 0,
+      "fast_vs_visual_max_delta": 0.0
+    },
+    "side_1x2": {
+      "robots": 2,
+      "welds": 1,
+      "fast_vs_visual_max_delta": 0.0,
+      "collision": {
+        "offsets_mm": [
+          0,
+          4,
+          190
+        ],
+        "contact_counts": [
+          0,
+          4,
+          86
+        ]
+      },
+      "dock_load": {
+        "force_N": [
+          1.0000112995744401,
+          -2.0000000015732784,
+          2.9999512741907597
+        ],
+        "target_N": [
+          1.0,
+          -2.0,
+          3.0
+        ],
+        "moment_Nm": [
+          0.1800039290862525,
+          -0.0799964668865448,
+          0.14000029537755085
+        ],
+        "target_Nm": [
+          0.18,
+          -0.08,
+          0.14
+        ],
+        "released_zero": true
+      }
+    },
+    "side_1x3": {
+      "robots": 3,
+      "welds": 2,
+      "fast_vs_visual_max_delta": 0.0
+    },
+    "snake_2x1": {
+      "robots": 2,
+      "welds": 1,
+      "fast_vs_visual_max_delta": 0.0,
+      "collision": {
+        "offsets_mm": [
+          0,
+          4,
+          190
+        ],
+        "contact_counts": [
+          0,
+          4,
+          101
+        ]
+      },
+      "dock_load": {
+        "force_N": [
+          1.0006359343804758,
+          -2.0012884701513087,
+          3.001378203642125
+        ],
+        "target_N": [
+          1.0,
+          -2.0,
+          3.0
+        ],
+        "moment_Nm": [
+          0.18021000897244321,
+          -0.0798755924168586,
+          0.13976581855533132
+        ],
+        "target_Nm": [
+          0.18,
+          -0.08,
+          0.14
+        ],
+        "released_zero": true
+      }
+    },
+    "snake_3x1": {
+      "robots": 3,
+      "welds": 2,
+      "fast_vs_visual_max_delta": 0.0
+    },
+    "snake_4x1": {
+      "robots": 4,
+      "welds": 3,
+      "fast_vs_visual_max_delta": 0.0
+    },
+    "t_shape_3p1": {
+      "robots": 4,
+      "welds": 3,
+      "fast_vs_visual_max_delta": 0.0
+    },
+    "grid_2x2": {
+      "robots": 4,
+      "welds": 4,
+      "fast_vs_visual_max_delta": 0.0
+    }
+  },
+  "balance": {
+    "tilt_recovery": {
+      "topology": "single",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.0,
+        0.0
+      ],
+      "final_target": [
+        0.0,
+        0.0
+      ],
+      "final_mean": {
+        "vx": -7e-06,
+        "wz": 2e-06,
+        "roll_deg": -0.605685,
+        "pitch_deg": 0.969669
+      },
+      "peaks": {
+        "max_roll_deg": 0.958589,
+        "max_pitch_deg": 1.875343,
+        "max_weld_gap_mm": 0.0,
+        "max_head_deg": 1.22556,
+        "max_wheel_motor_rad_s": 4.183429,
+        "max_fly_motor_rad_s": 159.998077,
+        "max_wheel_Nm": 0.415066,
+        "max_fly_Nm": 1.6
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.418204411465204
+        ],
+        "minimum_10ms": [
+          49.1184551675695
+        ],
+        "samples_below_1N": [
+          0
+        ]
+      }
+    },
+    "single": {
+      "topology": "single",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400153,
+        "wz": 0.086726,
+        "roll_deg": -0.94384,
+        "pitch_deg": 1.148693
+      },
+      "peaks": {
+        "max_roll_deg": 1.129594,
+        "max_pitch_deg": 10.198809,
+        "max_weld_gap_mm": 0.0,
+        "max_head_deg": 1.508229,
+        "max_wheel_motor_rad_s": 22.125505,
+        "max_fly_motor_rad_s": 70.37993,
+        "max_wheel_Nm": 0.175626,
+        "max_fly_Nm": 0.830861
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.41331033493663
+        ],
+        "minimum_10ms": [
+          48.387601101357845
+        ],
+        "samples_below_1N": [
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 0.086726,
+        "yaw_rate_passed": false,
+        "mean_lateral_displacement_m": 0.5732229780792153,
+        "mean_heading_deg": 29.092732068471392
+      }
+    },
+    "side_1x2": {
+      "topology": "side_1x2",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.399979,
+        "wz": -5e-06,
+        "roll_deg": 0.00011,
+        "pitch_deg": 1.128568
+      },
+      "peaks": {
+        "max_roll_deg": 0.002284,
+        "max_pitch_deg": 10.996661,
+        "max_weld_gap_mm": 0.000457,
+        "max_head_deg": 0.00895,
+        "max_wheel_motor_rad_s": 24.060954,
+        "max_fly_motor_rad_s": 0.044794,
+        "max_wheel_Nm": 0.188374,
+        "max_fly_Nm": 0.0,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 0.011216,
+        "max_compression_N": 0.069103,
+        "max_shear_N": 6.609917,
+        "max_bend_Nm": 0.008276,
+        "max_twist_Nm": 0.127372
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.8968082914933,
+          48.9457913660174
+        ],
+        "minimum_10ms": [
+          47.70425399934389,
+          47.2960050708426
+        ],
+        "samples_below_1N": [
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": -5e-06,
+        "yaw_rate_passed": true,
+        "mean_lateral_displacement_m": -0.00012441230909802925,
+        "mean_heading_deg": -0.001980105541732332
+      }
+    },
+    "side_1x3": {
+      "topology": "side_1x3",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.399992,
+        "wz": -8e-06,
+        "roll_deg": 9.9e-05,
+        "pitch_deg": 1.132142
+      },
+      "peaks": {
+        "max_roll_deg": 0.00141,
+        "max_pitch_deg": 10.996189,
+        "max_weld_gap_mm": 0.002104,
+        "max_head_deg": 0.008798,
+        "max_wheel_motor_rad_s": 24.066682,
+        "max_fly_motor_rad_s": 0.043079,
+        "max_wheel_Nm": 0.187977,
+        "max_fly_Nm": 0.0,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 7.787046,
+        "max_compression_N": 7.579622,
+        "max_shear_N": 15.979685,
+        "max_bend_Nm": 0.101196,
+        "max_twist_Nm": 0.281962
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.90548371007715,
+          49.11737300348397,
+          49.2327178124967
+        ],
+        "minimum_10ms": [
+          44.74289935731319,
+          36.37778855267141,
+          43.37727554104334
+        ],
+        "samples_below_1N": [
+          0,
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": -8e-06,
+        "yaw_rate_passed": true,
+        "mean_lateral_displacement_m": -0.00016644852253637206,
+        "mean_heading_deg": -0.003325137057790234
+      }
+    },
+    "snake_2x1": {
+      "topology": "snake_2x1",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400043,
+        "wz": 0.080957,
+        "roll_deg": -0.919013,
+        "pitch_deg": 0.005986
+      },
+      "peaks": {
+        "max_roll_deg": 0.958355,
+        "max_pitch_deg": 0.019454,
+        "max_weld_gap_mm": 0.025093,
+        "max_head_deg": 3.795483,
+        "max_wheel_motor_rad_s": 16.321593,
+        "max_fly_motor_rad_s": 61.364504,
+        "max_wheel_Nm": 0.298667,
+        "max_fly_Nm": 0.830861,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 0.260706,
+        "max_compression_N": 0.001544,
+        "max_shear_N": 12.392764,
+        "max_bend_Nm": 0.078841,
+        "max_twist_Nm": 0.469014
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          48.71568843811364,
+          50.11996455891452
+        ],
+        "minimum_10ms": [
+          37.03052162303471,
+          49.128802742834026
+        ],
+        "samples_below_1N": [
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 0.080957,
+        "yaw_rate_passed": false,
+        "mean_lateral_displacement_m": 0.329874577381086,
+        "mean_heading_deg": 19.874804117274955
+      }
+    },
+    "snake_3x1": {
+      "topology": "snake_3x1",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400029,
+        "wz": 0.089928,
+        "roll_deg": -0.982757,
+        "pitch_deg": 0.006132
+      },
+      "peaks": {
+        "max_roll_deg": 1.00132,
+        "max_pitch_deg": 0.05401,
+        "max_weld_gap_mm": 0.007772,
+        "max_head_deg": 4.143937,
+        "max_wheel_motor_rad_s": 16.344514,
+        "max_fly_motor_rad_s": 61.365347,
+        "max_wheel_Nm": 0.297488,
+        "max_fly_Nm": 0.830861,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 2.376498,
+        "max_compression_N": 2.081642,
+        "max_shear_N": 10.784441,
+        "max_bend_Nm": 0.516754,
+        "max_twist_Nm": 0.435799
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.57594673344463,
+          48.044504697589176,
+          50.6343307578998
+        ],
+        "minimum_10ms": [
+          39.56516605894512,
+          46.04795233773184,
+          48.784540974832915
+        ],
+        "samples_below_1N": [
+          0,
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 0.089928,
+        "yaw_rate_passed": false,
+        "mean_lateral_displacement_m": 0.3827367045012839,
+        "mean_heading_deg": 23.08969359318467
+      }
+    },
+    "snake_4x1": {
+      "topology": "snake_4x1",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400051,
+        "wz": 0.078265,
+        "roll_deg": -0.92203,
+        "pitch_deg": 0.006
+      },
+      "peaks": {
+        "max_roll_deg": 0.970165,
+        "max_pitch_deg": 0.01567,
+        "max_weld_gap_mm": 0.025505,
+        "max_head_deg": 3.892354,
+        "max_wheel_motor_rad_s": 16.340916,
+        "max_fly_motor_rad_s": 61.37506,
+        "max_wheel_Nm": 0.298136,
+        "max_fly_Nm": 0.830861,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 2.320494,
+        "max_compression_N": 2.426215,
+        "max_shear_N": 12.801066,
+        "max_bend_Nm": 0.160353,
+        "max_twist_Nm": 0.567004
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          48.97630488355434,
+          49.84300875891422,
+          48.49425988283635,
+          50.36472395757694
+        ],
+        "minimum_10ms": [
+          36.90410852427006,
+          47.31333520333995,
+          37.60892445818013,
+          48.62303357640215
+        ],
+        "samples_below_1N": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 0.078265,
+        "yaw_rate_passed": false,
+        "mean_lateral_displacement_m": 0.2791129688083052,
+        "mean_heading_deg": 17.893331251126977
+      }
+    },
+    "t_shape_3p1": {
+      "topology": "t_shape_3p1",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400165,
+        "wz": 3e-05,
+        "roll_deg": 0.003748,
+        "pitch_deg": -0.023833
+      },
+      "peaks": {
+        "max_roll_deg": 0.023807,
+        "max_pitch_deg": 0.319745,
+        "max_weld_gap_mm": 0.006785,
+        "max_head_deg": 0.035183,
+        "max_wheel_motor_rad_s": 16.692668,
+        "max_fly_motor_rad_s": 0.043436,
+        "max_wheel_Nm": 0.312897,
+        "max_fly_Nm": 0.0,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 7.054992,
+        "max_compression_N": 11.728204,
+        "max_shear_N": 21.036385,
+        "max_bend_Nm": 2.854748,
+        "max_twist_Nm": 2.871101
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          52.57457187433045,
+          42.63068113321273,
+          51.628141754132464,
+          50.8493818766711
+        ],
+        "minimum_10ms": [
+          45.82733103831661,
+          30.061928582871975,
+          44.277512329508994,
+          49.746461862958455
+        ],
+        "samples_below_1N": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 3e-05,
+        "yaw_rate_passed": true,
+        "mean_lateral_displacement_m": -5.615620867220803e-06,
+        "mean_heading_deg": 0.0021339094458604118
+      }
+    },
+    "grid_2x2": {
+      "topology": "grid_2x2",
+      "config": "rev_b",
+      "measurements": null,
+      "mass_per_module_kg": 5.0375805,
+      "time_s": 6.0,
+      "fallen": false,
+      "command": [
+        0.4,
+        0.0
+      ],
+      "final_target": [
+        0.4,
+        0.0
+      ],
+      "final_mean": {
+        "vx": 0.400025,
+        "wz": 2e-06,
+        "roll_deg": 8.5e-05,
+        "pitch_deg": -0.000433
+      },
+      "peaks": {
+        "max_roll_deg": 0.000759,
+        "max_pitch_deg": 0.049052,
+        "max_weld_gap_mm": 0.010609,
+        "max_head_deg": 0.002889,
+        "max_wheel_motor_rad_s": 16.415401,
+        "max_fly_motor_rad_s": 0.042258,
+        "max_wheel_Nm": 0.237695,
+        "max_fly_Nm": 0.0,
+        "max_intermodule_depth_mm": 0.0,
+        "max_tension_N": 1.30428,
+        "max_compression_N": 0.06511,
+        "max_shear_N": 9.129333,
+        "max_bend_Nm": 0.364984,
+        "max_twist_Nm": 0.159361
+      },
+      "intermodule_contact_samples": 0,
+      "normal_N": {
+        "mean_final_s": [
+          49.20726336740482,
+          48.23722380409791,
+          50.55244177890823,
+          49.676146275150465
+        ],
+        "minimum_10ms": [
+          41.1167793031768,
+          39.92931642010514,
+          49.294829499450934,
+          48.4454144026635
+        ],
+        "samples_below_1N": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "straight_tracking": {
+        "yaw_rate_limit_rad_s": 0.05,
+        "final_mean_yaw_rate_rad_s": 2e-06,
+        "yaw_rate_passed": true,
+        "mean_lateral_displacement_m": -1.8895749325578692e-06,
+        "mean_heading_deg": -2.432342408692743e-05
+      }
+    }
+  },
+  "yaw_rate_over_limit": [
+    "single",
+    "snake_2x1",
+    "snake_3x1",
+    "snake_4x1"
+  ],
+  "assembly": {
+    "mass_kg": 5.037580468962297,
+    "com_ground_mm": [
+      -1.9430606303795113,
+      -1.5322477860358175,
+      190.61976793832886
+    ],
+    "bounds_mm": [
+      [
+        -160.00000156110937,
+        -163.8000074127694,
+        2.7085678422356096e-06
+      ],
+      [
+        175.0000018526445,
+        163.8000039670503,
+        317.9999959207062
+      ]
+    ],
+    "linear": {
+      "pitch": {
+        "matrix_max_error": 2.4313884239290928e-14,
+        "pole_radius": 0.9547441626560058
+      },
+      "roll": {
+        "matrix_max_error": 2.3203661214665772e-14,
+        "pole_radius": 0.947025346661542
+      }
+    }
+  },
+  "contact": {
+    "poses": 363,
+    "roll_deg": [
+      -30,
+      30
+    ],
+    "worst": {
+      "error_mm": 0.005844821120107091,
+      "roll_deg": -29.0,
+      "sector_phase": 0.5
+    }
+  },
+  "belts": {
+    "max_position_residual_rad": {
+      "wheel_-1": 1.2166542202485253e-05,
+      "flywheel_-1": 1.2704311958877668e-05,
+      "wheel_+1": 1.216654099778225e-05,
+      "flywheel_+1": 1.2704271046382054e-05
+    }
+  },
+  "open_loop": {
+    "relative_error_limit": 0.05,
+    "sectors": 1080,
+    "sector_fractions": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+    ],
+    "roll": {
+      "linear_gain_at_200ms": 1.6697396730448077,
+      "trials": [
+        {
+          "initial_deg": 0.5,
+          "gains_at_200ms": [
+            1.6422240711628926,
+            1.6423875877788836,
+            1.6423291779217923,
+            1.6422791416916296,
+            1.6421803464431093,
+            1.6422542787436167,
+            1.6423581945101848,
+            1.6423187563419872
+          ],
+          "relative_errors": [
+            0.016478977128057237,
+            0.016381047721077957,
+            0.016416029136465227,
+            0.016445995622241694,
+            0.01650516367706789,
+            0.016460885936231517,
+            0.016398651224889593,
+            0.01642227057635748
+          ],
+          "max_relative_error": 0.01650516367706789
+        },
+        {
+          "initial_deg": 1.0,
+          "gains_at_200ms": [
+            1.68280171685534,
+            1.6829062440683316,
+            1.683027221227695,
+            1.6831188508720225,
+            1.6832001473358231,
+            1.6832555697064318,
+            1.683265853787843,
+            1.6832083833942841
+          ],
+          "relative_errors": [
+            0.007822802572998278,
+            0.007885403477006836,
+            0.007957856184046541,
+            0.008012732788948762,
+            0.008061420895911109,
+            0.008094613118329708,
+            0.008100772211017793,
+            0.008066353436350981
+          ],
+          "max_relative_error": 0.008100772211017793
+        },
+        {
+          "initial_deg": 2.0,
+          "gains_at_200ms": [
+            1.6653998516136488,
+            1.665517675870202,
+            1.6656369018110309,
+            1.6657298442219157,
+            1.6658062605242256,
+            1.6658605326706113,
+            1.6658755188104348,
+            1.665810621415938
+          ],
+          "relative_errors": [
+            0.0025991006270128514,
+            0.0025285361800782002,
+            0.0024571322703828002,
+            0.0024014694551636184,
+            0.002355704056195451,
+            0.002323200698179928,
+            0.0023142255626750208,
+            0.0023530923366664735
+          ],
+          "max_relative_error": 0.0025991006270128514
+        },
+        {
+          "initial_deg": 3.0,
+          "gains_at_200ms": [
+            1.6777812150443172,
+            1.678039693607435,
+            1.678269339772391,
+            1.6784909613107744,
+            1.6785396922516655,
+            1.6785760124551115,
+            1.6784788298879707,
+            1.6783609307433698
+          ],
+          "relative_errors": [
+            0.00481604535684621,
+            0.004970847070724593,
+            0.005108381183773991,
+            0.00524110938204414,
+            0.005270294135618636,
+            0.0052920461512364625,
+            0.005233843924440595,
+            0.005163234627372226
+          ],
+          "max_relative_error": 0.0052920461512364625
+        }
+      ]
+    },
+    "pitch": {
+      "linear_gain_at_200ms": 3.5011759109698426,
+      "trials": [
+        {
+          "initial_deg": 0.5,
+          "gains_at_200ms": [
+            3.481496850043985,
+            3.4771706002885776,
+            3.4694654739047612,
+            3.488665705572113,
+            3.5887104280585436,
+            3.551669759798184,
+            3.5180823373573737,
+            3.5011708511476765
+          ],
+          "relative_errors": [
+            0.005620700423591862,
+            0.006856356633224814,
+            0.009057081926596933,
+            0.003573143913886967,
+            0.02500146217002097,
+            0.01442196853638067,
+            0.004828785190301499,
+            1.4451779329904824e-06
+          ],
+          "max_relative_error": 0.02500146217002097
+        },
+        {
+          "initial_deg": 1.0,
+          "gains_at_200ms": [
+            3.4334956589613794,
+            3.4806985257225684,
+            3.529230465327282,
+            3.5375889407149668,
+            3.5168386779648273,
+            3.454385825245756,
+            3.454266752652732,
+            3.473385833976211
+          ],
+          "relative_errors": [
+            0.01933072022928306,
+            0.005848716479259108,
+            0.008012894830430994,
+            0.010400228572073456,
+            0.004473573277455234,
+            0.013364105921523262,
+            0.013398115236122554,
+            0.007937355248720857
+          ],
+          "max_relative_error": 0.01933072022928306
+        },
+        {
+          "initial_deg": 2.0,
+          "gains_at_200ms": [
+            3.4357971920434105,
+            3.47737018840813,
+            3.4903608721695516,
+            3.495076883212195,
+            3.4949783709568063,
+            3.4907492955959434,
+            3.48327299643807,
+            3.4675944514183894
+          ],
+          "relative_errors": [
+            0.018673360204949474,
+            0.006799350608784005,
+            0.0030889732693537564,
+            0.0017419940936238554,
+            0.0017701309990219016,
+            0.002978032420830612,
+            0.005113400465163509,
+            0.009591480235607741
+          ],
+          "max_relative_error": 0.018673360204949474
+        },
+        {
+          "initial_deg": 3.0,
+          "gains_at_200ms": [
+            3.4450932422562373,
+            3.464333123127466,
+            3.469146913223112,
+            3.4720233046651208,
+            3.4710653458061373,
+            3.4695000032218344,
+            3.4666142625225858,
+            3.4603082813058212
+          ],
+          "relative_errors": [
+            0.016018237911979205,
+            0.010522975360061526,
+            0.009148068694971201,
+            0.008326518588620768,
+            0.008600129193555572,
+            0.009047219720883404,
+            0.009871440146428712,
+            0.01167254394044448
+          ],
+          "max_relative_error": 0.016018237911979205
+        }
+      ]
+    }
+  }
+}

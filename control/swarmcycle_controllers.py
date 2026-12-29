@@ -1,4 +1,7 @@
-"""Unified Topology-Aware Model-Based Control Suite for SwarmCycle R1B (5.499 kg PETG, commit 7cc0db2).
+"""SwarmCycle control. Use make_controller(..., profile="swarmcycle") for the current assembly.
+
+The following description and constants refer to the legacy Ø175 experiments
+(5.499 kg PETG, commit 7cc0db2). The factory's legacy default preserves their replay API.
 
 All 6 topologies share ONE principled model-based control architecture:
   - Exact analytical LQR gains solved via Continuous Algebraic Riccati Equation (CARE)
@@ -37,7 +40,7 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
-from scipy.linalg import solve_continuous_are
+from scipy.linalg import expm, solve_continuous_are, solve_discrete_are
 
 ROOT = Path(__file__).resolve().parents[1]
 DYN_JSON = ROOT / "simulation" / "dynamics" / "dynamics_results.json"
@@ -54,29 +57,38 @@ G_ACC = 9.81
 V_CRIT = 0.85          # m/s toroidal zero-torque critical turning speed (5.499 kg PETG)
 
 
-def _lqr(A: np.ndarray, B: np.ndarray, Q: np.ndarray, R: np.ndarray) -> np.ndarray:
+def _lqr(A: np.ndarray, B: np.ndarray, Q: np.ndarray, R: np.ndarray, dt: float = 0.0) -> np.ndarray:
+    if dt:
+        # Exact zero-order hold, discrete cost per control sample.
+        n, m = B.shape
+        zoh = expm(dt * np.block([[A, B], [np.zeros((m, n + m))]]))
+        a, b = zoh[:n, :n], zoh[:n, n:]
+        p = solve_discrete_are(a, b, Q, R)
+        return np.linalg.solve(R + b.T @ p @ b, b.T @ p @ a)
     P = solve_continuous_are(A, B, Q, R)
     return np.linalg.solve(R, B.T @ P)
 
 
-def compute_exact_lqr_gains() -> tuple[np.ndarray, np.ndarray]:
+def compute_exact_lqr_gains(dynamics: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Compute Pitch [theta, dtheta, vx] and Roll [phi, dphi, w_fly] LQR gains from CAD model."""
-    dyn = json.loads(DYN_JSON.read_text(encoding="utf-8"))
+    dyn = json.loads(DYN_JSON.read_text(encoding="utf-8")) if dynamics is None else dynamics
+    ratios = dyn.get("ratios", {"wheel": N_WHEEL, "flywheel": N_FLY})
     A4 = np.array(dyn["pitch_linear"]["A"], dtype=np.float64)
     B4 = np.array(dyn["pitch_linear"]["B"], dtype=np.float64)
     idx = [0, 1, 3]
     Ap = A4[np.ix_(idx, idx)]
-    Bp = B4[idx, :] * N_WHEEL
+    Bp = B4[idx, :] * ratios["wheel"]
 
     Qp = np.diag([40.0, 3.5, 110.0])
     Rp = np.array([[1.2]])
-    K_pitch = _lqr(Ap, Bp, Qp, Rp)[0]  # shape (3,) for [theta, dtheta, vx_err]
+    dt = dyn.get("control_period_s", 0.0)
+    K_pitch = _lqr(Ap, Bp, Qp, Rp, dt)[0]  # shape (3,) for [theta, dtheta, vx_err]
 
     Ar = np.array(dyn["roll_linear"]["A"], dtype=np.float64)
-    Br = np.array(dyn["roll_linear"]["B"], dtype=np.float64) * N_FLY
+    Br = np.array(dyn["roll_linear"]["B"], dtype=np.float64) * ratios["flywheel"]
     Qr = np.diag([35.0, 4.0, 0.0015])
     Rr = np.array([[1.8]])
-    K_roll = _lqr(Ar, Br, Qr, Rr)[0]  # shape (3,) for [phi, dphi, w_fly]
+    K_roll = _lqr(Ar, Br, Qr, Rr, dt)[0]  # shape (3,) for [phi, dphi, w_fly]
     return K_pitch, K_roll
 
 
@@ -97,12 +109,39 @@ def body_vel_xy_wz(data: mujoco.MjData, robot_idx: int, yaw: float) -> tuple[flo
     return vx_b, vy_b, wz_b
 
 
+def axle_velocity(data, i, yaw, radius, roll, pitch):
+    """Horizontal axle velocity in the yaw frame, and body gyro z."""
+    vx, vy, wz = body_vel_xy_wz(data, i, yaw)
+    # Rotate omega_body x r into the yaw frame. The free joint is at
+    # the nominal contact, so r is (0, 0, R) in vehicle axes.
+    wx, wy = data.qvel[12 * i + 3:12 * i + 5]
+    vx += radius * (math.cos(pitch) * wy - math.sin(pitch) * math.sin(roll) * wx)
+    vy -= radius * math.cos(roll) * wx
+    return vx, vy, wz
+
+
 def _smoothstep(x: float, x0: float, x1: float) -> float:
     u = float(np.clip((x - x0) / max(1e-6, x1 - x0), 0.0, 1.0))
     return u * u * (3.0 - 2.0 * u)
 
 
 class BaseController:
+    def __init__(self, dynamics: dict | None = None):
+        # Keep the legacy experiments reproducible, including their root-speed convention.
+        spec = dynamics or {}
+        self.motor_per_mps = spec.get("motor_rad_per_m", N_WHEEL / R_WHEEL)
+        self.pitch_trim = spec.get("trim_pitch_rad", 0.0)
+        self.roll_trim = spec.get("trim_roll_rad", 0.0)
+        self.axle_offset = spec.get("radius_m", 0.0)
+        self.K_pitch, self.K_roll = compute_exact_lqr_gains(dynamics)
+
+    def velocity(self, data, i, yaw):
+        if not self.axle_offset:
+            return body_vel_xy_wz(data, i, yaw)
+        j = 13 * i
+        roll, pitch, _ = quat_to_rpy(data.qpos[j + 3:j + 7])
+        return axle_velocity(data, i, yaw, self.axle_offset, roll, pitch)
+
     def reset(self):
         pass
 
@@ -122,8 +161,8 @@ class SingleController(BaseController):
         gravity=centrifugal balance -> ~0.3 W total power and 99.8% left/right symmetry.
     """
 
-    def __init__(self):
-        self.K_pitch, self.K_roll = compute_exact_lqr_gains()
+    def __init__(self, dynamics: dict | None = None):
+        super().__init__(dynamics)
         self.reset()
 
     def reset(self):
@@ -136,7 +175,9 @@ class SingleController(BaseController):
     def step(self, model: mujoco.MjModel, data: mujoco.MjData, t: float, vx_cmd: float, wz_cmd: float) -> np.ndarray:
         b0 = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "r0_chassis")
         roll, pitch, yaw = quat_to_rpy(data.xquat[b0])
-        vx_b, _, wz_b = body_vel_xy_wz(data, 0, yaw)
+        vx_b, _, wz_b = self.velocity(data, 0, yaw)
+        roll -= self.roll_trim
+        pitch -= self.pitch_trim
         droll = float(data.qvel[3])
         dpitch = float(data.qvel[4])
         w_fly = 0.5 * float(data.qvel[10])
@@ -200,11 +241,11 @@ class SideNx1Controller(BaseController):
     - Common-mode CARE Pitch LQR + exact y_i-weighted Differential Drive Yaw PI.
     """
 
-    def __init__(self, y_offsets: list[float]):
+    def __init__(self, y_offsets: list[float], dynamics: dict | None = None):
+        super().__init__(dynamics)
         self.y_offsets = np.array(y_offsets, dtype=np.float64)
         self.n = len(y_offsets)
         self.ref_idx = self.n // 2 if self.n % 2 == 1 else 0
-        self.K_pitch, _ = compute_exact_lqr_gains()
         self.reset()
 
     def reset(self):
@@ -215,9 +256,10 @@ class SideNx1Controller(BaseController):
     def step(self, model: mujoco.MjModel, data: mujoco.MjData, t: float, vx_cmd: float, wz_cmd: float) -> np.ndarray:
         b_ref = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"r{self.ref_idx}_chassis")
         _, pitch, yaw = quat_to_rpy(data.xquat[b_ref])
+        pitch -= self.pitch_trim
         vxs, wzs, dpitches = [], [], []
         for i in range(self.n):
-            vxi, _, wzi = body_vel_xy_wz(data, i, yaw)
+            vxi, _, wzi = self.velocity(data, i, yaw)
             vxs.append(vxi)
             wzs.append(wzi)
             dpitches.append(float(data.qvel[12 * i + 4]))
@@ -225,7 +267,8 @@ class SideNx1Controller(BaseController):
         wz_b = float(np.mean(wzs))
         dpitch = float(np.mean(dpitches))
 
-        self.vx_slew += float(np.clip(vx_cmd - self.vx_slew, -0.10, 0.10))
+        limit = 0.012 if self.axle_offset else 0.10
+        self.vx_slew += float(np.clip(vx_cmd - self.vx_slew, -limit, limit))
         ev = self.vx_slew - vx_b
         ew = wz_cmd - wz_b
         self.int_v = float(np.clip(self.int_v + 0.01 * ev, -0.50, 0.50))
@@ -237,7 +280,10 @@ class SideNx1Controller(BaseController):
         y_sq_sum = float(np.sum(self.y_offsets ** 2))
         tau_yaw_total = 0.38 * ew + 1.10 * self.int_w + 0.04 * wz_cmd
         w_mot = np.array([float(data.qvel[12 * i + 7]) for i in range(self.n)], dtype=np.float64)
-        w_ref = (self.vx_slew - self.y_offsets * wz_cmd) * (N_WHEEL / R_WHEEL)
+        w_ref = (self.vx_slew - self.y_offsets * wz_cmd) * self.motor_per_mps
+        if self.axle_offset:
+            # Differential damping only. Common-mode velocity is already in the DARE.
+            w_ref -= float(np.mean(w_ref - w_mot))
 
         ctrl = np.zeros(2 * self.n, dtype=np.float64)
         for i in range(self.n):
@@ -258,28 +304,53 @@ class TShape3p1Controller(BaseController):
       - ONLY FRONT-OUTER WHEELS r0 (y=-0.32, right) AND r2 (y=+0.32, left) ACTIVE!
     """
 
-    def __init__(self):
+    def __init__(self, dynamics: dict | None = None):
+        super().__init__(dynamics)
         self.reset()
 
     def reset(self):
         self.int_v = 0.0
         self.int_w = 0.0
         self.vx_slew = 0.0
+        self.wz_slew = 0.0
+
+    def _fit_reverse(self, model, vx_cmd, wz_cmd, hinge):
+        # With a rear pivot a behind the front axle and the trailer axle b
+        # behind it, no lateral slip gives b*h_dot = -v*sin(h) - (b+a*cos(h))*w.
+        # Reverse has an unstable hinge equilibrium; first steer the tail
+        # into the requested curve, then hold it with yaw feedback.
+        a = -float(model.body("r1_rear_head").pos[0])
+        b = float(model.site("r3_dock_front").pos[0] - model.site("r1_dock_rear").pos[0])
+        speed = max(-vx_cmd, .02)
+        limit = speed * math.sin(.35) / (b + a * math.cos(.35))
+        w = float(np.clip(wz_cmd, -limit, limit))
+        h = math.atan2(a * w, speed) + math.asin(b * w / math.hypot(speed, a * w))
+        yaw = -self.vx_slew * math.sin(h) / (b + a * math.cos(h))
+        gain = abs(self.vx_slew) / (a+b) + 2.2
+        return float(np.clip(yaw + gain * (hinge-h), -.65, .65))
 
     def step(self, model: mujoco.MjModel, data: mujoco.MjData, t: float, vx_cmd: float, wz_cmd: float) -> np.ndarray:
         b1 = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "r1_chassis")
         _, pitch, yaw = quat_to_rpy(data.xquat[b1])
-        vx_b, _, wz_b = body_vel_xy_wz(data, 1, yaw)
+        vx_b, _, wz_b = self.velocity(data, 1, yaw)
         h1 = float(data.qpos[25])  # r1_rear_head_joint (passive +-30 deg)
 
-        self.vx_slew += float(np.clip(vx_cmd - self.vx_slew, -0.05, 0.05))
+        if self.axle_offset:
+            # The two outer wheels pull the center module and its trailer
+            # through the docks. Limit launch and steering transients together.
+            self.wz_slew += float(np.clip(wz_cmd - self.wz_slew, -.005, .005))
+            wz_cmd = self.wz_slew
+        slew = .009 if self.axle_offset else .05
+        self.vx_slew += float(np.clip(vx_cmd - self.vx_slew, -slew, slew))
         ev = self.vx_slew - vx_b
 
         # Trailer-backup anti-jackknife stabilization (exact kinematic sign: +2.0 * h1):
         # When reversing straight, keeps h1 = 0.0 deg -> 0.16 W total power!
         # When reversing & turning, prevents h1 from slamming into +-30 deg mechanical stop.
         w_target = wz_cmd
-        if self.vx_slew < -0.05:
+        if self.axle_offset and self.vx_slew < 0.:
+            w_target = self._fit_reverse(model, vx_cmd, wz_cmd, h1)
+        elif self.vx_slew < -0.05:
             if abs(wz_cmd) < 0.05:
                 w_target = float(np.clip(2.2 * h1, -0.40, 0.40))
             else:
@@ -287,6 +358,8 @@ class TShape3p1Controller(BaseController):
                 if abs(h1) > 0.35:
                     w_target = wz_cmd + float(np.clip(2.8 * (h1 - math.copysign(0.35, h1)), -0.60, 0.60))
 
+        if self.axle_offset:
+            self.yaw_target = w_target
         ew = w_target - wz_b
         self.int_v = float(np.clip(self.int_v + 0.01 * ev, -0.35, 0.35))
         self.int_w = float(np.clip(self.int_w + 0.01 * ew, -0.40, 0.40))
@@ -297,13 +370,14 @@ class TShape3p1Controller(BaseController):
         # ONLY front outer wheels r0 (y=-0.32, right) and r2 (y=+0.32, left)
         v0 = v_eff + 0.320 * w_eff
         v2 = v_eff - 0.320 * w_eff
-        w0_ref = v0 * (N_WHEEL / R_WHEEL)
-        w2_ref = v2 * (N_WHEEL / R_WHEEL)
+        w0_ref = v0 * self.motor_per_mps
+        w2_ref = v2 * self.motor_per_mps
         w0_now = float(data.qvel[7])
         w2_now = float(data.qvel[31])
 
-        tw0 = 0.16 * (w0_ref - w0_now)
-        tw2 = 0.16 * (w2_ref - w2_now)
+        gain = .075 if self.axle_offset else .16
+        tw0 = gain * (w0_ref - w0_now)
+        tw2 = gain * (w2_ref - w2_now)
         if pitch > 0.04:
             tw0 = max(tw0, -0.45)
             tw2 = max(tw2, -0.45)
@@ -337,11 +411,11 @@ class SnakeNx1Controller(BaseController):
       and IMU yaw-alignment camber damping during reverse lead-wheel pulling.
     """
 
-    def __init__(self, n_robots: int, front_wheel_only: bool = False):
+    def __init__(self, n_robots: int, front_wheel_only: bool = False, dynamics: dict | None = None):
+        super().__init__(dynamics)
         self.n = n_robots
         self.front_wheel_only = front_wheel_only
         self.ref_idx = 0 if front_wheel_only else 1
-        _, self.K_roll = compute_exact_lqr_gains()
         self.reset()
 
     def reset(self):
@@ -375,9 +449,9 @@ class SnakeNx1Controller(BaseController):
         else:
             active_ref = self.ref_idx
 
-        vx_b, _, wz_b = body_vel_xy_wz(data, active_ref, yaws[active_ref])
+        vx_b, _, wz_b = self.velocity(data, active_ref, yaws[active_ref])
 
-        r_mean = float(np.mean(rolls))
+        r_mean = float(np.mean(rolls)) - self.roll_trim
         dr_mean = float(np.mean([float(data.qvel[12 * i + 3]) for i in range(self.n)]))
         wf_mean = float(np.mean([0.5 * float(data.qvel[12 * i + 10]) for i in range(self.n)]))
 
@@ -426,7 +500,7 @@ class SnakeNx1Controller(BaseController):
             if self.front_wheel_only:
                 if i == self.lead_idx:
                     w_mot_lead = float(data.qvel[12 * i + 7])
-                    tw_i = 0.14 * (v_eff * (N_WHEEL / R_WHEEL) - w_mot_lead)
+                    tw_i = 0.14 * (v_eff * self.motor_per_mps - w_mot_lead)
                 else:
                     tw_i = 0.0
             else:
@@ -434,7 +508,7 @@ class SnakeNx1Controller(BaseController):
                 tension = 1.0 + (0.02 * s_pos if self.vx_slew >= 0.0 else -0.07 * s_pos)
                 dpsi = yaws[i] - yaws[self.ref_idx]
                 v_i = v_eff * tension * math.cos(dpsi)
-                w_ref_i = v_i * (N_WHEEL / R_WHEEL)
+                w_ref_i = v_i * self.motor_per_mps
                 w_mot_i = float(data.qvel[12 * i + 7])
                 tw_i = 0.10 * (w_ref_i - w_mot_i)
 
@@ -465,10 +539,11 @@ class Grid2x2Controller(BaseController):
       -> disconnects BOTH front-rear magnets into two independent 1x2 Pitch-LQR pairs.
     """
 
-    def __init__(self, allow_break_outer: bool = True, allow_split_1x2: bool = True):
+    def __init__(self, allow_break_outer: bool = True, allow_split_1x2: bool = True,
+                 dynamics: dict | None = None):
+        super().__init__(dynamics)
         self.allow_break_outer = allow_break_outer
         self.allow_split_1x2 = allow_split_1x2
-        self.K_pitch, _ = compute_exact_lqr_gains()
         self.reset()
 
     def reset(self):
@@ -498,9 +573,9 @@ class Grid2x2Controller(BaseController):
         b1 = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"r{i1}_chassis")
         _, p0, y0 = quat_to_rpy(data.xquat[b0])
         _, p1, _ = quat_to_rpy(data.xquat[b1])
-        pitch = 0.5 * (p0 + p1)
-        vx0, _, wz0 = body_vel_xy_wz(data, i0, y0)
-        vx1, _, wz1 = body_vel_xy_wz(data, i1, y0)
+        pitch = 0.5 * (p0 + p1) - self.pitch_trim
+        vx0, _, wz0 = self.velocity(data, i0, y0)
+        vx1, _, wz1 = self.velocity(data, i1, y0)
         vx_b = 0.5 * (vx0 + vx1)
         wz_b = 0.5 * (wz0 + wz1)
         dpitch = 0.5 * (float(data.qvel[12 * i0 + 4]) + float(data.qvel[12 * i1 + 4]))
@@ -516,8 +591,10 @@ class Grid2x2Controller(BaseController):
         y_sq = 2.0 * (0.160 ** 2)
         tau_yaw = 0.38 * ew + 1.10 * st["int_w"] + 0.04 * wz_cmd
         w_mot = (float(data.qvel[12 * i0 + 7]), float(data.qvel[12 * i1 + 7]))
-        w_ref = ((st["vx_slew"] - y_off[0] * wz_cmd) * (N_WHEEL / R_WHEEL),
-                 (st["vx_slew"] - y_off[1] * wz_cmd) * (N_WHEEL / R_WHEEL))
+        w_ref = ((st["vx_slew"] - y_off[0] * wz_cmd) * self.motor_per_mps,
+                 (st["vx_slew"] - y_off[1] * wz_cmd) * self.motor_per_mps)
+        if self.axle_offset:
+            w_ref = np.asarray(w_ref) - np.mean(np.subtract(w_ref, w_mot))
         tw0 = float(np.clip(tau_c + (-y_off[0] / y_sq) * tau_yaw + 0.03 * (w_ref[0] - w_mot[0]), -TAU_WHEEL_MAX, TAU_WHEEL_MAX))
         tw1 = float(np.clip(tau_c + (-y_off[1] / y_sq) * tau_yaw + 0.03 * (w_ref[1] - w_mot[1]), -TAU_WHEEL_MAX, TAU_WHEEL_MAX))
         return tw0, tw1
@@ -609,8 +686,8 @@ class Grid2x2Controller(BaseController):
             model.eq_solref[eq2, 0] = 0.004
 
         _, _, yaw = quat_to_rpy(data.xquat[b0])
-        vx0, _, wz0 = body_vel_xy_wz(data, 0, yaw)
-        vx1, _, wz1 = body_vel_xy_wz(data, 1, yaw)
+        vx0, _, wz0 = self.velocity(data, 0, yaw)
+        vx1, _, wz1 = self.velocity(data, 1, yaw)
         vx_b = 0.5 * (vx0 + vx1)
         wz_b = 0.5 * (wz0 + wz1)
 
@@ -628,31 +705,55 @@ class Grid2x2Controller(BaseController):
         w_vel = np.array([float(data.qvel[12 * i + 7]) for i in range(4)])
 
         if self.eq1_locked and self.eq2_locked:
-            w_ref = np.array([v0, v1, v0, v1]) * (N_WHEEL / R_WHEEL)
+            w_ref = np.array([v0, v1, v0, v1]) * self.motor_per_mps
             kp_r = 0.16 * self.latch_prog
             kp = np.array([0.16, 0.16, kp_r, kp_r])
             tw = np.clip(kp * (w_ref - w_vel), -TAU_WHEEL_MAX, TAU_WHEEL_MAX)
         else:
             # Front 1x2 drives differentially; rear 1x2 freewheels (0.00 W) around inner hinge -> ZERO scrub!
-            w_ref = np.array([v0, v1, 0.0, 0.0]) * (N_WHEEL / R_WHEEL)
+            w_ref = np.array([v0, v1, 0.0, 0.0]) * self.motor_per_mps
             kp = np.array([0.20, 0.20, 0.0, 0.0])
             tw = np.clip(kp * (w_ref - w_vel), -TAU_WHEEL_MAX, TAU_WHEEL_MAX)
         return np.array([tw[0], 0.0, tw[1], 0.0, tw[2], 0.0, tw[3], 0.0], dtype=np.float64)
 
 
-def make_controller(topology: str) -> BaseController:
+def make_controller(topology: str, *, profile: str = "legacy", config: str = "rev_b",
+                    dynamics: dict | None = None) -> BaseController:
+    if profile in ("swarmcycle", "r1b_fit"):
+        if profile == "swarmcycle":
+            from simulation.swarmcycle.model import CONFIGS, HERE, read_json, sha256
+            if config not in CONFIGS:
+                raise ValueError("SwarmCycle supports only the rev_b board")
+        else:
+            from simulation.r1b_fit.model import HERE, allowed, read_json, sha256
+            if not allowed(config, topology):
+                raise ValueError(f"Assembly {config} cannot dock as {topology}")
+        if dynamics is None:
+            results = read_json(HERE / "dynamics_results.json")
+            if results["inertia_sha256"] != sha256(HERE / "inertia_summary.json"):
+                rebuild = "swarmcycle.build" if profile == "swarmcycle" else "r1b_fit.dynamics"
+                raise ValueError(f"Run python -m simulation.{rebuild} to update the controller model")
+            dynamics = results["variants"][config]
+        if topology == "grid_2x2":
+            from control.fit_grid import GridBalance
+            return GridBalance(dynamics)
+        if topology in ("single", "snake_2x1", "snake_3x1", "snake_4x1"):
+            from control.fit_balance import CrownBalance
+            return CrownBalance(1 if topology == "single" else int(topology[6]), dynamics)
+    elif profile != "legacy":
+        raise ValueError(f"Unknown profile: {profile}")
+    elif dynamics is not None:
+        raise ValueError("The legacy profile does not support runtime mass overrides")
     if topology == "single":
-        return SingleController()
+        return SingleController(dynamics)
     if topology == "side_1x2":
-        return SideNx1Controller([-0.160, 0.160])
+        return SideNx1Controller([-0.160, 0.160], dynamics)
     if topology == "side_1x3":
-        return SideNx1Controller([-0.320, 0.0, 0.320])
+        return SideNx1Controller([-0.320, 0.0, 0.320], dynamics)
     if topology == "t_shape_3p1":
-        return TShape3p1Controller()
-    if topology == "snake_3x1":
-        return SnakeNx1Controller(3, front_wheel_only=True)
-    if topology == "snake_4x1":
-        return SnakeNx1Controller(4)
+        return TShape3p1Controller(dynamics)
+    if topology in ("snake_2x1", "snake_3x1", "snake_4x1"):
+        return SnakeNx1Controller(int(topology[6]), front_wheel_only=topology == "snake_3x1", dynamics=dynamics)
     if topology == "grid_2x2":
-        return Grid2x2Controller(allow_break_outer=True, allow_split_1x2=True)
+        return Grid2x2Controller(allow_break_outer=True, allow_split_1x2=True, dynamics=dynamics)
     raise ValueError(f"Unknown topology: {topology}")

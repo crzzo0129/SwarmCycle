@@ -56,7 +56,7 @@ def ensure_tire_collision_stl(r_major=0.0625, r_crown=0.025, n_theta=96, n_phi=2
             else:
                 tris.append((c, v2, v1))
     with out_path.open("wb") as f:
-        f.write(b"SwarmCycle R1B toroidal tire collision mesh".ljust(80, b" "))
+        f.write(b"SwarmCycle toroidal tire collision mesh".ljust(80, b" "))
         f.write(struct.pack("<I", len(tris)))
         for v0, v1, v2 in tris:
             n = np.cross(v1 - v0, v2 - v0)
@@ -65,7 +65,7 @@ def ensure_tire_collision_stl(r_major=0.0625, r_crown=0.025, n_theta=96, n_phi=2
             f.write(struct.pack("<12fH", *n, *v0, *v1, *v2, 0))
     return out_path
 
-# Exact R1B coupled pitch U = 0.320 m
+# Exact SwarmCycle coupled pitch U = 0.320 m
 U = 0.320
 
 TOPOLOGIES = {
@@ -150,13 +150,11 @@ def _prefix_attrs(elem: ET.Element, prefix: str, ref_attrs: tuple[str, ...]) -> 
         _prefix_attrs(child, prefix, ref_attrs)
 
 
-def build_topology_xml(name: str, fast_headless: bool = False) -> Path:
-    ensure_tire_collision_stl()
+def topology_tree(name: str, base_root: ET.Element, fast_headless: bool = False) -> ET.Element:
+    """Clone a robot without substituting any base-profile assets."""
     spec = TOPOLOGIES[name]
-    base_tree = ET.parse(BASE_XML)
-    base_root = base_tree.getroot()
 
-    mj = ET.Element("mujoco", {"model": f"swarmcycle_r1b_{name}" + ("_fast" if fast_headless else "")})
+    mj = ET.Element("mujoco", {"model": f"SwarmCycle_{name}" + ("_fast" if fast_headless else "")})
     ET.SubElement(mj, "compiler", {"angle": "radian", "meshdir": "../meshes", "autolimits": "true"})
 
     # Copy option & default
@@ -245,6 +243,12 @@ def build_topology_xml(name: str, fast_headless: bool = False) -> Path:
             jnt.attrib["solreflimit"] = "0.004 1.0"
             jnt.attrib["solimplimit"] = "0.95 0.99 0.001"
 
+    return mj
+
+
+def build_topology_xml(name: str, fast_headless: bool = False) -> Path:
+    ensure_tire_collision_stl()
+    mj = topology_tree(name, ET.parse(BASE_XML).getroot(), fast_headless)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     suffix = "_fast.xml" if fast_headless else ".xml"
     out_path = OUT_DIR / f"{name}{suffix}"

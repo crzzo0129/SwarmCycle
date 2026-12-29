@@ -1,0 +1,342 @@
+<mujoco model="SwarmCycle_grid_2x2_fast">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" iterations="80" tolerance="1e-10" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" mass="0" />
+    </default>
+    <default class="collision_chassis">
+      <geom group="3" contype="2" conaffinity="1" priority="1" condim="3" friction="0.6 0.005 0.0001" rgba="0 0 0 0" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="collision_wheel">
+      <geom group="3" contype="4" conaffinity="1" priority="1" condim="4" friction="1.0 0.005 0.0005" rgba="0 0 0 0" solref="0.008 1" solimp="0.95 0.99 0.001" />
+    </default>
+  </default>
+  <visual>
+    <headlight diffuse="0.65 0.65 0.65" ambient="0.32 0.32 0.32" specular="0.15 0.15 0.15" />
+    <global azimuth="135" elevation="-20" offwidth="1280" offheight="720" />
+  </visual>
+  <asset>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.90 0.93 0.96" rgb2="0.82 0.86 0.90" markrgb="0.70 0.74 0.80" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.10" />
+    <mesh name="m_wheel_tire_collision" file="wheel_tire_collision.stl" />
+  </asset>
+  <worldbody>
+    <light pos="1.2 -1.2 2.8" dir="-0.3 0.3 -1" directional="true" castshadow="false" />
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="7" condim="4" friction="1.0 0.005 0.0005" />
+    <body name="r0_chassis" pos="0.160000 -0.160000 0.000000">
+      <freejoint name="r0_root" />
+      <inertial pos="-0.001145462517514 -0.001559325572182 0.2308779848854" mass="3.014008385448" fullinertia="0.01858357362189 0.01953792190302 0.02168699924779 -9.087279944499e-05 -0.002647339135257 -9.575465383078e-05" />
+      <body name="r0_wheel" pos="0 0 0.076">
+        <joint name="r0_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" />
+        <inertial pos="3.948509124834e-16 -0.001891389113165 3.04109542007e-06" mass="1.0684346382422" fullinertia="0.00179117210775 0.002544234267356 0.001791151623568 1.362393747447e-17 -7.637088567963e-19 5.119354584576e-08" />
+        <geom name="r0_col_wheel_tire" class="collision_wheel" type="mesh" mesh="m_wheel_tire_collision" contype="2" conaffinity="29" />
+      </body>
+      <body name="r0_wheel_motor_rotor" pos="0 -0.0345 0.24395">
+        <joint name="r0_wheel_motor_joint" type="hinge" axis="0 1 0" damping="0.0005" />
+        <inertial pos="2.514788935218e-16 0.007073425861222 -5.273559366969e-16" mass="0.065221958634116" fullinertia="0.000169863935485 0.0003091387068691 0.000169863935485 1.153222122797e-19 4.515215004457e-19 -2.754048218659e-19" />
+      </body>
+      <body name="r0_flywheel_left" pos="0 -0.09 0.172556583">
+        <joint name="r0_flywheel_left_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01057471081279 3.89558860199e-06 -3.895759774053e-06" mass="0.32489122736735" fullinertia="0.0002803460403191 0.0002401651043258 0.0002401651043765 1.37002626015e-08 -1.370047282078e-08 -4.899804205412e-12" />
+        <geom name="r0_col_flywheel_left" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="2" conaffinity="29" />
+      </body>
+      <body name="r0_flywheel_right" pos="0 0.09 0.172556583">
+        <joint name="r0_flywheel_right_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01514685461857 3.794210164956e-06 -3.794379580729e-06" mass="0.33357207618775" fullinertia="0.0002804154873663 0.0003466446258104 0.000346644625861 1.948696240267e-08 -1.948727287024e-08 -4.771493116426e-12" />
+        <geom name="r0_col_flywheel_right" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="2" conaffinity="29" />
+      </body>
+      <body name="r0_flywheel_motor_rotor" pos="0 0 0.186">
+        <joint name="r0_flywheel_motor_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01480550061033 1.971890965992e-19 0" mass="0.11983436737305" fullinertia="0.0001035888506972 0.0002942802023889 0.0002942802023889 -5.810360850236e-22 -1.562524889009e-21 1.035072738474e-21" />
+      </body>
+      <body name="r0_rear_head" pos="-0.128 0 0.281">
+        <joint name="r0_rear_head_joint" type="hinge" axis="0 0 1" damping="0.01" limited="true" range="-0.5235987755983 0.5235987755983" frictionloss="0.005" solreflimit="0.004 1.0" solimplimit="0.95 0.99 0.001" />
+        <inertial pos="-0.02070652019288 6.120597779121e-05 5.029785288252e-05" mass="0.11161781570983" fullinertia="2.213317223734e-05 1.721827679024e-05 1.746351216436e-05 8.327901367678e-08 1.047962656506e-07 7.658875123461e-07" />
+        <geom name="r0_col_rear_head" class="collision_chassis" type="box" pos="-0.0099 0 -0.002038835" size="0.0221 0.0226 0.024638835" contype="512" conaffinity="29" />
+        <site name="r0_dock_rear" pos="-0.032 0 0" size="0.004" rgba="0 0 0 0" />
+        <geom name="r0_col_face_rear" class="collision_chassis" type="cylinder" size=".017" fromto="-0.031 0 0 -0.021 0 0" contype="32" conaffinity="448" />
+      </body>
+      <geom name="r0_col_upper_cabin" class="collision_chassis" type="box" pos="0 0 0.311" size="0.09 0.077 0.002" contype="2" conaffinity="29" />
+      <geom name="r0_col_lower_cabin" class="collision_chassis" type="box" pos="0 0 0.255" size="0.09 0.077 0.054" contype="2" conaffinity="29" />
+      <geom name="r0_col_fork_left" class="collision_chassis" type="box" pos="0 -0.0465 0.174" size="0.061 0.0085 0.12" contype="2" conaffinity="29" />
+      <geom name="r0_col_fork_right" class="collision_chassis" type="box" pos="0 0.0465 0.174" size="0.061 0.0085 0.12" contype="2" conaffinity="29" />
+      <geom name="r0_col_drive_guard" class="collision_chassis" type="box" pos="-0.11 0 0.186" size="0.015 0.046 0.0302" contype="2" conaffinity="29" />
+      <geom name="r0_col_door" class="collision_chassis" type="box" pos="0.0915 0 0.2285" size="0.0015 0.062 0.0265" contype="2" conaffinity="29" />
+      <geom name="r0_col_dock_front" class="collision_chassis" type="box" pos="0.1325 0 0.281" size="0.0425 0.0248 0.0248" contype="512" conaffinity="29" />
+      <geom name="r0_col_dock_left" class="collision_chassis" type="box" pos="0 -0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="29" />
+      <geom name="r0_col_dock_right" class="collision_chassis" type="box" pos="0 0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="29" />
+      <geom name="r0_col_rear_fork" class="collision_chassis" type="box" pos="-0.114 0 0.279" size="0.024 0.021 0.014" contype="512" conaffinity="29" />
+      <geom name="r0_col_deck_screw_0" class="collision_chassis" type="box" pos="-0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="2" conaffinity="29" />
+      <geom name="r0_col_deck_screw_1" class="collision_chassis" type="box" pos="-0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="2" conaffinity="29" />
+      <geom name="r0_col_deck_screw_2" class="collision_chassis" type="box" pos="0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="2" conaffinity="29" />
+      <geom name="r0_col_deck_screw_3" class="collision_chassis" type="box" pos="0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="2" conaffinity="29" />
+      <site name="r0_imu_site" pos="0.0525 0 0.2815" size="0.004" rgba="0 0 0 0" />
+      <site name="r0_payload_deck" pos="0 0 0.313" size="0.004" rgba="0 0 0 0" />
+      <site name="r0_dock_front" pos="0.16 0 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r0_dock_left" pos="0 -0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r0_dock_right" pos="0 0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <geom name="r0_col_face_front" class="collision_chassis" type="cylinder" size=".017" fromto="0.159 0 0.281 0.149 0 0.281" contype="32" conaffinity="448" />
+      <geom name="r0_col_face_left" class="collision_chassis" type="cylinder" size=".017" fromto="0 -0.159 0.281 0 -0.149 0.281" contype="32" conaffinity="448" />
+      <geom name="r0_col_face_right" class="collision_chassis" type="cylinder" size=".017" fromto="0 0.159 0.281 0 0.149 0.281" contype="32" conaffinity="448" />
+    </body>
+    <body name="r1_chassis" pos="0.160000 0.160000 0.000000">
+      <freejoint name="r1_root" />
+      <inertial pos="-0.001145462517514 -0.001559325572182 0.2308779848854" mass="3.014008385448" fullinertia="0.01858357362189 0.01953792190302 0.02168699924779 -9.087279944499e-05 -0.002647339135257 -9.575465383078e-05" />
+      <body name="r1_wheel" pos="0 0 0.076">
+        <joint name="r1_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" />
+        <inertial pos="3.948509124834e-16 -0.001891389113165 3.04109542007e-06" mass="1.0684346382422" fullinertia="0.00179117210775 0.002544234267356 0.001791151623568 1.362393747447e-17 -7.637088567963e-19 5.119354584576e-08" />
+        <geom name="r1_col_wheel_tire" class="collision_wheel" type="mesh" mesh="m_wheel_tire_collision" contype="4" conaffinity="27" />
+      </body>
+      <body name="r1_wheel_motor_rotor" pos="0 -0.0345 0.24395">
+        <joint name="r1_wheel_motor_joint" type="hinge" axis="0 1 0" damping="0.0005" />
+        <inertial pos="2.514788935218e-16 0.007073425861222 -5.273559366969e-16" mass="0.065221958634116" fullinertia="0.000169863935485 0.0003091387068691 0.000169863935485 1.153222122797e-19 4.515215004457e-19 -2.754048218659e-19" />
+      </body>
+      <body name="r1_flywheel_left" pos="0 -0.09 0.172556583">
+        <joint name="r1_flywheel_left_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01057471081279 3.89558860199e-06 -3.895759774053e-06" mass="0.32489122736735" fullinertia="0.0002803460403191 0.0002401651043258 0.0002401651043765 1.37002626015e-08 -1.370047282078e-08 -4.899804205412e-12" />
+        <geom name="r1_col_flywheel_left" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="4" conaffinity="27" />
+      </body>
+      <body name="r1_flywheel_right" pos="0 0.09 0.172556583">
+        <joint name="r1_flywheel_right_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01514685461857 3.794210164956e-06 -3.794379580729e-06" mass="0.33357207618775" fullinertia="0.0002804154873663 0.0003466446258104 0.000346644625861 1.948696240267e-08 -1.948727287024e-08 -4.771493116426e-12" />
+        <geom name="r1_col_flywheel_right" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="4" conaffinity="27" />
+      </body>
+      <body name="r1_flywheel_motor_rotor" pos="0 0 0.186">
+        <joint name="r1_flywheel_motor_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01480550061033 1.971890965992e-19 0" mass="0.11983436737305" fullinertia="0.0001035888506972 0.0002942802023889 0.0002942802023889 -5.810360850236e-22 -1.562524889009e-21 1.035072738474e-21" />
+      </body>
+      <body name="r1_rear_head" pos="-0.128 0 0.281">
+        <joint name="r1_rear_head_joint" type="hinge" axis="0 0 1" damping="0.01" limited="true" range="-0.5235987755983 0.5235987755983" frictionloss="0.005" solreflimit="0.004 1.0" solimplimit="0.95 0.99 0.001" />
+        <inertial pos="-0.02070652019288 6.120597779121e-05 5.029785288252e-05" mass="0.11161781570983" fullinertia="2.213317223734e-05 1.721827679024e-05 1.746351216436e-05 8.327901367678e-08 1.047962656506e-07 7.658875123461e-07" />
+        <geom name="r1_col_rear_head" class="collision_chassis" type="box" pos="-0.0099 0 -0.002038835" size="0.0221 0.0226 0.024638835" contype="512" conaffinity="27" />
+        <site name="r1_dock_rear" pos="-0.032 0 0" size="0.004" rgba="0 0 0 0" />
+        <geom name="r1_col_face_rear" class="collision_chassis" type="cylinder" size=".017" fromto="-0.031 0 0 -0.021 0 0" contype="64" conaffinity="416" />
+      </body>
+      <geom name="r1_col_upper_cabin" class="collision_chassis" type="box" pos="0 0 0.311" size="0.09 0.077 0.002" contype="4" conaffinity="27" />
+      <geom name="r1_col_lower_cabin" class="collision_chassis" type="box" pos="0 0 0.255" size="0.09 0.077 0.054" contype="4" conaffinity="27" />
+      <geom name="r1_col_fork_left" class="collision_chassis" type="box" pos="0 -0.0465 0.174" size="0.061 0.0085 0.12" contype="4" conaffinity="27" />
+      <geom name="r1_col_fork_right" class="collision_chassis" type="box" pos="0 0.0465 0.174" size="0.061 0.0085 0.12" contype="4" conaffinity="27" />
+      <geom name="r1_col_drive_guard" class="collision_chassis" type="box" pos="-0.11 0 0.186" size="0.015 0.046 0.0302" contype="4" conaffinity="27" />
+      <geom name="r1_col_door" class="collision_chassis" type="box" pos="0.0915 0 0.2285" size="0.0015 0.062 0.0265" contype="4" conaffinity="27" />
+      <geom name="r1_col_dock_front" class="collision_chassis" type="box" pos="0.1325 0 0.281" size="0.0425 0.0248 0.0248" contype="512" conaffinity="27" />
+      <geom name="r1_col_dock_left" class="collision_chassis" type="box" pos="0 -0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="27" />
+      <geom name="r1_col_dock_right" class="collision_chassis" type="box" pos="0 0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="27" />
+      <geom name="r1_col_rear_fork" class="collision_chassis" type="box" pos="-0.114 0 0.279" size="0.024 0.021 0.014" contype="512" conaffinity="27" />
+      <geom name="r1_col_deck_screw_0" class="collision_chassis" type="box" pos="-0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="4" conaffinity="27" />
+      <geom name="r1_col_deck_screw_1" class="collision_chassis" type="box" pos="-0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="4" conaffinity="27" />
+      <geom name="r1_col_deck_screw_2" class="collision_chassis" type="box" pos="0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="4" conaffinity="27" />
+      <geom name="r1_col_deck_screw_3" class="collision_chassis" type="box" pos="0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="4" conaffinity="27" />
+      <site name="r1_imu_site" pos="0.0525 0 0.2815" size="0.004" rgba="0 0 0 0" />
+      <site name="r1_payload_deck" pos="0 0 0.313" size="0.004" rgba="0 0 0 0" />
+      <site name="r1_dock_front" pos="0.16 0 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r1_dock_left" pos="0 -0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r1_dock_right" pos="0 0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <geom name="r1_col_face_front" class="collision_chassis" type="cylinder" size=".017" fromto="0.159 0 0.281 0.149 0 0.281" contype="64" conaffinity="416" />
+      <geom name="r1_col_face_left" class="collision_chassis" type="cylinder" size=".017" fromto="0 -0.159 0.281 0 -0.149 0.281" contype="64" conaffinity="416" />
+      <geom name="r1_col_face_right" class="collision_chassis" type="cylinder" size=".017" fromto="0 0.159 0.281 0 0.149 0.281" contype="64" conaffinity="416" />
+    </body>
+    <body name="r2_chassis" pos="-0.160000 -0.160000 0.000000">
+      <freejoint name="r2_root" />
+      <inertial pos="-0.001145462517514 -0.001559325572182 0.2308779848854" mass="3.014008385448" fullinertia="0.01858357362189 0.01953792190302 0.02168699924779 -9.087279944499e-05 -0.002647339135257 -9.575465383078e-05" />
+      <body name="r2_wheel" pos="0 0 0.076">
+        <joint name="r2_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" />
+        <inertial pos="3.948509124834e-16 -0.001891389113165 3.04109542007e-06" mass="1.0684346382422" fullinertia="0.00179117210775 0.002544234267356 0.001791151623568 1.362393747447e-17 -7.637088567963e-19 5.119354584576e-08" />
+        <geom name="r2_col_wheel_tire" class="collision_wheel" type="mesh" mesh="m_wheel_tire_collision" contype="8" conaffinity="23" />
+      </body>
+      <body name="r2_wheel_motor_rotor" pos="0 -0.0345 0.24395">
+        <joint name="r2_wheel_motor_joint" type="hinge" axis="0 1 0" damping="0.0005" />
+        <inertial pos="2.514788935218e-16 0.007073425861222 -5.273559366969e-16" mass="0.065221958634116" fullinertia="0.000169863935485 0.0003091387068691 0.000169863935485 1.153222122797e-19 4.515215004457e-19 -2.754048218659e-19" />
+      </body>
+      <body name="r2_flywheel_left" pos="0 -0.09 0.172556583">
+        <joint name="r2_flywheel_left_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01057471081279 3.89558860199e-06 -3.895759774053e-06" mass="0.32489122736735" fullinertia="0.0002803460403191 0.0002401651043258 0.0002401651043765 1.37002626015e-08 -1.370047282078e-08 -4.899804205412e-12" />
+        <geom name="r2_col_flywheel_left" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="8" conaffinity="23" />
+      </body>
+      <body name="r2_flywheel_right" pos="0 0.09 0.172556583">
+        <joint name="r2_flywheel_right_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01514685461857 3.794210164956e-06 -3.794379580729e-06" mass="0.33357207618775" fullinertia="0.0002804154873663 0.0003466446258104 0.000346644625861 1.948696240267e-08 -1.948727287024e-08 -4.771493116426e-12" />
+        <geom name="r2_col_flywheel_right" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="8" conaffinity="23" />
+      </body>
+      <body name="r2_flywheel_motor_rotor" pos="0 0 0.186">
+        <joint name="r2_flywheel_motor_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01480550061033 1.971890965992e-19 0" mass="0.11983436737305" fullinertia="0.0001035888506972 0.0002942802023889 0.0002942802023889 -5.810360850236e-22 -1.562524889009e-21 1.035072738474e-21" />
+      </body>
+      <body name="r2_rear_head" pos="-0.128 0 0.281">
+        <joint name="r2_rear_head_joint" type="hinge" axis="0 0 1" damping="0.01" limited="true" range="-0.5235987755983 0.5235987755983" frictionloss="0.005" solreflimit="0.004 1.0" solimplimit="0.95 0.99 0.001" />
+        <inertial pos="-0.02070652019288 6.120597779121e-05 5.029785288252e-05" mass="0.11161781570983" fullinertia="2.213317223734e-05 1.721827679024e-05 1.746351216436e-05 8.327901367678e-08 1.047962656506e-07 7.658875123461e-07" />
+        <geom name="r2_col_rear_head" class="collision_chassis" type="box" pos="-0.0099 0 -0.002038835" size="0.0221 0.0226 0.024638835" contype="512" conaffinity="23" />
+        <site name="r2_dock_rear" pos="-0.032 0 0" size="0.004" rgba="0 0 0 0" />
+        <geom name="r2_col_face_rear" class="collision_chassis" type="cylinder" size=".017" fromto="-0.031 0 0 -0.021 0 0" contype="128" conaffinity="352" />
+      </body>
+      <geom name="r2_col_upper_cabin" class="collision_chassis" type="box" pos="0 0 0.311" size="0.09 0.077 0.002" contype="8" conaffinity="23" />
+      <geom name="r2_col_lower_cabin" class="collision_chassis" type="box" pos="0 0 0.255" size="0.09 0.077 0.054" contype="8" conaffinity="23" />
+      <geom name="r2_col_fork_left" class="collision_chassis" type="box" pos="0 -0.0465 0.174" size="0.061 0.0085 0.12" contype="8" conaffinity="23" />
+      <geom name="r2_col_fork_right" class="collision_chassis" type="box" pos="0 0.0465 0.174" size="0.061 0.0085 0.12" contype="8" conaffinity="23" />
+      <geom name="r2_col_drive_guard" class="collision_chassis" type="box" pos="-0.11 0 0.186" size="0.015 0.046 0.0302" contype="8" conaffinity="23" />
+      <geom name="r2_col_door" class="collision_chassis" type="box" pos="0.0915 0 0.2285" size="0.0015 0.062 0.0265" contype="8" conaffinity="23" />
+      <geom name="r2_col_dock_front" class="collision_chassis" type="box" pos="0.1325 0 0.281" size="0.0425 0.0248 0.0248" contype="512" conaffinity="23" />
+      <geom name="r2_col_dock_left" class="collision_chassis" type="box" pos="0 -0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="23" />
+      <geom name="r2_col_dock_right" class="collision_chassis" type="box" pos="0 0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="23" />
+      <geom name="r2_col_rear_fork" class="collision_chassis" type="box" pos="-0.114 0 0.279" size="0.024 0.021 0.014" contype="512" conaffinity="23" />
+      <geom name="r2_col_deck_screw_0" class="collision_chassis" type="box" pos="-0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="8" conaffinity="23" />
+      <geom name="r2_col_deck_screw_1" class="collision_chassis" type="box" pos="-0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="8" conaffinity="23" />
+      <geom name="r2_col_deck_screw_2" class="collision_chassis" type="box" pos="0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="8" conaffinity="23" />
+      <geom name="r2_col_deck_screw_3" class="collision_chassis" type="box" pos="0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="8" conaffinity="23" />
+      <site name="r2_imu_site" pos="0.0525 0 0.2815" size="0.004" rgba="0 0 0 0" />
+      <site name="r2_payload_deck" pos="0 0 0.313" size="0.004" rgba="0 0 0 0" />
+      <site name="r2_dock_front" pos="0.16 0 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r2_dock_left" pos="0 -0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r2_dock_right" pos="0 0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <geom name="r2_col_face_front" class="collision_chassis" type="cylinder" size=".017" fromto="0.159 0 0.281 0.149 0 0.281" contype="128" conaffinity="352" />
+      <geom name="r2_col_face_left" class="collision_chassis" type="cylinder" size=".017" fromto="0 -0.159 0.281 0 -0.149 0.281" contype="128" conaffinity="352" />
+      <geom name="r2_col_face_right" class="collision_chassis" type="cylinder" size=".017" fromto="0 0.159 0.281 0 0.149 0.281" contype="128" conaffinity="352" />
+    </body>
+    <body name="r3_chassis" pos="-0.160000 0.160000 0.000000">
+      <freejoint name="r3_root" />
+      <inertial pos="-0.001145462517514 -0.001559325572182 0.2308779848854" mass="3.014008385448" fullinertia="0.01858357362189 0.01953792190302 0.02168699924779 -9.087279944499e-05 -0.002647339135257 -9.575465383078e-05" />
+      <body name="r3_wheel" pos="0 0 0.076">
+        <joint name="r3_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" />
+        <inertial pos="3.948509124834e-16 -0.001891389113165 3.04109542007e-06" mass="1.0684346382422" fullinertia="0.00179117210775 0.002544234267356 0.001791151623568 1.362393747447e-17 -7.637088567963e-19 5.119354584576e-08" />
+        <geom name="r3_col_wheel_tire" class="collision_wheel" type="mesh" mesh="m_wheel_tire_collision" contype="16" conaffinity="15" />
+      </body>
+      <body name="r3_wheel_motor_rotor" pos="0 -0.0345 0.24395">
+        <joint name="r3_wheel_motor_joint" type="hinge" axis="0 1 0" damping="0.0005" />
+        <inertial pos="2.514788935218e-16 0.007073425861222 -5.273559366969e-16" mass="0.065221958634116" fullinertia="0.000169863935485 0.0003091387068691 0.000169863935485 1.153222122797e-19 4.515215004457e-19 -2.754048218659e-19" />
+      </body>
+      <body name="r3_flywheel_left" pos="0 -0.09 0.172556583">
+        <joint name="r3_flywheel_left_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01057471081279 3.89558860199e-06 -3.895759774053e-06" mass="0.32489122736735" fullinertia="0.0002803460403191 0.0002401651043258 0.0002401651043765 1.37002626015e-08 -1.370047282078e-08 -4.899804205412e-12" />
+        <geom name="r3_col_flywheel_left" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="16" conaffinity="15" />
+      </body>
+      <body name="r3_flywheel_right" pos="0 0.09 0.172556583">
+        <joint name="r3_flywheel_right_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01514685461857 3.794210164956e-06 -3.794379580729e-06" mass="0.33357207618775" fullinertia="0.0002804154873663 0.0003466446258104 0.000346644625861 1.948696240267e-08 -1.948727287024e-08 -4.771493116426e-12" />
+        <geom name="r3_col_flywheel_right" class="collision_chassis" type="cylinder" fromto="0.005 0 0 0.010 0 0" size="0.050" contype="16" conaffinity="15" />
+      </body>
+      <body name="r3_flywheel_motor_rotor" pos="0 0 0.186">
+        <joint name="r3_flywheel_motor_joint" type="hinge" axis="1 0 0" damping="0.0002" />
+        <inertial pos="0.01480550061033 1.971890965992e-19 0" mass="0.11983436737305" fullinertia="0.0001035888506972 0.0002942802023889 0.0002942802023889 -5.810360850236e-22 -1.562524889009e-21 1.035072738474e-21" />
+      </body>
+      <body name="r3_rear_head" pos="-0.128 0 0.281">
+        <joint name="r3_rear_head_joint" type="hinge" axis="0 0 1" damping="0.01" limited="true" range="-0.5235987755983 0.5235987755983" frictionloss="0.005" solreflimit="0.004 1.0" solimplimit="0.95 0.99 0.001" />
+        <inertial pos="-0.02070652019288 6.120597779121e-05 5.029785288252e-05" mass="0.11161781570983" fullinertia="2.213317223734e-05 1.721827679024e-05 1.746351216436e-05 8.327901367678e-08 1.047962656506e-07 7.658875123461e-07" />
+        <geom name="r3_col_rear_head" class="collision_chassis" type="box" pos="-0.0099 0 -0.002038835" size="0.0221 0.0226 0.024638835" contype="512" conaffinity="15" />
+        <site name="r3_dock_rear" pos="-0.032 0 0" size="0.004" rgba="0 0 0 0" />
+        <geom name="r3_col_face_rear" class="collision_chassis" type="cylinder" size=".017" fromto="-0.031 0 0 -0.021 0 0" contype="256" conaffinity="224" />
+      </body>
+      <geom name="r3_col_upper_cabin" class="collision_chassis" type="box" pos="0 0 0.311" size="0.09 0.077 0.002" contype="16" conaffinity="15" />
+      <geom name="r3_col_lower_cabin" class="collision_chassis" type="box" pos="0 0 0.255" size="0.09 0.077 0.054" contype="16" conaffinity="15" />
+      <geom name="r3_col_fork_left" class="collision_chassis" type="box" pos="0 -0.0465 0.174" size="0.061 0.0085 0.12" contype="16" conaffinity="15" />
+      <geom name="r3_col_fork_right" class="collision_chassis" type="box" pos="0 0.0465 0.174" size="0.061 0.0085 0.12" contype="16" conaffinity="15" />
+      <geom name="r3_col_drive_guard" class="collision_chassis" type="box" pos="-0.11 0 0.186" size="0.015 0.046 0.0302" contype="16" conaffinity="15" />
+      <geom name="r3_col_door" class="collision_chassis" type="box" pos="0.0915 0 0.2285" size="0.0015 0.062 0.0265" contype="16" conaffinity="15" />
+      <geom name="r3_col_dock_front" class="collision_chassis" type="box" pos="0.1325 0 0.281" size="0.0425 0.0248 0.0248" contype="512" conaffinity="15" />
+      <geom name="r3_col_dock_left" class="collision_chassis" type="box" pos="0 -0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="15" />
+      <geom name="r3_col_dock_right" class="collision_chassis" type="box" pos="0 0.1204 0.281" size="0.021 0.0434 0.024" contype="512" conaffinity="15" />
+      <geom name="r3_col_rear_fork" class="collision_chassis" type="box" pos="-0.114 0 0.279" size="0.024 0.021 0.014" contype="512" conaffinity="15" />
+      <geom name="r3_col_deck_screw_0" class="collision_chassis" type="box" pos="-0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="16" conaffinity="15" />
+      <geom name="r3_col_deck_screw_1" class="collision_chassis" type="box" pos="-0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="16" conaffinity="15" />
+      <geom name="r3_col_deck_screw_2" class="collision_chassis" type="box" pos="0.082 -0.07 0.3" size="0.0035 0.0035 0.018" contype="16" conaffinity="15" />
+      <geom name="r3_col_deck_screw_3" class="collision_chassis" type="box" pos="0.082 0.07 0.3" size="0.0035 0.0035 0.018" contype="16" conaffinity="15" />
+      <site name="r3_imu_site" pos="0.0525 0 0.2815" size="0.004" rgba="0 0 0 0" />
+      <site name="r3_payload_deck" pos="0 0 0.313" size="0.004" rgba="0 0 0 0" />
+      <site name="r3_dock_front" pos="0.16 0 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r3_dock_left" pos="0 -0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <site name="r3_dock_right" pos="0 0.16 0.281" size="0.004" rgba="0 0 0 0" />
+      <geom name="r3_col_face_front" class="collision_chassis" type="cylinder" size=".017" fromto="0.159 0 0.281 0.149 0 0.281" contype="256" conaffinity="224" />
+      <geom name="r3_col_face_left" class="collision_chassis" type="cylinder" size=".017" fromto="0 -0.159 0.281 0 -0.149 0.281" contype="256" conaffinity="224" />
+      <geom name="r3_col_face_right" class="collision_chassis" type="cylinder" size=".017" fromto="0 0.159 0.281 0 0.149 0.281" contype="256" conaffinity="224" />
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="r0_wheel_belt_ratio" joint1="r0_wheel_motor_joint" joint2="r0_wheel_joint" polycoef="0 3 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r0_flywheel_left_belt_ratio" joint1="r0_flywheel_motor_joint" joint2="r0_flywheel_left_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r0_flywheel_right_belt_ratio" joint1="r0_flywheel_motor_joint" joint2="r0_flywheel_right_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r1_wheel_belt_ratio" joint1="r1_wheel_motor_joint" joint2="r1_wheel_joint" polycoef="0 3 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r1_flywheel_left_belt_ratio" joint1="r1_flywheel_motor_joint" joint2="r1_flywheel_left_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r1_flywheel_right_belt_ratio" joint1="r1_flywheel_motor_joint" joint2="r1_flywheel_right_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r2_wheel_belt_ratio" joint1="r2_wheel_motor_joint" joint2="r2_wheel_joint" polycoef="0 3 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r2_flywheel_left_belt_ratio" joint1="r2_flywheel_motor_joint" joint2="r2_flywheel_left_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r2_flywheel_right_belt_ratio" joint1="r2_flywheel_motor_joint" joint2="r2_flywheel_right_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r3_wheel_belt_ratio" joint1="r3_wheel_motor_joint" joint2="r3_wheel_joint" polycoef="0 3 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r3_flywheel_left_belt_ratio" joint1="r3_flywheel_motor_joint" joint2="r3_flywheel_left_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <joint name="r3_flywheel_right_belt_ratio" joint1="r3_flywheel_motor_joint" joint2="r3_flywheel_right_joint" polycoef="0 2 0 0 0" solref="0.002 1" solimp="0.99 0.999 0.0001" />
+    <weld name="mag_weld_0" site1="r0_dock_right" site2="r1_dock_left" solref="0.004 1.0" solimp="0.95 0.99 0.001" />
+    <weld name="mag_weld_1" site1="r0_dock_rear" site2="r2_dock_front" solref="0.004 1.0" solimp="0.95 0.99 0.001" />
+    <weld name="mag_weld_2" site1="r1_dock_rear" site2="r3_dock_front" solref="0.004 1.0" solimp="0.95 0.99 0.001" />
+    <weld name="mag_weld_3" site1="r2_dock_right" site2="r3_dock_left" solref="0.004 1.0" solimp="0.95 0.99 0.001" />
+  </equality>
+  <actuator>
+    <motor name="r0_wheel_motor" joint="r0_wheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.8 1.8" />
+    <motor name="r0_flywheel_motor" joint="r0_flywheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.6 1.6" />
+    <motor name="r1_wheel_motor" joint="r1_wheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.8 1.8" />
+    <motor name="r1_flywheel_motor" joint="r1_flywheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.6 1.6" />
+    <motor name="r2_wheel_motor" joint="r2_wheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.8 1.8" />
+    <motor name="r2_flywheel_motor" joint="r2_flywheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.6 1.6" />
+    <motor name="r3_wheel_motor" joint="r3_wheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.8 1.8" />
+    <motor name="r3_flywheel_motor" joint="r3_flywheel_motor_joint" gear="1" ctrllimited="true" ctrlrange="-1.6 1.6" />
+  </actuator>
+  <sensor>
+    <framequat name="r0_imu_quat" objtype="site" objname="r0_imu_site" />
+    <gyro name="r0_imu_gyro" site="r0_imu_site" />
+    <accelerometer name="r0_imu_accel" site="r0_imu_site" />
+    <jointpos name="r0_wheel_pos" joint="r0_wheel_joint" />
+    <jointvel name="r0_wheel_vel" joint="r0_wheel_joint" />
+    <jointpos name="r0_wheel_motor_pos" joint="r0_wheel_motor_joint" />
+    <jointvel name="r0_wheel_motor_vel" joint="r0_wheel_motor_joint" />
+    <jointpos name="r0_flywheel_left_pos" joint="r0_flywheel_left_joint" />
+    <jointvel name="r0_flywheel_left_vel" joint="r0_flywheel_left_joint" />
+    <jointpos name="r0_flywheel_right_pos" joint="r0_flywheel_right_joint" />
+    <jointvel name="r0_flywheel_right_vel" joint="r0_flywheel_right_joint" />
+    <jointpos name="r0_flywheel_motor_pos" joint="r0_flywheel_motor_joint" />
+    <jointvel name="r0_flywheel_motor_vel" joint="r0_flywheel_motor_joint" />
+    <jointpos name="r0_rear_head_pos" joint="r0_rear_head_joint" />
+    <jointvel name="r0_rear_head_vel" joint="r0_rear_head_joint" />
+    <framequat name="r1_imu_quat" objtype="site" objname="r1_imu_site" />
+    <gyro name="r1_imu_gyro" site="r1_imu_site" />
+    <accelerometer name="r1_imu_accel" site="r1_imu_site" />
+    <jointpos name="r1_wheel_pos" joint="r1_wheel_joint" />
+    <jointvel name="r1_wheel_vel" joint="r1_wheel_joint" />
+    <jointpos name="r1_wheel_motor_pos" joint="r1_wheel_motor_joint" />
+    <jointvel name="r1_wheel_motor_vel" joint="r1_wheel_motor_joint" />
+    <jointpos name="r1_flywheel_left_pos" joint="r1_flywheel_left_joint" />
+    <jointvel name="r1_flywheel_left_vel" joint="r1_flywheel_left_joint" />
+    <jointpos name="r1_flywheel_right_pos" joint="r1_flywheel_right_joint" />
+    <jointvel name="r1_flywheel_right_vel" joint="r1_flywheel_right_joint" />
+    <jointpos name="r1_flywheel_motor_pos" joint="r1_flywheel_motor_joint" />
+    <jointvel name="r1_flywheel_motor_vel" joint="r1_flywheel_motor_joint" />
+    <jointpos name="r1_rear_head_pos" joint="r1_rear_head_joint" />
+    <jointvel name="r1_rear_head_vel" joint="r1_rear_head_joint" />
+    <framequat name="r2_imu_quat" objtype="site" objname="r2_imu_site" />
+    <gyro name="r2_imu_gyro" site="r2_imu_site" />
+    <accelerometer name="r2_imu_accel" site="r2_imu_site" />
+    <jointpos name="r2_wheel_pos" joint="r2_wheel_joint" />
+    <jointvel name="r2_wheel_vel" joint="r2_wheel_joint" />
+    <jointpos name="r2_wheel_motor_pos" joint="r2_wheel_motor_joint" />
+    <jointvel name="r2_wheel_motor_vel" joint="r2_wheel_motor_joint" />
+    <jointpos name="r2_flywheel_left_pos" joint="r2_flywheel_left_joint" />
+    <jointvel name="r2_flywheel_left_vel" joint="r2_flywheel_left_joint" />
+    <jointpos name="r2_flywheel_right_pos" joint="r2_flywheel_right_joint" />
+    <jointvel name="r2_flywheel_right_vel" joint="r2_flywheel_right_joint" />
+    <jointpos name="r2_flywheel_motor_pos" joint="r2_flywheel_motor_joint" />
+    <jointvel name="r2_flywheel_motor_vel" joint="r2_flywheel_motor_joint" />
+    <jointpos name="r2_rear_head_pos" joint="r2_rear_head_joint" />
+    <jointvel name="r2_rear_head_vel" joint="r2_rear_head_joint" />
+    <framequat name="r3_imu_quat" objtype="site" objname="r3_imu_site" />
+    <gyro name="r3_imu_gyro" site="r3_imu_site" />
+    <accelerometer name="r3_imu_accel" site="r3_imu_site" />
+    <jointpos name="r3_wheel_pos" joint="r3_wheel_joint" />
+    <jointvel name="r3_wheel_vel" joint="r3_wheel_joint" />
+    <jointpos name="r3_wheel_motor_pos" joint="r3_wheel_motor_joint" />
+    <jointvel name="r3_wheel_motor_vel" joint="r3_wheel_motor_joint" />
+    <jointpos name="r3_flywheel_left_pos" joint="r3_flywheel_left_joint" />
+    <jointvel name="r3_flywheel_left_vel" joint="r3_flywheel_left_joint" />
+    <jointpos name="r3_flywheel_right_pos" joint="r3_flywheel_right_joint" />
+    <jointvel name="r3_flywheel_right_vel" joint="r3_flywheel_right_joint" />
+    <jointpos name="r3_flywheel_motor_pos" joint="r3_flywheel_motor_joint" />
+    <jointvel name="r3_flywheel_motor_vel" joint="r3_flywheel_motor_joint" />
+    <jointpos name="r3_rear_head_pos" joint="r3_rear_head_joint" />
+    <jointvel name="r3_rear_head_vel" joint="r3_rear_head_joint" />
+  </sensor>
+</mujoco>

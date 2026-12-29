@@ -1,10 +1,8 @@
-"""Gymnasium MuJoCo RL Environment for SwarmCycle R1B Single & Multi-Robot Velocity Tracking.
+"""Gymnasium MuJoCo RL Environment for SwarmCycle Single & Multi-Robot Velocity Tracking.
 
-Supports 4 topologies with exact actuator electrical power modeling:
-  - single     : 1 robot  (nu = 2)
-  - side_1x2   : 2 robots left-right rigid weld (nu = 4)
-  - snake_2x1  : 2 robots front-rear yaw hinge  (nu = 4)
-  - snake_3x1  : 3 robots front-rear yaw hinges (nu = 6)
+The default SwarmCycle assembly supports all eight topologies. Select
+profile="legacy" or "r1b_fit" explicitly to reproduce older experiments.
+Power is an engineering estimate of the two motors per robot.
 
 Electrical Power Model (SI Watts, from SteadyWin DD9015-1 & MAD M6C12 150KV):
   P_elec = sum_{i,j} [ max(0, tau_ij * qvel_ij) + c_cu_j * tau_ij^2 ]
@@ -28,6 +26,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[2]
 SWARM_DIR = ROOT / "simulation" / "mujoco" / "swarms"
+DEFAULT_PROFILE = "swarmcycle"
 
 # Motor limits & copper loss coefficients (R / Kt^2)
 TAU_WHEEL_MAX = 1.8      # N*m at DD9015 motor shaft (3:1 -> 5.4 N*m at wheel)
@@ -37,6 +36,7 @@ C_CU_FLY = 22.0          # W / (N*m)^2
 MAX_WHEEL_MOTOR_RADS = 62.8   # ~600 rpm at motor shaft
 MAX_FLY_MOTOR_RADS = 300.0    # ~2860 rpm at motor shaft (below 3330 rpm no-load)
 
+# Topologies with original legacy training environments.
 TOPOLOGY_N = {"single": 1, "side_1x2": 2, "snake_2x1": 2, "snake_3x1": 3}
 
 
@@ -91,25 +91,51 @@ class SwarmCycleEnv(BaseEnv):
         episode_seconds: float = 12.0,
         fixed_command: tuple[float, float] | None = None,
         seed: int | None = None,
+        profile: str = DEFAULT_PROFILE,
+        config: str = "rev_b",
     ):
         super().__init__()
-        if topology not in TOPOLOGY_N:
-            raise ValueError(f"Unknown topology: {topology}")
+        self.profile = profile
+        self.config = config
         self.topology = topology
-        self.n_robots = TOPOLOGY_N[topology]
+        self.drives = None
+        if profile in ("swarmcycle", "r1b_fit"):
+            from simulation.r1b_fit.runtime import Drives
+            if profile == "swarmcycle":
+                from simulation.swarmcycle.mjcf import load_model
+                from simulation.swarmcycle.model import HERE, read_json
+            else:
+                from simulation.r1b_fit.mjcf import load_model
+                from simulation.r1b_fit.model import HERE, read_json
+            self.model = load_model(topology, config=config, fast=fast_xml)
+            self.drives = Drives(self.model)
+            summary = read_json(HERE / "inertia_summary.json")
+            if profile == "swarmcycle":
+                mass = summary["variants"][config]["total_locked"]["mass_kg"]
+                for i in range(self.model.nu // 2):
+                    chassis = self.model.body(f"r{i}_chassis")
+                    if not math.isclose(self.model.body_subtreemass[chassis.id], mass, rel_tol=1e-8):
+                        raise ValueError("SwarmCycle mass mismatch. Regenerate the MJCF before training.")
+            self.tire = summary["geometry"]["tire"]
+            self.radius = self.tire["diameter_mm"] / 2000
+        elif profile == "legacy":
+            if topology not in TOPOLOGY_N:
+                raise ValueError(f"Unknown topology: {topology}")
+            xml_name = f"{topology}_fast.xml" if fast_xml else f"{topology}.xml"
+            xml_path = SWARM_DIR / xml_name
+            if not xml_path.is_file():
+                import sys
+                if str(ROOT) not in sys.path:
+                    sys.path.insert(0, str(ROOT))
+                from simulation.scripts.compose_mjcf import build_topology_xml
+                xml_path = build_topology_xml(topology, fast_headless=fast_xml)
+            self.model = mujoco.MjModel.from_xml_path(str(xml_path))
+        else:
+            raise ValueError(f"Unknown profile: {profile}")
+        self.n_robots = self.model.nu // 2
         self.energy_weight = float(energy_weight)
         self.fixed_command = fixed_command
 
-        xml_name = f"{topology}_fast.xml" if fast_xml else f"{topology}.xml"
-        xml_path = SWARM_DIR / xml_name
-        if not xml_path.is_file():
-            import sys
-            if str(ROOT) not in sys.path:
-                sys.path.insert(0, str(ROOT))
-            from simulation.scripts.compose_mjcf import build_topology_xml
-            xml_path = build_topology_xml(topology, fast_headless=fast_xml)
-
-        self.model = mujoco.MjModel.from_xml_path(str(xml_path))
         self.data = mujoco.MjData(self.model)
         self.substeps = 20  # 20 * 0.001s = 0.02s (50 Hz control)
         self.dt = self.model.opt.timestep * self.substeps
@@ -157,6 +183,14 @@ class SwarmCycleEnv(BaseEnv):
             wz = float(self.rng.uniform(-0.6, 0.6))
         return np.array([vx, wz], dtype=np.float32)
 
+    def _body_velocity(self, quat, qvel):
+        v = _world_to_body_vec(quat, qvel[:3])
+        if self.drives is not None:
+            # Relative to the axle, which sits +R above the free joint.
+            v[0] += self.radius * qvel[4]
+            v[1] -= self.radius * qvel[3]
+        return v
+
     def _get_obs(self) -> np.ndarray:
         parts = [self.cmd]
         for i in range(self.n_robots):
@@ -164,7 +198,7 @@ class SwarmCycleEnv(BaseEnv):
             qvel = self.data.qvel[self.root_qvel_adr[i]:self.root_qvel_adr[i] + 6]
             quat = qpos[3:7]
             _, _, _, proj_g = _quat_to_euler_and_g(quat)
-            v_body = _world_to_body_vec(quat, qvel[0:3])
+            v_body = self._body_velocity(quat, qvel)
             w_body = qvel[3:6].astype(np.float32)  # MuJoCo freejoint angvel is already in body frame!
             wm_vel = float(self.data.qvel[self.wheel_mdof[i]]) / 30.0
             fm_vel = float(self.data.qvel[self.fly_mdof[i]]) / 150.0
@@ -178,20 +212,26 @@ class SwarmCycleEnv(BaseEnv):
         return np.concatenate(parts).astype(np.float32)
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
+        if gym is not None:
+            super().reset(seed=seed)
         if seed is not None:
             self.rng = np.random.default_rng(seed)
-        mujoco.mj_resetData(self.model, self.data)
-
         # Small random initial tilt perturbation (coherent across welded robots to avoid initial constraint impulse)
-        init_roll = float(self.rng.uniform(-0.04, 0.04)) if self.topology != "side_1x2" else 0.0
-        init_pitch = float(self.rng.uniform(-0.04, 0.04)) if self.topology in ("single", "side_1x2") else 0.0
-        cr, sr = math.cos(init_roll / 2), math.sin(init_roll / 2)
-        cp, sp = math.cos(init_pitch / 2), math.sin(init_pitch / 2)
-        q_init = np.array([cr * cp, sr * cp, cr * sp, -sr * sp], dtype=np.float64)
-        for i in range(self.n_robots):
-            adr = self.root_qpos_adr[i]
-            self.data.qpos[adr + 3:adr + 7] = q_init
-        mujoco.mj_forward(self.model, self.data)
+        roll_free = self.topology == "single" or self.topology.startswith("snake_")
+        pitch_free = self.topology == "single" or self.topology.startswith("side_")
+        init_roll = float(self.rng.uniform(-0.04, 0.04)) if roll_free else 0.0
+        init_pitch = float(self.rng.uniform(-0.04, 0.04)) if pitch_free else 0.0
+        if self.drives is not None:
+            from simulation.r1b_fit.runtime import reset_pose
+            reset_pose(self.model, self.data, self.topology, init_roll, init_pitch, tire=self.tire)
+        else:
+            mujoco.mj_resetData(self.model, self.data)
+            cr, sr = math.cos(init_roll / 2), math.sin(init_roll / 2)
+            cp, sp = math.cos(init_pitch / 2), math.sin(init_pitch / 2)
+            q_init = np.array([cr * cp, sr * cp, cr * sp, -sr * sp], dtype=np.float64)
+            for adr in self.root_qpos_adr:
+                self.data.qpos[adr + 3:adr + 7] = q_init
+            mujoco.mj_forward(self.model, self.data)
 
         self.cmd = self._sample_command()
         self.prev_action[:] = 0.0
@@ -201,30 +241,34 @@ class SwarmCycleEnv(BaseEnv):
     def step(self, action: np.ndarray):
         act = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
 
-        # Compute realistic motor torque with simple back-EMF speed limit
-        ctrl = np.zeros(self.act_dim, dtype=np.float64)
-        for i in range(self.n_robots):
-            w_vel = float(self.data.qvel[self.wheel_mdof[i]])
-            f_vel = float(self.data.qvel[self.fly_mdof[i]])
-            tau_w = float(act[2 * i]) * TAU_WHEEL_MAX
-            tau_f = float(act[2 * i + 1]) * TAU_FLY_MAX
-            # Prevent accelerating past no-load speed
-            if tau_w * w_vel > 0 and abs(w_vel) > MAX_WHEEL_MOTOR_RADS:
-                tau_w = 0.0
-            if tau_f * f_vel > 0 and abs(f_vel) > MAX_FLY_MOTOR_RADS:
-                tau_f = 0.0
-            ctrl[2 * i] = tau_w
-            ctrl[2 * i + 1] = tau_f
-
-        # Integrate substeps and accumulate exact electrical power
+        if self.drives is not None:
+            # Re-evaluate the shaft envelope at every physics substep.
+            ctrl = self.drives.command(act * self.model.actuator_ctrlrange[:, 1])
+        else:
+            # Reproduce the original once-per-action back-EMF cut-off.
+            ctrl = np.zeros(self.act_dim, dtype=np.float64)
+            for i in range(self.n_robots):
+                w_vel = float(self.data.qvel[self.wheel_mdof[i]])
+                f_vel = float(self.data.qvel[self.fly_mdof[i]])
+                tau_w = float(act[2 * i]) * TAU_WHEEL_MAX
+                tau_f = float(act[2 * i + 1]) * TAU_FLY_MAX
+                if tau_w * w_vel > 0 and abs(w_vel) > MAX_WHEEL_MOTOR_RADS:
+                    tau_w = 0.0
+                if tau_f * f_vel > 0 and abs(f_vel) > MAX_FLY_MOTOR_RADS:
+                    tau_f = 0.0
+                ctrl[2 * i] = tau_w
+                ctrl[2 * i + 1] = tau_f
+        # Integrate substeps and estimate electrical power
         p_wheel_acc = 0.0
         p_fly_acc = 0.0
         self.data.ctrl[:] = ctrl
         for _ in range(self.substeps):
+            if self.drives is not None:
+                self.drives.apply(self.data, ctrl)
             mujoco.mj_step(self.model, self.data)
             for i in range(self.n_robots):
-                tw = ctrl[2 * i]
-                tf = ctrl[2 * i + 1]
+                tw = self.data.ctrl[2 * i]
+                tf = self.data.ctrl[2 * i + 1]
                 qw = float(self.data.qvel[self.wheel_mdof[i]])
                 qf = float(self.data.qvel[self.fly_mdof[i]])
                 p_wheel_acc += max(0.0, tw * qw) + C_CU_WHEEL * (tw * tw)
@@ -244,9 +288,13 @@ class SwarmCycleEnv(BaseEnv):
             if not np.all(np.isfinite(qpos)) or not np.all(np.isfinite(qvel)):
                 fallen = True
                 break
-            roll, pitch, _, _ = _quat_to_euler_and_g(qpos[3:7])
-            v_body = _world_to_body_vec(qpos[3:7], qvel[0:3])
-            vxs.append(float(v_body[0]))
+            roll, pitch, yaw, _ = _quat_to_euler_and_g(qpos[3:7])
+            if self.drives is not None:
+                # Use horizontal axle speed for the task, as in the Ø152 balance controller.
+                from control.swarmcycle_controllers import axle_velocity
+                vxs.append(axle_velocity(self.data, i, yaw, self.radius, roll, pitch)[0])
+            else:
+                vxs.append(float(_world_to_body_vec(qpos[3:7], qvel[0:3])[0]))
             wzs.append(float(qvel[5]))
             tilts_sq.append(roll * roll + pitch * pitch)
             qf = float(self.data.qvel[self.fly_mdof[i]])

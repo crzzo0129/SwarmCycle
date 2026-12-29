@@ -1,0 +1,9 @@
+# Training and runtime, tested on Python 3.12. CAD rebuild dependencies live at the repository root.
+numpy>=2.2,<3
+mujoco==4.1.0
+scipy>=1.13,<2
+gymnasium>=1.0,<2
+stable-baselines3>=2.5,<3
+torch>=2.6,<3
+imageio>=2.35
+imageio-ffmpeg>=0.5

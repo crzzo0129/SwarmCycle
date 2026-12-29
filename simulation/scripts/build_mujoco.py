@@ -60,7 +60,7 @@ R_M = R_W - R_C  # 0.0625 m major radius
 def write_binary_stl(path: Path, triangles: list[tuple[np.ndarray, np.ndarray, np.ndarray]]) -> None:
     """Write a list of (v0, v1, v2) triangles (each shape (3,)) as binary STL."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    header = b"SwarmCycle R1B MuJoCo Mesh (SI meters)".ljust(80, b"\x00")
+    header = b"SwarmCycle MuJoCo Mesh (SI meters)".ljust(80, b"\x00")
     buf = bytearray()
     buf.extend(header)
     buf.extend(struct.pack("<I", len(triangles)))
@@ -87,15 +87,18 @@ def tessellate_shapes_to_stl(
     origin_m: np.ndarray,
     out_path: Path,
     deflection_mm: float = 0.45,
+    *, ground_z_mm: float = GROUND_Z_MM,
 ) -> int:
     """Tessellate OCP shapes (mm) into a single binary STL in meters relative to origin_m."""
     tris: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    # OCP 8 exposes the TopoDS casts without the former static-method suffix.
+    cast_face = TopoDS.Face_s if hasattr(TopoDS, "Face_s") else TopoDS.Face
     ox, oy, oz = float(origin_m[0]), float(origin_m[1]), float(origin_m[2])
     for shape in shapes:
         BRepMesh_IncrementalMesh(shape, deflection_mm, False, 0.35, True)
         exp = TopExp_Explorer(shape, TopAbs_FACE)
         while exp.More():
-            face = TopoDS.Face_s(exp.Current())
+            face = cast_face(exp.Current())
             loc = TopLoc_Location()
             tri = BRep_Tool.Triangulation_s(face, loc)
             if tri is not None:
@@ -107,7 +110,7 @@ def tessellate_shapes_to_stl(
                     p = tri.Node(i).Transformed(trsf)
                     verts[i - 1, 0] = p.X() * 0.001 - ox
                     verts[i - 1, 1] = p.Y() * 0.001 - oy
-                    verts[i - 1, 2] = (p.Z() - GROUND_Z_MM) * 0.001 - oz
+                    verts[i - 1, 2] = (p.Z() - ground_z_mm) * 0.001 - oz
                 for t_idx in range(1, tri.NbTriangles() + 1):
                     i1, i2, i3 = tri.Triangle(t_idx).Get()
                     if rev:

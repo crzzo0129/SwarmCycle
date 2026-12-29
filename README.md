@@ -2,9 +2,30 @@
 
 **SwarmCycle: Reconfigurable Locomotion with Collectives of Balancing Unicycles**
 
-SwarmCycle 是一套基于极简双电机自平衡独轮模块（**R1B 齐平顶四向磁吸版**）的可重构多机器人集群研究平台。单机自身开环不稳定、欠驱动且受圆冠胎非完整纯滚动约束；通过腰部**四向非对称电磁对接接口**（左右刚性 V 槽 + 前刚性母棱台 / 后置 `±30°` 被动偏航铰链公棱台），同构模块可在运动中动态耦合与拓扑重构，涌现出单机不具备的**零飞轮静稳定驻留、零速原地差速转向、窄通道多节铰接穿行、外链解耦无搓地转弯（Break-1-Keep-1）以及免改装共享重载搬运**等多种运动模态。
+SwarmCycle 是一套由自平衡独轮机器人组成的可重构集群平台。单车使用 Ø152 圆冠轮、双惯性飞轮和四向磁吸接口。侧向接口支持并排组合，后端铰链允许相邻车体相对偏转。
 
-![SwarmCycle R1B MuJoCo 三视图](simulation/mujoco/preview.png)
+## SwarmCycle 训练模型
+
+[整车 STEP](hardware/cad/SwarmCycle.step) · [装配索引](hardware/solidworks/整车/整车装配索引.csv) · [零件清单](hardware/solidworks/整车/整车零件清单.csv)
+
+[SwarmCycle 训练模型](simulation/swarmcycle/README.md) · [独立训练包](outputs/SwarmCycle_training.zip) · [单车场景](simulation/swarmcycle/scene.xml) · [八种构型](simulation/swarmcycle/swarms/) · [验证记录](simulation/swarmcycle/verification_report.json)
+
+Gymnasium 和 PPO 默认加载当前整车 STEP 生成的 MuJoCo 模型。单电池、安装独立 IMU、无外载时估重 5.038 kg。基准控制器下单车和纵列仍有直行偏航，详见训练说明。
+
+在项目根目录运行以下命令。去掉 `--view` 可进行无窗口测试。
+
+```sh
+python -m pip install -r simulation/swarmcycle/requirements.txt
+python -m simulation.swarmcycle.run --view --roll-deg 1 --pitch-deg -2
+python -m control.rl.smoke_train
+python -m control.rl.train_ppo --topology single
+```
+
+训练及验证所需的模型和脚本均已包含。重建模型可按训练说明执行到打包步骤，刷新硬件首页仅适用于另装完整硬件工程的工作区。复现下方论文实验时，训练脚本显式加上 `--profile legacy`。早期 Ø152 试装数据未随训练包或本次更新发布。
+
+## 论文实验与历史硬件
+
+![SwarmCycle 论文实验的 MuJoCo 三视图](simulation/mujoco/preview.png)
 
 ---
 
@@ -15,13 +36,14 @@ SwarmCycle 是一套基于极简双电机自平衡独轮模块（**R1B 齐平顶
 ```text
 SwarmCycle/
 ├── hardware/                    # 硬件工程：参数化 CAD、SolidWorks 原生工程、BOM 与离线 3D 演示
-│   ├── cad/                     # 主线 R1B 齐平顶四向磁吸版 STEP、1×2/2×2 跨桥、打印件 STL 与 3D 预览
+│   ├── cad/                     # 论文实验 STEP、1×2/2×2 跨桥、打印件 STL 与 3D 预览
 │   ├── solidworks/              # SolidWorks 2025 原生特征树工程（64 零件 + 9 子装配体 + 爆炸视图）
 │   ├── bom/                     # 机械与电控完整采购 BOM（Excel / CSV）及选型接线说明
 │   ├── demos/                   # 离线 3D 交互拓扑演示（4 机十场景、货运全方案、16 机 Zipper 网络）
 │   ├── scripts/                 # OpenCascade 参数化建模、SolidWorks COM 自动化与预览页生成脚本
 │   └── legacy/                  # 早期硬件迭代归档（初版齐平机身、中央 H 车钩、Ø154 半球拱顶版）
 ├── simulation/                  # 动力学建模与高保真 MuJoCo 物理仿真
+│   ├── swarmcycle/             # 当前训练模型、八种构型、重建脚本与验证记录
 │   ├── dynamics/                # 基于 CAD 精确提取的 3×3 惯量张量与拉格朗日线性化动力学模型
 │   ├── mujoco/                  # 单机 (swarmcycle_r1b.xml) 与多机编队 (swarms/*.xml) MJCF 及渲染图
 │   └── scripts/                 # MJCF 自动生成、多机拓扑拼装、交叉校验与爆炸渲染脚本
@@ -44,7 +66,7 @@ SwarmCycle/
 
 ---
 
-## 核心模块导航
+## 论文实验模块导航
 
 ### 1. 硬件 CAD、SolidWorks 与采购清单 (`hardware/`)
 
@@ -80,7 +102,7 @@ SwarmCycle/
 
 ---
 
-## 快速运行指南
+## 复现论文实验
 
 环境要求：Python 3.12+，先安装依赖：
 

@@ -1,0 +1,23 @@
+<mujoco model="SwarmCycle_scene">
+  <include file="SwarmCycle.xml" />
+  <statistic center="0 0 0.192" extent="0.64" />
+  <visual>
+    <headlight diffuse=".48 .47 .46" ambient=".43 .44 .47" specular=".12 .12 .12" />
+    <global azimuth="140" elevation="-16" offwidth="1440" offheight="1080" />
+    <quality shadowsize="3072" offsamples="4" />
+    <map shadowclip="1" znear=".025" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".67 .75 .82" rgb2=".86 .89 .92" width="256" height="1536" />
+    <texture type="2d" name="grid" builtin="checker" mark="edge" rgb1=".78 .81 .84" rgb2=".74 .77 .81" markrgb=".65 .69 .74" width="300" height="300" />
+    <material name="floor" texture="grid" texuniform="true" texrepeat="5 5" />
+  </asset>
+  <worldbody>
+    <light pos=".8 -1.1 2" dir="-.40 .35 -1" directional="true" diffuse=".5 .48 .45" specular=".17 .17 .17" castshadow="true" />
+    <light pos="-.3 .4 1.5" dir=".3 -.6 -.8" directional="true" diffuse=".17 .19 .22" specular=".20 .20 .21" castshadow="false" />
+    <geom name="floor" type="plane" size="0 0 .05" material="floor" contype="1" conaffinity="7" condim="4" friction="1.0 0.005 0.0005" />
+    <camera name="iso_front" pos=".55 -.51 .40" xyaxes=".68 .73 0 -.20 .18 .96" />
+    <camera name="side_left" pos="0 -.72 .202" xyaxes="1 0 0 0 0 1" />
+    <camera name="iso_rear" pos="-.53 .51 .42" xyaxes="-.69 -.72 0 .21 -.21 .95" />
+  </worldbody>
+</mujoco>

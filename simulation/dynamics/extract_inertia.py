@@ -34,7 +34,10 @@ from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TCollection import TCollection_ExtendedString
-from OCP.TDF import TDF_LabelSequence
+try:
+    from OCP.TDF import TDF_LabelSequence
+except ImportError:  # OCP 8
+    from OCP.collections import Sequence_TDF_Label as TDF_LabelSequence
 from OCP.TDataStd import TDataStd_Name
 from OCP.TDocStd import TDocStd_Document
 from OCP.XCAFDoc import XCAFDoc_DocumentTool
@@ -83,8 +86,8 @@ def parallel_axis_shift(I_com: np.ndarray, mass: float, r: np.ndarray) -> np.nda
     return I_com + mass * (np.dot(r, r) * np.eye(3) - np.outer(r, r))
 
 
-def load_step_shapes(step_path: Path):
-    """Return list of (name, shape) for all leaf solids in the STEP assembly."""
+def load_step_shapes(step_path: Path, *, with_paths=False):
+    """Return (name, shape) leaves or (definition path, XYZ in mm, shape) with paths."""
     doc = TDocStd_Document(TCollection_ExtendedString("MDTV-XCAF"))
     reader = STEPCAFControl_Reader()
     reader.SetNameMode(True)
@@ -104,37 +107,42 @@ def load_step_shapes(step_path: Path):
 
     items = []
 
-    def visit(lbl, parent_loc: TopLoc_Location):
+    def visit(lbl, parent_loc: TopLoc_Location, parents=()):
         loc = parent_loc.Multiplied(st.GetLocation_s(lbl))
         ref_lbl = TDF_Label()
         target = ref_lbl if st.GetReferredShape_s(lbl, ref_lbl) else lbl
+        path = parents + (get_name(target),) if with_paths else ()
         if st.IsAssembly_s(target):
             sub = TDF_LabelSequence()
             st.GetComponents_s(target, sub)
             for idx in range(1, sub.Length() + 1):
-                visit(sub.Value(idx), loc)
+                visit(sub.Value(idx), loc, path)
         else:
             name = get_name(lbl) or get_name(target)
             shape = st.GetShape_s(target)
             if not loc.IsIdentity():
                 shape = shape.Moved(loc)
-            items.append((name, shape))
+            if with_paths:
+                items.append((path, loc.Transformation().TranslationPart().Coord(), shape))
+            else:
+                items.append((name, shape))
 
     for i in range(1, free.Length() + 1):
         visit(free.Value(i), TopLoc_Location())
     return items
 
 
-def shape_inertia_at_com(shape, mass_kg: float):
+def shape_inertia_at_com(shape, mass_kg: float, *, ground_z_mm: float = GROUND_Z_MM, props=None):
     """Compute (com_m_ground_frame, I_com_kg_m2) from an OCP shape scaled to mass_kg."""
-    props = GProp_GProps()
-    BRepGProp.VolumeProperties_s(shape, props)
+    if props is None:
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape, props)
     vol_mm3 = abs(float(props.Mass()))
     c_mm = props.CentreOfMass()
     com_m = np.array([
         c_mm.X() / 1000.0,
         c_mm.Y() / 1000.0,
-        (c_mm.Z() - GROUND_Z_MM) / 1000.0,
+        (c_mm.Z() - ground_z_mm) / 1000.0,
     ], dtype=float)
 
     if vol_mm3 <= 1e-12 or mass_kg <= 0.0:

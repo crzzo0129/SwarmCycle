@@ -1,0 +1,429 @@
+{
+  "assembly": "整车/SwarmCycle.SLDASM",
+  "sha256": "c5933f1eb6926db6c32d6391f52376fdf3e034fae8c5a9c9362cfeab84053664",
+  "electronic_step_sha256": "b2e1aff0ba29d1ee77ef7aceecc9da95914f971648de06cf4630088fdc84d666",
+  "open": {
+    "errors": 0,
+    "warnings": 0,
+    "need_rebuild": 0
+  },
+  "instances": 310,
+  "unique_files": 136,
+  "linked_files": 148,
+  "groups": {
+    "A01": 15,
+    "A02": 27,
+    "A03D": 87,
+    "A04": 8,
+    "A05D": 35,
+    "A06D": 69,
+    "A07": 9,
+    "A08": 42,
+    "A09": 18
+  },
+  "revised_files": 32,
+  "revised_instances": 75,
+  "explode_steps": 45,
+  "verified_exploded_positions": 310,
+  "interferences": [],
+  "scope": "SolidWorks 2025，合拢重建。包含隐藏体，排除相切和同一多实体零件内部。爆炸偏移单独验证。未验证实物公差、线束变形和承载。",
+  "linked_sha256": {
+    "DD9015-1_双六角固定座/01_电机座与叉板/D37_DD9015-1_输出法兰转20T适配件_试配.SLDPRT": "b3519fb4f612e102c8335f75e3ff2d4a6ef3710b4e8a97e5ef770f47963dd6c8",
+    "DD9015-1_双六角固定座/01_电机座与叉板/L01_6900_左外支承.SLDPRT": "24f62b681b31be1f19a538c0b243a60612be204b8cdee58caf213d18d2198b9e",
+    "DD9015-1_双六角固定座/01_电机座与叉板/R01_DD9015-1_右固定电机座.SLDPRT": "470d7c0f866aed1dba64d26503104b2bf408c89c087638cba0f5f2197e718b17",
+    "DD9015-1_双六角固定座/02_双六角张紧轮/E01_内偏心套_D形孔.SLDPRT": "109486d20a3911d82a5fb61a4782c1247f10e0a44221764011b8e4140c7df07a",
+    "DD9015-1_双六角固定座/02_双六角张紧轮/E02_压带滚套_6900.SLDPRT": "5effc1f71b23a27c1dadb226ef35840f8e836e8863cadfe3fa281d24bbf8da1e",
+    "DD9015-1_双六角固定座/02_双六角张紧轮/E10_外调节头_对边12.SLDPRT": "5ee0577a31d04d77273d330e2a0bf09d3d53cad33f4339fb5abd794733ffa71c",
+    "DD9015-1_双六角固定座/02_双六角张紧轮/E11_外退双六角锁片_30度.SLDPRT": "4709ded2096368b297c0251fa24c637fda4aa37269697f4bd919de486073db35",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/D38_法兰圆柱头螺钉_M4x6.SLDPRT": "31d715a106fd835772a1704a7bbd7b6cc014562cb8cf1fd4df44971896b07cf7",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/D39_6900-2RS_左外支承轴承.SLDPRT": "e55f42f7f655a9f0d3f0bf563373267660e4dd48550389ceeeff91e4204cedff",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E03_6900-2RS_压带轮轴承.SLDPRT": "da8dffc6fc9a8e90195d52f5e72940b51211d81368d11ce56232112cbeb0ac7f",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E06_M4x35_内六角圆柱头螺钉.SLDPRT": "6c87726ce18dbb5ef8d9b8bebe57cf5cadd817b74b5ed6f6c41cffebb0887a96",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E07_M4平垫_9x0.8.SLDPRT": "3a71b62bd0c22a89a60b1271f4c6d890c9852a618856e9daee9000a10e2f3cf8",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E09_M4尼龙锁紧螺母_高5.SLDPRT": "ccfe6b5d01b312d81eddaaa7c285d1535441bacb9155298a015c97aabf3db8d3",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E12_M4x20_内六角圆柱头螺钉.SLDPRT": "f5485a210e09914fe3b28270d4673367585d60c4367113a46035df74d2a043c8",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/E14_M4六角螺母_高3.2.SLDPRT": "acde9e5bf6988db6fe235e441c6f781ff89030e1ca581eb21ca2a99b43afcadf",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/LB1_M4x16_内六角圆柱头螺钉.SLDPRT": "bd40e4f59d9cf5dd40a33bedd1c0f38b18d12a9fa8bca1bfc84f03d93c9f3460",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/LB2_M4大平垫_12x1.SLDPRT": "b06409e8780e657ffb8dc914a6a460adf3083d9f604d08b0fc0955b31bc9e1c7",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/M01_M4x10_内六角圆柱头螺钉.SLDPRT": "825fd4b481a287df72c39d38db052ce9e404efdc600f1129c418d8b5f776a945",
+    "DD9015-1_双六角固定座/03_轴承与紧固件/RB1_M4x45_内六角圆柱头螺钉.SLDPRT": "b14ee3e45e4164dc12c54b653f54d1f6f78ce6f02dc8ad4b4d842f540be3ee62",
+    "DD9015-1_双六角固定座/04_传动参考/D20_HTD3M_60T从动带轮_参考.SLDPRT": "192073709db6e2b96bd700ec7af904846ac2c1c8614559605c642fb9a3b81deb",
+    "DD9015-1_双六角固定座/04_传动参考/D21_HTD3M_20T主动带轮_参考.SLDPRT": "e30ab5c31f20566f88eab38cde3695912bc34150bcffd2dc0b29eae116195f69",
+    "DD9015-1_双六角固定座/04_传动参考/D22_459-3M-9_三轮相切带路_120度.SLDPRT": "fca109b5dabfac3f83ac531f143f91b9e39459d72999cc65bea8b3bf94544ad7",
+    "DD9015-1_双六角固定座/04_传动参考/D23_SteadyWin_DD9015-1_供应商外形.SLDPRT": "8943890e398e9c3468a8d0f065389e090ed126dcb722f5e7522f7734a7e8a366",
+    "KP08_长槽飞轮支承/MF-020A_后长槽托架_左右共用.SLDPRT": "ea9d7ed25b292e6b5ba97b6653a6809e7174805fb9fb2467d53d08e2d57063e2",
+    "KP08_长槽飞轮支承/MF-020K_M4×16_内六角沉头螺钉.SLDPRT": "7816d93d806b7c56164d17d884f6d2d13ea1fb6c4a9a6ddf3bab4819f73430ac",
+    "KP08_长槽飞轮支承/MF-020L_左前长槽托架.SLDPRT": "e8d1c89cf4f75b1201a26b5ca17354b0d69c3f49348676ba7941c0db088acd9a",
+    "KP08_长槽飞轮支承/MF-020R_右前长槽托架.SLDPRT": "24a0ad8d6c4a72500155144183e9213198c26ba35dba7898888e1239f0e0ea80",
+    "KP08_长槽飞轮支承/MF-025K_KP08_Ø8立式轴承座.SLDPRT": "9f20424063bd475f7930eda7c6eee03229df8e77f8051256603b303f80d38a01",
+    "KP08_长槽飞轮支承/MF-025N_M4_法兰螺母.SLDPRT": "e7f57521e16e9e06d5ce6515efb62fae7f3b5af549db630a248fa4b23ef8a873",
+    "KP08_长槽飞轮支承/MF-025S_M4×20_内六角圆柱头螺栓.SLDPRT": "2493f1076176ecb2761451e8b4d6b0cbb5176ddd2eed10bc6921d1895c54b971",
+    "KP08_长槽飞轮支承/MF-025W_M4_平垫_4.3×8×0.8.SLDPRT": "e4d784f6920d64fd72999785fc043e6f7f5c9bd04ef35a2faa0ce538226492b5",
+    "MAD电机座与防撞笼/M2A_尾插式主跨桥电机架.SLDPRT": "3210f6647c614de1dc9091818099a1d67ae8c2fafc2b9be1c6b5f52af1695161",
+    "MAD电机座与防撞笼/M2C_MAD_M6C12_IPE_150KV.SLDPRT": "42cb947df708e38a7d57b5f7be2c7fb4a299161d2c2fe147a5b546fc61b451bf",
+    "MAD电机座与防撞笼/M2F_M3嵌件_安装包络_D4.2x5.SLDPRT": "a762187ec102eaa72bc98cf8b957324d2d0d34eda9a097f53c8444aca4daa353",
+    "WHEELTEC_152圆冠轮/W01_WHEELTEC_Ø152×46_圆冠蜂窝胎.SLDPRT": "1d0c207e5e4a8dcca98264e465d94001cafbddd0085c5ba6b9a2c92ee97b9a4b",
+    "WHEELTEC_152圆冠轮/W02_钢轮辋_双三孔.SLDPRT": "95374fe5e5d9336d585f2d51c5833651f8da37a82c24ec1506f9816c047e7c7e",
+    "WHEELTEC_152圆冠轮/W03_原装联轴器_Ø12通孔试配.SLDPRT": "eaf0c647b5a08fc2d0b7ca9e03408b062b0d537b40795f41ca4500bdafd81c97",
+    "WHEELTEC_152圆冠轮/W04_Ø12贯通轮轴_双键槽.SLDPRT": "8936a2bc183cd48aa5d3f2ab4fc423e138bffd12bba60d8efa204652eae2c18a",
+    "WHEELTEC_152圆冠轮/W05_轮毂平键_4×4×16.SLDPRT": "34fa3e326981b8b57e38daaaa0ed53bb319dc2a05f706c557b8ec65e71c1e32a",
+    "WHEELTEC_152圆冠轮/W06_左轴承与带轮隔套_Ø12_L1.SLDPRT": "6ea008d37cb7132bad8d8786844ae397b95aaf71ae1bdf97ee3f109e6f9031b1",
+    "WHEELTEC_152圆冠轮/W07_联轴器与右轴承隔套_Ø12_L12.1.SLDPRT": "eadff87c9ceb988e61571d7e5c44084e426f012329b987549ec741d7cfccddd1",
+    "分体磁座/01_连杆与磁座/MF-054A_左右通用连杆.SLDPRT": "4c7b0558bc7ae2f760fa844967907fedef1d158727d7a4ead4c6a3478fea33b0",
+    "分体磁座/01_连杆与磁座/MF-054B_左右通用磁座与双V轨.SLDPRT": "934eb910d217b7795238ca1c0f1aa4a8ecc0291faed6f9c69bcd028c4af8028c",
+    "分体磁座/01_连杆与磁座/MF-055A_前连杆.SLDPRT": "09730dd853014acfb5f9d93c049ff32c159649de6b79081378a2c161b7e7d725",
+    "分体磁座/01_连杆与磁座/MF-055B_前磁座与母锥.SLDPRT": "bb104fa26359a4ddcbd1408f93dca35416a5d759ee1de2faa1e2a745c099b43e",
+    "分体磁座/01_连杆与磁座/MF-056B_后固定叉及下引线道.SLDPRT": "cb3dbbd2ffabf49a775c5ff062d0094812e3c2558c2e0e73a4b174814a34eb0a",
+    "分体磁座/01_连杆与磁座/MF-057A_后摆动连杆.SLDPRT": "36c27a5465ba77b6f0431b121e4a4051d9fa7327513451ec9d44d9e9c42c2ba7",
+    "分体磁座/01_连杆与磁座/MF-057B_后磁座与公锥.SLDPRT": "5a256018b94b7250c6aa02a9572d5e478c0cb4f0452912a881deda481d87f18d",
+    "分体磁座/02_后座铰链/MF-058A_后座衬套_内径6.10.SLDPRT": "74ed4b20c0f2f6935546f38d55637c6be412d049895935c2d0a249889bfea1b0",
+    "分体磁座/02_后座铰链/MF-059B_后座销轴_D6.SLDPRT": "cff8c1d13134fdfaeb14e99ff26ac2eae3ca6bf07cb22d1e1600bf4f9bd12d69",
+    "分体磁座/02_后座铰链/MF-060R_轴端挡圈包络.SLDPRT": "1326f5dd9d543a91c746b4e56e1047900e50806eb10779cd75caf616e54980c0",
+    "分体磁座/03_磁铁与紧固件/M3-10_分体连接螺钉.SLDPRT": "b29f2401c14fb10b6baf423fdb1b55cb72f25a36b0ad9d0c76751f4a5fc42050",
+    "分体磁座/03_磁铁与紧固件/M3-INS_热熔嵌件包络.SLDPRT": "4d31be55462880e8db500398d7e0602a3ce81969db4289e0254cf4c4ce30c5ce",
+    "分体磁座/03_磁铁与紧固件/M4-08_后磁铁背锁螺钉.SLDPRT": "9a53c55483a2930f0c5d0238700a06f15af9409948283d5e07450699d93d4e08",
+    "分体磁座/03_磁铁与紧固件/M4-10_前及侧磁铁背锁螺钉.SLDPRT": "f23498fd4601610e68dde33fd61805c35e1ae124593f11d2d19d984a955c4429",
+    "分体磁座/03_磁铁与紧固件/M4-FL_法兰安装螺钉包络.SLDPRT": "e682b77f7d8a117a2c7c25f41f19df36dc792d3e93b8e094e312f7c416d6bed2",
+    "分体磁座/03_磁铁与紧固件/P34-A_电磁铁杯体.SLDPRT": "e6c277ecb93f029c56d052acd1ea084a60dd89347af1dc828354e15fabed2f85",
+    "分体磁座/03_磁铁与紧固件/P34-B_电磁铁内外磁极.SLDPRT": "ca06ea5199bce33248d5b9555d3568854c6c1b474f490c198433f47329a4b24c",
+    "分体磁座/03_磁铁与紧固件/P34-C_电磁铁隔磁环.SLDPRT": "35ada2b0485d7b97f2bbe5c7e45b9254fd38b5d1ee3876a2ee0aec2bc013940b",
+    "分体磁座/07_装配参考/01_后座机械试装.SLDASM": "d954c0547dc2f4412caa68927acc67d6d422c140e2228212f2179e36e9bade12",
+    "分体磁座/07_装配参考/02_前座机械试装.SLDASM": "df362ad909ee4b118f34b9aa0d102265a5777eb7f4dbd47786f4fc34ba305d97",
+    "分体磁座/07_装配参考/03_侧座机械试装_左右通用.SLDASM": "61848c30d9cd8f3340bf31350036621acd7919f0d8a8645bc7f3183af016f930",
+    "子装配体/A01_滚动轮与轮轴.SLDASM": "1470fc9e4f4b41249324543fd2d521d883ee60518e89ebf7963ab8a4b8a449e6",
+    "子装配体/A02_DD9015与滚动轮传动.SLDASM": "3b440fd4e6ee31ca9301aef0763c9857fcaf79987a61f9969d2fa9b7c961e46d",
+    "子装配体/A04_双飞轮与防窜动轴系.SLDASM": "efe84e8fdfe02a159fe1f08a434d0ddc96ebf1aa70509590031bb5abdb495862",
+    "子装配体/A07_齐平载荷顶机身与前门.SLDASM": "2674e9a7ccc5f301e074ff97311eeed63d8557543d34d48a189d72e0360b841e",
+    "子装配体/A08_前左右分体磁座.SLDASM": "ecc69df85ed9ad9e4ac4734bb8065d18d5b3b9e235abf690a5ddfe5a12326edb",
+    "子装配体/A09_后分体磁座与铰链.SLDASM": "8a28fc703c54962d2fa46da38fcfec662de0894604a1fef714d4c37c65451c67",
+    "电子舱/A03/LB1L_滚轮低头M4x16.SLDPRT": "d90a554a5d555dbfc41ece495c9032f33bb02dbebbc83ca3863466cbc67fa79e",
+    "电子舱/A03/M2B_护笼_AUX圆角让位.SLDPRT": "43cd258d705df7c4e62056ec3f63bf6b27ee9e75efb605fbb792f4ea44e3c918",
+    "电子舱/A03/M6DB_四面磁座M4螺套组_16件.SLDPRT": "9a4fafeadf51449eaf4108159cc5ec55a46984694218e9f4310d435ef14f1983",
+    "电子舱/A03/M6FB_叉板M3螺套.SLDPRT": "ba454d296a6703467002f9efa6a95f7ee88ef25306f39ce825a3f49e2127d515",
+    "电子舱/A03/M6FS_叉板连接M3x12.SLDPRT": "8c547b7ac76a9dd11f25e4a15a2d2305cd957426936137c9a0786f0b3d4a767c",
+    "电子舱/A05/M2E_MKS_ODrive_Mini_六孔与端子.SLDPRT": "ac850ae649c06319f08b361d10baf04c7b876b7eee5a48391f2c7f8300899da6",
+    "电子舱/A05/M2O_MAD输出紧固件量规.SLDPRT": "a08978b36280f2e473ee84203e2c7fea21ac5373a4c5621a44e57a5dad9aad31",
+    "电子舱/A05/M2P_MF034面垫_0.05.SLDPRT": "897da430b6f8b2a9c9070f1896ccc13d22687c87bca70984af0fc25dfd33ca48",
+    "电子舱/A05/M2R_MAD后端紧固件量规.SLDPRT": "12c70ade29c299b041b80490b62a38c9402ce01eb2979915c3bc7c8e956f72b6",
+    "电子舱/A05/M2W_驱动板绝缘垫组_12件.SLDPRT": "dab4cfc2f31527410ce0830da9936d2dbca401a7cb5d93804abd67f178013a39",
+    "电子舱/A06/AXB_绑扎板M3螺套.SLDPRT": "4f578b78bfde35c420a89b076bd44352c90ec111c479c577912aec40b5ba2116",
+    "电子舱/A06/AXP_线束绑扎板.SLDPRT": "9e5c7ea26d0854ed99cb6af50c78cb03cf8a2c7d945a87b6ad08533cabfa220f",
+    "电子舱/A06/AXS_绑扎板M3x8.SLDPRT": "141ce9e0318f2b211eefdd1ff6f3a0f4c70dc269bb1e6ca93ab92f22d105002e",
+    "电子舱/A06/BUCW_降压座衬片组_4件.SLDPRT": "501b9a3f97111715dfe32396f1edf91eac0757e203f3557d0859f71ad1227189",
+    "电子舱/A06/FAN_进风净空_参考.SLDPRT": "ebec27b289c3154aecb060c640aee0af0ba90f04f638459d03777c13469d84f7",
+    "电子舱/A06/IMUP_IMU隔离垫.SLDPRT": "1ebcd9cb76a037b9e873699816f5dd5f86bc143f6bc2badc316735023f72c778",
+    "电子舱/A06/M7L_主线与七根平衡线根部.SLDPRT": "89a66a77b13cd0ee0681c84b6b17c0922d9ce65400fc4c9915a537eeabae9965",
+    "电子舱/A06/M7P_托盘软垫.SLDPRT": "633c96398be5ee48eb951702a6225704cfece0f1b9b7be4203c3b50f306fa5de",
+    "电子舱/A06/MF-040_实测电池_38x38.5x77.4.SLDPRT": "cdde217491e9d1caeaafff52bc4406551308268d0ed927e77f1fda97ad3a9ca9",
+    "电子舱/A06/MF-042_树莓派5与主动散热器.SLDPRT": "188c996a1e2996cdf353966d140e5842bfc031ecd3e41b56a22661bb410ec67c",
+    "电子舱/A06/MF-045_独立IMU预留.SLDPRT": "0aaf92ca1aa9f6fb2c36fbbef292ac5730cebbd9eb69a900a13ad2e331a525f0",
+    "电子舱/A06/MF-046_MAG4_RevB_光耦电磁铁控制板.SLDPRT": "2d6b3c15e57a2820cc23be6be5dc0678a4c8c0fe2d32dfb70ae98138a8554adb",
+    "电子舱/A06/PDB_mjpower-ss_r2_六路分电板.SLDPRT": "210a8432b5eae8838e4ebb10ff1da1c9071c2ba6272660ce84eb5df06eb2f4bc",
+    "电子舱/A06/PDW_分电板绝缘垫圈.SLDPRT": "82fa5ef607be79c5c13599408ec2548d7afd4550b534e09f9fb4b58c3864bad9",
+    "电子舱/A06/WHM_四路电磁铁线束_走线参考.SLDPRT": "cd4a009ea47630d577b937fd95068fc6edcfe60929f265c940d9c9d5d3ace11c",
+    "电子舱/A07/E32_顶板螺钉M4x32.SLDPRT": "4e9902c63e710bb40095fbe42ccbd751935e5156e04a5044deafcfb1d48ba9e9",
+    "整车/A03/RB-L02_左叉圆柱头座.SLDPRT": "7ccb5993afde9d3a7199f5eaa0d6df77ed3b3433998a71e67f2dea80785b9d02",
+    "整车/A03/RB-M6_环框与热熔座.SLDPRT": "bed956e0e26d85d109f80de7609fe5587d62c48604e78dcbfc523c64f636a9ec",
+    "整车/A03/RB-M7G_前挡板.SLDPRT": "0c2474df9bb838c73d55994e90dfbf3c747e899d32cc1ae5f9c233324abffe41",
+    "整车/A03/RB-M7I_挡板热熔M3.SLDPRT": "a7f0b947b73126eb20462616884d37c5cb1e808846631ace70a12239c7721126",
+    "整车/A03/RB-M7S_挡板圆柱头M3x8.SLDPRT": "93f76f77924d7d993cd35e113a861ac5a9fada1aede83f2dfbb60a70ce9e856b",
+    "整车/A03/RB-M7_前抽托盘.SLDPRT": "4066a3d0b95fe09e676f54378d423929271b93a6854ed68968c17c1aa86e339b",
+    "整车/A03/RB-R02_右叉主控通孔.SLDPRT": "075fc61b1692f69cbdb438f2e7206208ba14b47e47337ccfb57b113d8c53d4a1",
+    "整车/A03D_叉架与托盘.SLDASM": "e4a2efcdce3ca134672d7ff3116becde6747f4289c67eb5bac414eb8f1168a17",
+    "整车/A05/RB-M2D_驱动板方母座.SLDPRT": "4065531ac968836cb1918f1c1b9bfbef7898aa3b6d45466523724861ffdfea43",
+    "整车/A05/RB-M2N_驱动板方螺母M3.SLDPRT": "d8d6512a051570ee7021db3ea5615cfbf07160421eb03324ad1f0247abb2569e",
+    "整车/A05/RB-M2S_驱动板圆柱头M3x6.SLDPRT": "de02ac76fd1323770d1300c99d551f12419a2b12bc09ebe4694dbc21f4e3cc88",
+    "整车/A05D_电机与方螺母.SLDASM": "d5fd6bce64ffc9584107d7d526358aeaa6e710c51da8a7f705d5f4a013b4358f",
+    "整车/A06/RB-BUCI_降压热熔M2.SLDPRT": "b7eecd5cd59ed7015e1bc47695c876bc6f1849ada78a4e77c49a78f96f06b746",
+    "整车/A06/RB-BUCK_降压模块带背壳58x44.SLDPRT": "ee01d287ec4d7cc4dca57728ea71333876bd171794d47c4baf449a1f66ef480a",
+    "整车/A06/RB-BUCL_降压下夹.SLDPRT": "700f9e83b4d4b62202ac47bc8e10764641c0656f6908fb1e49d5b129f220ea33",
+    "整车/A06/RB-BUCS_降压圆柱头M2x5.SLDPRT": "63fc3aad8612467d9a28267aaf02f86f059c364f8299ef524d245414357f89a2",
+    "整车/A06/RB-BUCU_降压上夹.SLDPRT": "520c37e28ea0f571ae76ed042f67672077fe24e41995e4dae10282905805018a",
+    "整车/A06/RB-CANI_总线热熔M2.5.SLDPRT": "724bddafd8cae2b2aceed207d6d212ab39aff59b450a136737fa5e494385f302",
+    "整车/A06/RB-CANL_CAN下夹.SLDPRT": "76a484426744c0834ca4284310902086293e20fbf3bdb301bd7f5755882d1f2a",
+    "整车/A06/RB-CANS_总线圆柱头M2.5x8.SLDPRT": "8aefb67ce232aa4b362090d035c05bd4f67b72da219f58a567b13479a1cace2c",
+    "整车/A06/RB-CANU_CAN上夹.SLDPRT": "6b5ecb4c0d819000110509aed7a1b9f52f99219ed961b2df7e9dc31f17733d78",
+    "整车/A06/RB-CANW_CAN夹座衬片组.SLDPRT": "a19a7310f853e1f35140901df6918b441c948e1262b62313c517ac7ff8e8685c",
+    "整车/A06/RB-CAN_CANable_V1.0.SLDPRT": "3fbe3cfb7433b5a0797b3062045c250ab222dd6aa2b5c4a15b73ed6eb223b8ce",
+    "整车/A06/RB-CON_接口插头预留.SLDPRT": "efad25f8a336db3a893311eaf003f2f6e033e17e3c25f06127b86aa90fa2a6eb",
+    "整车/A06/RB-IMUC_IMU座.SLDPRT": "a23dbe0f44ad98aa6ce9aae2b378c842a24a590d0627a1f335a2230c1aa2dcf3",
+    "整车/A06/RB-IMUI_惯导热熔M2.5.SLDPRT": "246e5389ef07df63a0349f5f018d374dcb932bf820d33b0652ace4e70612ae3a",
+    "整车/A06/RB-IMUS_惯导圆柱头M2.5x10.SLDPRT": "e5126ee54f9791e6b9a685cef414cb18c1d20f9b73812b5a772135c237ec602f",
+    "整车/A06/RB-PDBI_分电板热熔M2.SLDPRT": "29c8ce5d0ce5f70e7bdc7425cb84d9988d9d83a69f7354a96a51f9d2733b5d42",
+    "整车/A06/RB-PDBS_分电板圆柱头M2x5.SLDPRT": "4635b314cae7112bac244f7b3cb1f90bb9f43065655ba68d591ef52cbee026d6",
+    "整车/A06/RB-PIN_主控六角螺母M2.5.SLDPRT": "282ac1e71939bf52e5630b2de02b96613bfa8b202e14aef2d20bc553bba10766",
+    "整车/A06/RB-PIS_主控圆柱头M2.5x30.SLDPRT": "304ea8cdf1326fea7dd1732c015dcd4ad4acf8e064de06286529458ca849f1e3",
+    "整车/A06/RB-RA_开口边梁.SLDPRT": "0124c03ad3ff1fc1977c342d7c30978cd1e2cf93c36ce59ce4ec6053655e2ba2",
+    "整车/A06/RB-WHB_总线与电池线束.SLDPRT": "c8c7692d74cbfeac07865a3285eacdc0c8ece163ea12f3729bfb55dbfe032d88",
+    "整车/A06/RB-WHP_分电板四路供电.SLDPRT": "62737774916471497b0859f50b387017fd83672ab202aec20ff3d41b7790e57f",
+    "整车/A06D_电子舱.SLDASM": "071f633d6eafcddefa08f4444b2e50fdf80635a06e53b19804656fc3206ccd31",
+    "零件/DD-W01_张紧轮内侧调整垫圈_4x8x0.2.SLDPRT": "9aa7d89304dd2f81279796e8482dbd2e8ed6ae1bbdfb6b4228642aff2fb9adf3",
+    "零件/MF-005_60T带轮传扭平键_4×4×8.SLDPRT": "de6c2ff74265bc6d4085c40656e641cea0c1062e8de2d9d23c12869f63adf92f",
+    "零件/MF-006_Ø12×24×8_止动轴环.SLDPRT": "c0646c8d84bf580624a9fa7e3ab04248f1865070b95aa22974633f533ae6121d",
+    "零件/MF-007_6001-2RS_深沟球轴承.SLDPRT": "a620dbaa5c2b9efc3785f7eceacbb854288adedaf234313c021ce214e498d989",
+    "零件/MF-008_Ø12轮轴定位隔套_L6.SLDPRT": "ea00c189b81db2a5c30d8371991fd5d19082c0f327e6bb6e9946883031879c8f",
+    "零件/MF-014_6900-2RS_深沟球轴承.SLDPRT": "3996d99110526a38c47290323ed705d9e91aeb7b3e3b0fcadf642674f6b4a041",
+    "零件/MF-019_M3_前跨桥与主动轴龙门总成.SLDPRT": "5773f492ae39ba7e817bdc3ee2dad3f36051b2859848137b8bd0c7edd2e9d9db",
+    "零件/MF-026_左Ø8_飞轮光轴_L112.SLDPRT": "5715258a618eb2416cba6a0b6fbb543b1dd8a58f8cd52f38731f7341cc46a77a",
+    "零件/MF-027_右Ø8_飞轮光轴_L134.SLDPRT": "d1f2e11242b6d523a05fec86888395ca414a54218c81c17b9e38c7395ce592f4",
+    "零件/MF-028_Ø100×Ø8_三辐条惯性飞轮盘.SLDPRT": "ff19b0664c68f6751d7a844e39f0efb4f90500293735c91adfd44e9bd97c5279",
+    "零件/MF-029_飞轮轮毂_含2×M3紧定孔.SLDPRT": "96c872f0d6cd5f0859ef9c30597c0db70e64d0ab124fb694029e51f20d2a495c",
+    "零件/MF-030_MSP-8-F_Ø8双片夹紧轴环.SLDPRT": "1664ab2f15f6dc057f8ce1aec6dc854ca3f25049b8066625c799f7fe82d24e85",
+    "零件/MF-034_M6C12_端面取力联轴件.SLDPRT": "386be3943fc007e091bcf320da10d3c77bc3b57c1582e3d1214ae4ddf20d1d37",
+    "零件/MF-035_Ø10_飞轮主动中间轴_L139.SLDPRT": "3c91137fec89100918a251d66f234a78f96cfddd1fccb6649c30a90c0b3bfa9b",
+    "零件/MF-036_HTD3M_20T_飞轮主动带轮.SLDPRT": "81b1fe882a513645b90cddf1cf7f37ef4bf21010a672e968d6d37ad2f43b4769",
+    "零件/MF-037_HTD3M_40T_飞轮从动带轮.SLDPRT": "a8111792946c5511dbbcd0b38b9ca8121e2e5da9a4ac036c0956821ba3283442",
+    "零件/MF-038b_HTD_273-3M-9_左飞轮斜置同步带.SLDPRT": "8ff7fe42bd024dfb461fa94fd8cbc42bb4db58e570500bde28a48759a4e5b24f",
+    "零件/MF-038c_HTD_273-3M-9_右飞轮斜置同步带.SLDPRT": "103dbd318e4d5c3089bf4272ba98737c1c4ec8aa2e977ac206d8cb4df0b11f77",
+    "零件/MF-047_圆角储物底板.SLDPRT": "9ab966171d6312ecea85b158f9d6745d68ce9e855e49b3fb9929d683f1b73b5e"
+  },
+  "converted": {
+    "RB-M6": {
+      "bodies": 1,
+      "max_centre_mm": 1.8568425617981887e-05,
+      "max_volume_mm3": 0.08590629487298429,
+      "volume_mm3": 288210.41344082693,
+      "sha256": "bed956e0e26d85d109f80de7609fe5587d62c48604e78dcbfc523c64f636a9ec"
+    },
+    "RB-M7": {
+      "bodies": 1,
+      "max_centre_mm": 1.733633044898042e-06,
+      "max_volume_mm3": 0.0007584931663586758,
+      "volume_mm3": 23209.629333783952,
+      "sha256": "4066a3d0b95fe09e676f54378d423929271b93a6854ed68968c17c1aa86e339b"
+    },
+    "RB-M7G": {
+      "bodies": 1,
+      "max_centre_mm": 1.040959318743262e-09,
+      "max_volume_mm3": 9.406721801497042e-08,
+      "volume_mm3": 14424.889536484654,
+      "sha256": "0c2474df9bb838c73d55994e90dfbf3c747e899d32cc1ae5f9c233324abffe41"
+    },
+    "RB-M7S": {
+      "bodies": 1,
+      "max_centre_mm": 8.526512829121202e-14,
+      "max_volume_mm3": 2.4726887204451486e-12,
+      "volume_mm3": 119.70456293245971,
+      "sha256": "93f76f77924d7d993cd35e113a861ac5a9fada1aede83f2dfbb60a70ce9e856b"
+    },
+    "RB-M7I": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 1.4210854715202004e-14,
+      "volume_mm3": 35.342917352885195,
+      "sha256": "a7f0b947b73126eb20462616884d37c5cb1e808846631ace70a12239c7721126"
+    },
+    "RB-R02": {
+      "bodies": 1,
+      "max_centre_mm": 1.1737199656636221e-08,
+      "max_volume_mm3": 8.030619937926531e-07,
+      "volume_mm3": 124305.6266071583,
+      "sha256": "075fc61b1692f69cbdb438f2e7206208ba14b47e47337ccfb57b113d8c53d4a1"
+    },
+    "RB-L02": {
+      "bodies": 1,
+      "max_centre_mm": 2.139724841754287e-08,
+      "max_volume_mm3": 1.9519939087331295e-07,
+      "volume_mm3": 126247.52215127744,
+      "sha256": "7ccb5993afde9d3a7199f5eaa0d6df77ed3b3433998a71e67f2dea80785b9d02"
+    },
+    "RB-M2D": {
+      "bodies": 1,
+      "max_centre_mm": 7.44648787076585e-12,
+      "max_volume_mm3": 4.156390787102282e-10,
+      "volume_mm3": 7632.173452539416,
+      "sha256": "4065531ac968836cb1918f1c1b9bfbef7898aa3b6d45466523724861ffdfea43"
+    },
+    "RB-M2S": {
+      "bodies": 1,
+      "max_centre_mm": 7.105427357601002e-14,
+      "max_volume_mm3": 2.3590018827235326e-12,
+      "volume_mm3": 105.56739599130572,
+      "sha256": "de02ac76fd1323770d1300c99d551f12419a2b12bc09ebe4694dbc21f4e3cc88"
+    },
+    "RB-M2N": {
+      "bodies": 1,
+      "max_centre_mm": 2.842170943040401e-14,
+      "max_volume_mm3": 7.815970093361102e-14,
+      "volume_mm3": 41.726549752961354,
+      "sha256": "d8d6512a051570ee7021db3ea5615cfbf07160421eb03324ad1f0247abb2569e"
+    },
+    "RB-PIS": {
+      "bodies": 1,
+      "max_centre_mm": 3.765876499528531e-13,
+      "max_volume_mm3": 4.888534022029489e-12,
+      "volume_mm3": 183.21242588237436,
+      "sha256": "304ea8cdf1326fea7dd1732c015dcd4ad4acf8e064de06286529458ca849f1e3"
+    },
+    "RB-PIN": {
+      "bodies": 1,
+      "max_centre_mm": 4.121147867408581e-13,
+      "max_volume_mm3": 1.1979750524915289e-11,
+      "volume_mm3": 33.48379314673188,
+      "sha256": "282ac1e71939bf52e5630b2de02b96613bfa8b202e14aef2d20bc553bba10766"
+    },
+    "RB-RA": {
+      "bodies": 1,
+      "max_centre_mm": 1.0879261935770046e-08,
+      "max_volume_mm3": 3.287777872174047e-08,
+      "volume_mm3": 1613.702664470763,
+      "sha256": "0124c03ad3ff1fc1977c342d7c30978cd1e2cf93c36ce59ce4ec6053655e2ba2"
+    },
+    "RB-CANL": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 9.094947017729282e-12,
+      "volume_mm3": 2325.8390893693,
+      "sha256": "76a484426744c0834ca4284310902086293e20fbf3bdb301bd7f5755882d1f2a"
+    },
+    "RB-CANU": {
+      "bodies": 1,
+      "max_centre_mm": 1.1368683772161603e-13,
+      "max_volume_mm3": 3.183231456205249e-12,
+      "volume_mm3": 2048.411589369306,
+      "sha256": "6b5ecb4c0d819000110509aed7a1b9f52f99219ed961b2df7e9dc31f17733d78"
+    },
+    "RB-BUCL": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 2.7284841053187847e-12,
+      "volume_mm3": 2147.995163244419,
+      "sha256": "700f9e83b4d4b62202ac47bc8e10764641c0656f6908fb1e49d5b129f220ea33"
+    },
+    "RB-BUCU": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 6.821210263296962e-13,
+      "volume_mm3": 1271.7991632444146,
+      "sha256": "520c37e28ea0f571ae76ed042f67672077fe24e41995e4dae10282905805018a"
+    },
+    "RB-IMUC": {
+      "bodies": 1,
+      "max_centre_mm": 3.410605131648481e-13,
+      "max_volume_mm3": 1.9554136088117957e-11,
+      "volume_mm3": 1825.679367345137,
+      "sha256": "a23dbe0f44ad98aa6ce9aae2b378c842a24a590d0627a1f335a2230c1aa2dcf3"
+    },
+    "RB-PDBS": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 1.3500311979441904e-13,
+      "volume_mm3": 36.441705068353286,
+      "sha256": "4635b314cae7112bac244f7b3cb1f90bb9f43065655ba68d591ef52cbee026d6"
+    },
+    "RB-PDBI": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 4.618527782440651e-14,
+      "volume_mm3": 12.252211349000206,
+      "sha256": "29c8ce5d0ce5f70e7bdc7425cb84d9988d9d83a69f7354a96a51f9d2733b5d42"
+    },
+    "RB-BUCS": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 8.739675649849232e-13,
+      "volume_mm3": 36.44170506834726,
+      "sha256": "63fc3aad8612467d9a28267aaf02f86f059c364f8299ef524d245414357f89a2"
+    },
+    "RB-BUCI": {
+      "bodies": 1,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 3.552713678800501e-14,
+      "volume_mm3": 12.252211349000206,
+      "sha256": "b7eecd5cd59ed7015e1bc47695c876bc6f1849ada78a4e77c49a78f96f06b746"
+    },
+    "RB-CANS": {
+      "bodies": 1,
+      "max_centre_mm": 2.2026824808563106e-13,
+      "max_volume_mm3": 4.334310688136611e-12,
+      "volume_mm3": 74.70056317295575,
+      "sha256": "8aefb67ce232aa4b362090d035c05bd4f67b72da219f58a567b13479a1cace2c"
+    },
+    "RB-CANI": {
+      "bodies": 1,
+      "max_centre_mm": 7.105427357601002e-15,
+      "max_volume_mm3": 4.121147867408581e-13,
+      "volume_mm3": 25.729643832900422,
+      "sha256": "724bddafd8cae2b2aceed207d6d212ab39aff59b450a136737fa5e494385f302"
+    },
+    "RB-IMUS": {
+      "bodies": 1,
+      "max_centre_mm": 1.1368683772161603e-13,
+      "max_volume_mm3": 3.694822225952521e-13,
+      "volume_mm3": 84.518040215414,
+      "sha256": "e5126ee54f9791e6b9a685cef414cb18c1d20f9b73812b5a772135c237ec602f"
+    },
+    "RB-IMUI": {
+      "bodies": 1,
+      "max_centre_mm": 7.105427357601002e-15,
+      "max_volume_mm3": 3.552713678800501e-14,
+      "volume_mm3": 25.729643832900422,
+      "sha256": "246e5389ef07df63a0349f5f018d374dcb932bf820d33b0652ace4e70612ae3a"
+    },
+    "RB-CAN": {
+      "bodies": 7,
+      "max_centre_mm": 9.09756181499688e-09,
+      "max_volume_mm3": 1.8324953998671845e-08,
+      "volume_mm3": 5015.251350716468,
+      "sha256": "3fbe3cfb7433b5a0797b3062045c250ab222dd6aa2b5c4a15b73ed6eb223b8ce"
+    },
+    "RB-CANW": {
+      "bodies": 8,
+      "max_centre_mm": 5.684341886080802e-14,
+      "max_volume_mm3": 3.7969627442180354e-14,
+      "volume_mm3": 5.60000000000018,
+      "sha256": "a19a7310f853e1f35140901df6918b441c948e1262b62313c517ac7ff8e8685c"
+    },
+    "RB-CON": {
+      "bodies": 12,
+      "max_centre_mm": 1.1368683772161603e-13,
+      "max_volume_mm3": 1.1823431123048067e-11,
+      "volume_mm3": 33074.42999999998,
+      "sha256": "efad25f8a336db3a893311eaf003f2f6e033e17e3c25f06127b86aa90fa2a6eb"
+    },
+    "RB-BUCK": {
+      "bodies": 15,
+      "max_centre_mm": 1.1972645097557688e-12,
+      "max_volume_mm3": 8.074607649177779e-11,
+      "volume_mm3": 23548.389445761288,
+      "sha256": "ee01d287ec4d7cc4dca57728ea71333876bd171794d47c4baf449a1f66ef480a"
+    },
+    "RB-WHP": {
+      "bodies": 8,
+      "max_centre_mm": 5.4311499297909904e-08,
+      "max_volume_mm3": 8.309143595397472e-08,
+      "volume_mm3": 19603.191897454763,
+      "sha256": "62737774916471497b0859f50b387017fd83672ab202aec20ff3d41b7790e57f"
+    },
+    "RB-WHB": {
+      "bodies": 4,
+      "max_centre_mm": 4.4276397659359645e-08,
+      "max_volume_mm3": 2.7169789973413572e-08,
+      "volume_mm3": 9072.931242476861,
+      "sha256": "c8c7692d74cbfeac07865a3285eacdc0c8ece163ea12f3729bfb55dbfe032d88"
+    }
+  },
+  "exports": {
+    "SwarmCycle.step": "c52ad62307a848adf7ee05cb21d9ce8227cdf918865f5ef798721bb7ef7ed53f",
+    "SwarmCycle.js": "d3be961fa0243918dd6e7c0161ae6913bcd46270027ef5591758968438eaabd7"
+  },
+  "export_check": {
+    "step_solids": 619,
+    "step_bounds_mm": [
+      [
+        -160,
+        -163.8,
+        14
+      ],
+      [
+        175,
+        163.8,
+        332
+      ]
+    ],
+    "assembly_instances": 310,
+    "stand_instances": 311,
+    "stand_interferences": [],
+    "max_position_error_mm": 3.88e-07
+  }
+}

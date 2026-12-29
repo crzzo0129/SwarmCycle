@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史方案归档 · SwarmCycle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#1d2834;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header div{max-width:1100px;padding:0 22px;margin:auto}header{background:white;border-bottom:1px solid #dde3e9}header div{display:flex;align-items:center;justify-content:space-between;height:66px}
+strong{font:bold 22px Arial;letter-spacing:-.8px}a{text-decoration:none;color:inherit}a:hover,header a{color:#c43f0d}
+h1{font-size:32px;letter-spacing:-1px;margin:34px 0 6px}p{color:#596676;margin:0 0 22px}p a{color:#b03910}h2{font-size:18px;margin:28px 0 10px}
+section div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,293px),1fr));gap:1px;background:#dfe5eb;border:1px solid #dfe5eb;border-radius:10px;overflow:hidden}
+section a{background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px}section a:hover{background:#fff6f1}small{font:11px Consolas,monospace;color:#627084;white-space:nowrap}
+input{border:1px solid #cdd5df;border-radius:8px;padding:12px;font:inherit;width:min(100%,450px);background:#fff}main{padding-bottom:60px}#empty{margin-top:26px}[hidden]{display:none!important}
+</style></head>
+<body><header><div><strong>SwarmCycle</strong><a href="../index.html">返回工程首页 ↗</a></div></header>
+<main><h1>历史方案归档</h1><p>用于追溯设计、复现实验和查阅原始记录。旧页面和压缩包保留当时的型号与参数。加工、采购或装配前，请核对<a href="../hardware/solidworks/整车/整车零件清单.csv">正式整车清单</a>。</p>
+<input type="search" aria-label="查找历史资料" placeholder="查找历史资料，例如磁座、跨桥或 IMU">
+<p id="empty" hidden>没有匹配项，请尝试其他名称。</p>
+<section><h2>整车与机构</h2><div>
+<a href="hardware/solidworks/SwarmCycle_R1B_MagneticFlat.SLDASM">前期整车装配 <small>SLDASM ↗</small></a>
+<a href="hardware/solidworks/装配与打印说明.md">原装配说明 <small>MD ↗</small></a>
+<a href="hardware/solidworks/配色与材质方案.md">零件与材质 <small>MD ↗</small></a>
+<a href="hardware/r1b_fit/index.html">Ø152 首台试装 <small>HTML ↗</small></a>
+<a href="hardware/cad/index.html">Ø175 总装拆解 <small>HTML ↗</small></a>
+<a href="hardware/r1b_fit/wheel/crown.html">轮胎轮廓 <small>HTML ↗</small></a>
+<a href="hardware/solidworks/README.md">双六角张紧轮、分体磁座等 <small>MD ↗</small></a>
+<a href="hardware/r1b_fit/dock_wiring/split/index.html">磁座拆解与走线 <small>HTML ↗</small></a>
+<a href="hardware/r1b_fit/dock_wiring/section.html">走线剖面 <small>HTML ↗</small></a>
+<a href="hardware/r1b_fit/dock_wiring/inspect.html">磁座装配检查 <small>HTML ↗</small></a>
+<a href="outputs/R1B_KP08_preview/R1B_KP08.html">飞轮托架初样 <small>HTML ↗</small></a>
+<a href="outputs/R1B_KP08_simple/R1B_KP08_Simple.html">飞轮托架简化试样 <small>HTML ↗</small></a>
+<a href="outputs/SwarmCycle_R1B/M2A_MKS_俯视尺寸/">电机架与驱动板尺寸 <small>目录 ↗</small></a>
+<a href="hardware/solidworks/磁铁轴套.SLDPRT">未装入总成的磁铁轴套 <small>SLDPRT ↗</small></a>
+</div></section>
+<section><h2>电子舱与传感器</h2><div>
+<a href="hardware/electronics/r1b_layout/README.md">布置及重建记录 <small>MD ↗</small></a>
+<a href="hardware/electronics/r1b_layout/index.html">顶板上置 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/compact/index.html">紧凑布置 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/underdeck/index.html">顶板下方 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/inboard/index.html">环框内置 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/measured/index.html">实测电池 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/ring15/index.html">加高环框 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/secured/index.html">挡板与换电 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/secured/assembly.html">转接片与螺母 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/secured/fasteners.html">紧固件 <small>HTML ↗</small></a>
+<a href="hardware/electronics/r1b_layout/secured/ximu3/index.html">x-IMU3 安装 <small>HTML ↗</small></a>
+<a href="outputs/R1B_IMU_HI04M0/README.md">HI04 试装 <small>MD ↗</small></a>
+<a href="outputs/R1B_IMU_ICM42688P/README.md">ICM42688P 对比 <small>MD ↗</small></a>
+</div></section>
+<section><h2>跨桥、载荷与协同</h2><div>
+<a href="hardware/cad/bridge_1x2_viewer.html">1 × 2 跨桥 <small>HTML ↗</small></a>
+<a href="hardware/cad/spmt_bridge_viewer.html">2 × 2 跨桥与转盘 <small>HTML ↗</small></a>
+<a href="hardware/cad/cargo_support_verify/index.html">承载与地面扰动 <small>HTML ↗</small></a>
+<a href="hardware/demos/four_robot_demo/index.html">四机早期场景 <small>HTML ↗</small></a>
+<a href="hardware/demos/swarm_demo/index.html">货运早期场景 <small>HTML ↗</small></a>
+<a href="hardware/demos/zipper_demo/index.html">拉链早期场景 <small>HTML ↗</small></a>
+<a href="outputs/首台试装与仿真/SwarmCycle_R1B_fit_replay.html">首台仿真回放 <small>HTML ↗</small></a>
+<a href="outputs/首台试装与仿真/SwarmCycle_R1B_fit_sim.zip">首台仿真包 <small>ZIP ↗</small></a>
+<a href="docs/system_report.md">系统研究报告 <small>MD ↗</small></a>
+</div></section>
+<section><h2>旧交付与采购记录</h2><div>
+<a href="outputs/README.md">交付文件去重记录 <small>MD ↗</small></a>
+<a href="outputs/SwarmCycle_R1B/SwarmCycle_R1B_SW2025.zip">原始工程包 <small>ZIP ↗</small></a>
+<a href="docs/release/SwarmCycle_R1B_Report_Package.zip">汇报演示包 <small>ZIP ↗</small></a>
+<a href="outputs/SwarmCycle_R1B/零件与走线_STEP/">早期零件与走线 <small>目录 ↗</small></a>
+<a href="outputs/SwarmCycle_R1B/校核/">校核快照 <small>目录 ↗</small></a>
+<a href="hardware/r1b_fit/inventory.html">首台备料盘点 <small>HTML ↗</small></a>
+<a href="outputs/首台试装与仿真/R1B_首台采购与验收.xlsx">首台采购表 <small>XLSX ↗</small></a>
+<a href="outputs/轴系选型/">轴承选型表 <small>目录 ↗</small></a>
+<a href="hardware/bom/">机械与电控采购快照 <small>目录 ↗</small></a>
+<a href="outputs/MAG4_RevD_review/review.html">MAG4 Rev D 评审 <small>HTML ↗</small></a>
+<a href="outputs/MAG4_RevE_review/LCEDA-DRC.md">MAG4 Rev E 检查记录 <small>MD ↗</small></a>
+<a href="outputs/MAG4_RevE_20261228_060339/">MAG4 Rev E 选料快照 <small>目录 ↗</small></a>
+<a href="outputs/MAG4_RevE_archive_20261228_063932/">MAG4 Rev E 原制板包 <small>目录 ↗</small></a>
+</div></section>
+<section><h2>早期外形与连接方式</h2><div>
+<a href="hardware/legacy/flush_v0/index.html">齐平机身 <small>HTML ↗</small></a>
+<a href="hardware/legacy/coupling_h_hinge/index.html">中央 H 车钩 <small>HTML ↗</small></a>
+<a href="hardware/legacy/magnetic_dome/index.html">半球拱顶 <small>HTML ↗</small></a>
+<a href="hardware/legacy/solidworks_v0/">初始原生模型 <small>目录 ↗</small></a>
+<a href="hardware/scripts/">原建模脚本 <small>目录 ↗</small></a>
+</div></section>
+</main><script>
+const input=document.querySelector('input');
+input.oninput=()=>{const q=input.value.trim().toLowerCase();let shown=0;
+for(const s of document.querySelectorAll('section')){
+ let n=0;
+ for(const a of s.querySelectorAll('a')){
+  a.hidden=!(s.firstElementChild.textContent+' '+a.textContent+' '+a.getAttribute('href')).toLowerCase().includes(q);
+  if(!a.hidden)n++;
+ }
+ s.hidden=n===0;shown+=n;
+}
+document.getElementById('empty').hidden=shown>0;};
+</script></body></html>

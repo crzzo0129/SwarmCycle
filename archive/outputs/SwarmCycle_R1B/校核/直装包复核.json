@@ -1,0 +1,76 @@
+{
+  "errors": 0,
+  "warnings": 0,
+  "external": [],
+  "resolved": 148,
+  "suppressed_or_unloaded": [],
+  "features": [],
+  "steps": 45,
+  "placements": 310,
+  "interferences": [],
+  "archive": "SwarmCycle_R1B_SW2025.zip",
+  "sha256": "5627cfc46d0e14d073b026c910fa4dda9815b2ac1f055eb59aca82b9c33cc7b0",
+  "entry_count": 231,
+  "crc_errors": 0,
+  "scope": "将本次打包的工程独立解压，由 SolidWorks 2025 打开、重建整车，核对装配姿态、引用、爆炸步数和实体干涉。未验证实物公差、线缆弯折和载荷。",
+  "print_files": {
+    "STL": 37,
+    "3MF": 1,
+    "changed_STL": [
+      "RB-CANL",
+      "RB-CANU"
+    ],
+    "3mf_sha256": "212ccd1b9c463b01304c4689ecd9d90fe49dbff092dd2d6c7fa0151947bc98d4"
+  },
+  "CANable": {
+    "pcb_mm": [
+      54.5,
+      15.5
+    ],
+    "with_terminal_mm": 63.5,
+    "pcb_slot_mm": [
+      55.0,
+      15.9
+    ],
+    "fork_pitch_mm": [
+      31.5,
+      16
+    ],
+    "assumed_thickness_mm": 1.6,
+    "assumed_notch_offsets_mm": [
+      10.4,
+      41.0
+    ],
+    "contact_intervals_mm": [
+      [
+        35.3,
+        37.7
+      ],
+      [
+        2.0,
+        6.0
+      ]
+    ],
+    "plug_clearance_mm": {
+      "CANable USB-C": 0.4,
+      "CAN terminal": 6.75,
+      "CANable / plug allowance": 0.5,
+      "CANable / USB allowance": 1.75,
+      "CANable / electronics": 2.95
+    },
+    "note": "Only 54.5, 15.5 and 63.5 are specified. Check pads, solder and plugs in hand."
+  },
+  "measured_PD": {
+    "case_mm": [
+      58,
+      44
+    ],
+    "net_span_mm": 58.4,
+    "wall_mm": 2,
+    "rail_length_mm": 62.4,
+    "PCB_pitch_mm": [
+      48,
+      33
+    ]
+  }
+}

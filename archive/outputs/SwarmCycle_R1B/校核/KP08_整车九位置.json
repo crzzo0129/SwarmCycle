@@ -1,0 +1,934 @@
+{
+  "parts": 209,
+  "files": 93,
+  "motions": {
+    "F": 169,
+    "R": 19,
+    "BL": 1,
+    "L": 19,
+    "BR": 1
+  },
+  "invalid": [],
+  "errors": [],
+  "overlaps": [
+    {
+      "travel_mm": -2.0,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -2.0,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -1.5,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -1.5,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -1.0,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -1.0,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -0.5,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": -0.5,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 0.0,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 0.0,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 0.5,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 0.5,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 1.0,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 1.0,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 1.5,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 1.5,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 2.0,
+      "parts": [
+        "A02_DD9015与滚动轮传动-1/D23_SteadyWin_DD9015-1_供应商外形-1",
+        "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4"
+      ],
+      "volume_mm3": 21.714688019,
+      "regions": [
+        {
+          "volume_mm3": 21.714688019488765,
+          "solid_indices_zero_based": [
+            4,
+            0
+          ],
+          "center_mm": [
+            28.284271,
+            12.35,
+            229.665729
+          ],
+          "centroid_rays": {
+            "parts": [
+              "outside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": true
+          }
+        }
+      ]
+    },
+    {
+      "travel_mm": 2.0,
+      "parts": [
+        "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+        "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+      ],
+      "volume_mm3": 0.02,
+      "regions": [
+        {
+          "volume_mm3": 0.010000000000004852,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        },
+        {
+          "volume_mm3": 0.010000000000002587,
+          "solid_indices_zero_based": [
+            1,
+            0
+          ],
+          "center_mm": [
+            -104.0,
+            -26.966667,
+            226.966667
+          ],
+          "centroid_rays": {
+            "parts": [
+              "inside",
+              "inside"
+            ],
+            "common": "inside",
+            "inconsistent": false
+          }
+        }
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "travel_mm": 0.0,
+      "belts": {
+        "BL": {
+          "center_mm": 90.998492,
+          "pitch_length_mm": 273.0
+        },
+        "BR": {
+          "center_mm": 90.998492,
+          "pitch_length_mm": 273.0
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": -2.0,
+      "belts": {
+        "BL": {
+          "center_mm": 89.020927,
+          "pitch_length_mm": 269.067195
+        },
+        "BR": {
+          "center_mm": 89.020927,
+          "pitch_length_mm": 269.067195
+        }
+      },
+      "tested_solid_pairs": 676,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": -1.5,
+      "belts": {
+        "BL": {
+          "center_mm": 89.515225,
+          "pitch_length_mm": 270.050118
+        },
+        "BR": {
+          "center_mm": 89.515225,
+          "pitch_length_mm": 270.050118
+        }
+      },
+      "tested_solid_pairs": 676,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": -1.0,
+      "belts": {
+        "BL": {
+          "center_mm": 90.009585,
+          "pitch_length_mm": 271.033228
+        },
+        "BR": {
+          "center_mm": 90.009585,
+          "pitch_length_mm": 271.033228
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": -0.5,
+      "belts": {
+        "BL": {
+          "center_mm": 90.504008,
+          "pitch_length_mm": 272.016523
+        },
+        "BR": {
+          "center_mm": 90.504008,
+          "pitch_length_mm": 272.016523
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": 0.5,
+      "belts": {
+        "BL": {
+          "center_mm": 91.493035,
+          "pitch_length_mm": 273.983656
+        },
+        "BR": {
+          "center_mm": 91.493035,
+          "pitch_length_mm": 273.983656
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": 1.0,
+      "belts": {
+        "BL": {
+          "center_mm": 91.987638,
+          "pitch_length_mm": 274.967487
+        },
+        "BR": {
+          "center_mm": 91.987638,
+          "pitch_length_mm": 274.967487
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": 1.5,
+      "belts": {
+        "BL": {
+          "center_mm": 92.482298,
+          "pitch_length_mm": 275.951492
+        },
+        "BR": {
+          "center_mm": 92.482298,
+          "pitch_length_mm": 275.951492
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    },
+    {
+      "travel_mm": 2.0,
+      "belts": {
+        "BL": {
+          "center_mm": 92.977016,
+          "pitch_length_mm": 276.935666
+        },
+        "BR": {
+          "center_mm": 92.977016,
+          "pitch_length_mm": 276.935666
+        }
+      },
+      "tested_solid_pairs": 675,
+      "overlaps": 2,
+      "errors": 0
+    }
+  ],
+  "belts": {
+    "BL": {
+      "name": "A05_M6C12与飞轮传动-1/MF-038b_HTD_273-3M-9_左飞轮斜置同步带-1",
+      "x_mm": 35.50000000000001,
+      "width_mm": 9.0,
+      "driver_yz_mm": [
+        -3.8163916471489756e-14,
+        200.0
+      ],
+      "driven_yz_mm": [
+        -89.99999999999999,
+        186.5565828963148
+      ],
+      "radii_mm": [
+        9.26929658551373,
+        10.899296585513751,
+        18.818593171027437,
+        20.448593171027458
+      ],
+      "nominal_max_bounds_delta_mm": 1.7763568394002505e-15,
+      "nominal_volume_delta_mm3": 9.549694368615746e-12
+    },
+    "BR": {
+      "name": "A05_M6C12与飞轮传动-1/MF-038c_HTD_273-3M-9_右飞轮斜置同步带-1",
+      "x_mm": 57.49999999999999,
+      "width_mm": 9.000000000000007,
+      "driver_yz_mm": [
+        3.729655473350135e-14,
+        200.0
+      ],
+      "driven_yz_mm": [
+        89.99999999999999,
+        186.5565828963148
+      ],
+      "radii_mm": [
+        9.26929658551373,
+        10.899296585513751,
+        18.818593171027437,
+        20.448593171027458
+      ],
+      "nominal_max_bounds_delta_mm": 1.7763568394002505e-15,
+      "nominal_volume_delta_mm3": 1.0913936421275139e-11
+    }
+  },
+  "tolerance_mm3": 1e-06,
+  "audit": "All positive Boolean volumes retained. An inconsistent centroid is inside the computed overlap but outside a source solid by six transverse ray tests. Inspect these cases in native CAD.",
+  "scope": "Distinct component occurrences, all constituent solids. Signed outward travel on each side. Both belt envelopes follow the driven axes. Discrete positions only. Lengths do not imply allowable belt stretch.",
+  "read_seconds": 12.2,
+  "solids": 256,
+  "boolean_checks": 1207,
+  "ok": false,
+  "elapsed_seconds": 55.0,
+  "assessment": "存在原有交叠，故原始 ok 为 false。每档两对原始结果中，M2B 与 M2E 为两处微小交叠，D23 与 M01-4 为 STEP 误报。未见 KP08 换装新增干涉。"
+}

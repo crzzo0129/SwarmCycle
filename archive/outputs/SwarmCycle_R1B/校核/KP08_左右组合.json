@@ -1,0 +1,29 @@
+{
+  "left_right_pairs": 72900,
+  "candidate_checks": 0,
+  "min_separation_bound_mm": 12.999999999999986,
+  "overlaps": [],
+  "left_mm": [
+    0.0,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "right_mm": [
+    0.0,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "combinations": 81
+}

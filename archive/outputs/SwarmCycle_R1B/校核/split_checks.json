@@ -1,0 +1,394 @@
+{
+  "units": "mm",
+  "inputs": {
+    "R1B_fit.step": "5c70900fad6c8b86389f7de355118c0aa37bdade08ca9f28eb99246ba359a879",
+    "mass.json": "5522bcb3da657944356ef5d694727d3c34e0ae86248ce3a28f3e607270188673",
+    "Mag4-B.step": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "rear_trial.step": "baf21e5c4f82f40313837a78b44bca5d7fad0ea8c4909bccd6b9a3902479ba42",
+    "fixed_trial.step": "376a2cdc5ae77a4bc764b688d94d928e51492e3d93ee88f67be5c6d6e357bda4"
+  },
+  "stock": 300.0,
+  "strip": 7.0,
+  "service_target": 20.0,
+  "rows": [
+    {
+      "side": "front",
+      "pin": "J2.1",
+      "base_insulation": 275.0582,
+      "holder_through_port": 70.2624,
+      "inside": 188.9716,
+      "plug_tail": 10.5973,
+      "depth": 2.7,
+      "to_face": 267.1314,
+      "insulation": 269.8314,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 276.8314,
+      "allowance": 23.1686,
+      "net_after_offset": 23.1686,
+      "service_target": 20.0,
+      "with_service": 296.8314,
+      "stock": 300.0,
+      "margin": 3.1686
+    },
+    {
+      "side": "front",
+      "pin": "J2.2",
+      "base_insulation": 277.3959,
+      "holder_through_port": 72.1507,
+      "inside": 189.4211,
+      "plug_tail": 10.5973,
+      "depth": 2.7,
+      "to_face": 269.4691,
+      "insulation": 272.1691,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 279.1691,
+      "allowance": 20.8309,
+      "net_after_offset": 20.8309,
+      "service_target": 20.0,
+      "with_service": 299.1691,
+      "stock": 300.0,
+      "margin": 0.8309
+    },
+    {
+      "side": "rear",
+      "pin": "J3.1",
+      "base_insulation": 234.7646,
+      "holder_through_port": 127.3429,
+      "inside": 88.7243,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 232.0646,
+      "insulation": 234.7646,
+      "free_bend_offset": 6.6759,
+      "strip": 7.0,
+      "to_clamp": 241.7646,
+      "allowance": 58.2354,
+      "net_after_offset": 51.5595,
+      "service_target": 20.0,
+      "with_service": 268.4405,
+      "stock": 300.0,
+      "margin": 31.5595
+    },
+    {
+      "side": "rear",
+      "pin": "J3.2",
+      "base_insulation": 239.9646,
+      "holder_through_port": 127.3429,
+      "inside": 93.9243,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 237.2646,
+      "insulation": 239.9646,
+      "free_bend_offset": 6.6759,
+      "strip": 7.0,
+      "to_clamp": 246.9646,
+      "allowance": 53.0354,
+      "net_after_offset": 46.3595,
+      "service_target": 20.0,
+      "with_service": 273.6405,
+      "stock": 300.0,
+      "margin": 26.3595
+    },
+    {
+      "side": "left",
+      "pin": "J4.1",
+      "base_insulation": 275.004,
+      "holder_through_port": 80.2624,
+      "inside": 170.8174,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 267.0772,
+      "insulation": 269.7772,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 276.7772,
+      "allowance": 23.2228,
+      "net_after_offset": 23.2228,
+      "service_target": 20.0,
+      "with_service": 296.7772,
+      "stock": 300.0,
+      "margin": 3.2228
+    },
+    {
+      "side": "left",
+      "pin": "J4.2",
+      "base_insulation": 275.8458,
+      "holder_through_port": 82.1507,
+      "inside": 169.771,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 267.919,
+      "insulation": 270.619,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 277.619,
+      "allowance": 22.381,
+      "net_after_offset": 22.381,
+      "service_target": 20.0,
+      "with_service": 297.619,
+      "stock": 300.0,
+      "margin": 2.381
+    },
+    {
+      "side": "right",
+      "pin": "J5.1",
+      "base_insulation": 214.067,
+      "holder_through_port": 80.2624,
+      "inside": 109.8804,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 206.1402,
+      "insulation": 208.8402,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 215.8402,
+      "allowance": 84.1598,
+      "net_after_offset": 84.1598,
+      "service_target": 20.0,
+      "with_service": 235.8402,
+      "stock": 300.0,
+      "margin": 64.1598
+    },
+    {
+      "side": "right",
+      "pin": "J5.2",
+      "base_insulation": 217.9999,
+      "holder_through_port": 82.1507,
+      "inside": 111.9251,
+      "plug_tail": 18.6973,
+      "depth": 2.7,
+      "to_face": 210.0731,
+      "insulation": 212.7731,
+      "free_bend_offset": 0.0,
+      "strip": 7.0,
+      "to_clamp": 219.7731,
+      "allowance": 80.2269,
+      "net_after_offset": 80.2269,
+      "service_target": 20.0,
+      "with_service": 239.7731,
+      "stock": 300.0,
+      "margin": 60.2269
+    }
+  ],
+  "assembly": {
+    "front": {
+      "pocket": {
+        "diameter_mm": 35.0,
+        "cup_mm": 34.0,
+        "radial_gap_mm": 0.5,
+        "bottom_gap_mm": 0.05
+      },
+      "m4": {
+        "head_diameter_mm": 7.0,
+        "head_height_mm": 4.0,
+        "relief_diameter_mm": 8.2,
+        "arm_depth_mm": 6.0,
+        "gap_mm": 0.5
+      },
+      "m4_driver_to_seat_mm": 4.06079,
+      "m3_tool_to_link_mm": [
+        1.5,
+        1.5
+      ],
+      "key_reversed_intersection_mm3": 5.9061,
+      "insertion_poses": 17,
+      "seat_channel_mm": 0.7,
+      "link_channel_mm": 0.7,
+      "printed_volume_change_cm3": 2.0438
+    },
+    "rear": {
+      "pocket": {
+        "diameter_mm": 35.0,
+        "cup_mm": 34.0,
+        "radial_gap_mm": 0.5,
+        "bottom_gap_mm": 0.05
+      },
+      "m4": {
+        "head_diameter_mm": 7.0,
+        "head_height_mm": 4.0,
+        "relief_diameter_mm": 8.2,
+        "arm_depth_mm": 4.55,
+        "gap_mm": 0.55
+      },
+      "m4_driver_to_seat_mm": 3.16228,
+      "m3_tool_to_link_mm": [
+        3.0,
+        3.0
+      ],
+      "key_reversed_intersection_mm3": 5.9061,
+      "insertion_poses": 17,
+      "seat_channel_mm": 0.7,
+      "link_channel_mm": null,
+      "printed_volume_change_cm3": 5.9825
+    },
+    "left": {
+      "pocket": {
+        "diameter_mm": 35.0,
+        "cup_mm": 34.0,
+        "radial_gap_mm": 0.5,
+        "bottom_gap_mm": 0.05
+      },
+      "m4": {
+        "head_diameter_mm": 7.0,
+        "head_height_mm": 4.0,
+        "relief_diameter_mm": 8.2,
+        "arm_depth_mm": 6.0,
+        "gap_mm": 0.5
+      },
+      "m4_driver_to_seat_mm": 4.06079,
+      "m3_tool_to_link_mm": [
+        1.5,
+        1.5
+      ],
+      "key_reversed_intersection_mm3": 5.9061,
+      "insertion_poses": 17,
+      "seat_channel_mm": 0.7,
+      "link_channel_mm": 0.7,
+      "printed_volume_change_cm3": 3.3085
+    },
+    "right": {
+      "pocket": {
+        "diameter_mm": 35.0,
+        "cup_mm": 34.0,
+        "radial_gap_mm": 0.5,
+        "bottom_gap_mm": 0.05
+      },
+      "m4": {
+        "head_diameter_mm": 7.0,
+        "head_height_mm": 4.0,
+        "relief_diameter_mm": 8.2,
+        "arm_depth_mm": 6.0,
+        "gap_mm": 0.5
+      },
+      "m4_driver_to_seat_mm": 4.06079,
+      "m3_tool_to_link_mm": [
+        1.5,
+        1.5
+      ],
+      "key_reversed_intersection_mm3": 5.9061,
+      "insertion_poses": 17,
+      "seat_channel_mm": 0.7,
+      "link_channel_mm": 0.7,
+      "printed_volume_change_cm3": 3.3086
+    }
+  },
+  "prior_clearances": {
+    "J2.1": 0.8,
+    "J2.2": 0.8,
+    "J4.1": 0.8,
+    "J4.2": 0.8,
+    "J5.1": 0.8,
+    "J5.2": 0.8
+  },
+  "fit": {
+    "original_parts": 287,
+    "retained": 258,
+    "new_parts": 25,
+    "cables": 31,
+    "unacceptable_overlap_mm3": 1e-05,
+    "cabin_clearances_mm": {
+      "J2.1": {
+        "frame": 1.55,
+        "neighbour": 1.79997
+      },
+      "J2.2": {
+        "frame": 1.55,
+        "neighbour": 1.65069
+      },
+      "J3.1": {
+        "frame": 1.57036,
+        "neighbour": 8.2
+      },
+      "J3.2": {
+        "frame": 1.55,
+        "neighbour": 6.5
+      },
+      "J4.1": {
+        "frame": 1.50768,
+        "neighbour": 1.50585
+      },
+      "J4.2": {
+        "frame": 1.16981,
+        "neighbour": 1.57479
+      },
+      "J5.1": {
+        "frame": 1.04602,
+        "neighbour": 7.42652
+      },
+      "J5.2": {
+        "frame": 1.55,
+        "neighbour": 5.11846
+      }
+    },
+    "min_pair_gap_mm": 0.35638,
+    "drawer_sweep_mm": 135,
+    "drawer_yz_allowance_mm": 0.3,
+    "front_to_swept_drawer_body_mm": 2.9
+  },
+  "swing": {
+    "pitch_mm": 320,
+    "poses": 61,
+    "step_deg": 1,
+    "samples": [
+      {
+        "angle": -30,
+        "bend_radius": 18.08815,
+        "fork_to_carrier": 1.4,
+        "fork_to_screw": 3.96847,
+        "stop_gap": 0.0,
+        "clip_to_loop": 15.98882
+      },
+      {
+        "angle": -15,
+        "bend_radius": 16.83981,
+        "fork_to_carrier": 1.4,
+        "fork_to_screw": 4.61178,
+        "stop_gap": 0.3,
+        "clip_to_loop": 15.98882
+      },
+      {
+        "angle": 0,
+        "bend_radius": 15.30931,
+        "fork_to_carrier": 1.4,
+        "fork_to_screw": 4.65054,
+        "stop_gap": 0.3,
+        "clip_to_loop": 15.98882
+      },
+      {
+        "angle": 15,
+        "bend_radius": 13.52487,
+        "fork_to_carrier": 1.4,
+        "fork_to_screw": 4.61178,
+        "stop_gap": 0.3,
+        "clip_to_loop": 15.98882
+      },
+      {
+        "angle": 30,
+        "bend_radius": 11.52071,
+        "fork_to_carrier": 1.4,
+        "fork_to_screw": 3.96847,
+        "stop_gap": 0.0,
+        "clip_to_loop": 15.98882
+      }
+    ],
+    "stop_contact_deg": 30.0
+  },
+  "exports": [
+    {
+      "file": "split_docks.step",
+      "parts": 109,
+      "max_extent_error_mm": 4.5e-06,
+      "max_volume_error_mm3": 0.0003099,
+      "sha256": "51deb94e11ff80b66b890c8688fb80dca11f0dca04e39e30278b5de158b88e3f"
+    },
+    {
+      "file": "rear_split.step",
+      "parts": 18,
+      "max_extent_error_mm": 1e-07,
+      "max_volume_error_mm3": 2.1e-06,
+      "sha256": "468fefd17faa3986dc834b7a18bdbd6d93197a1842a37c56b1a9918f460716e8"
+    }
+  ]
+}

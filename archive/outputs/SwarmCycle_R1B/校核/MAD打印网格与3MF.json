@@ -1,0 +1,54 @@
+{
+  "M2A": {
+    "source": "initial_M2A.step",
+    "sha_step": "7bd271ad98703b09c92b5c01ccbc50d4ac9c049a1fa71472a180c304f617ec73",
+    "sha_stl": "37914c05125c8e9baf58d0b3744c1fbc1afba5e9691a602efda3f16df730ff25",
+    "source_vol": 68303.58832369842,
+    "stl_vol": 68304.97585219165,
+    "rel_error": 2.0314137621157968e-05,
+    "size_mm": [
+      74.69961547851562,
+      98.0,
+      61.0
+    ],
+    "faces": 16462,
+    "vertices": 8229,
+    "closed": true,
+    "connected": true
+  },
+  "M2B": {
+    "sha_step": "3b410b7dcfaadd3889afa77a155ea346a577a3d9833873b03224e3c5a72ee613",
+    "sha_stl": "0cf743909d0c5f2fc52b39137532a2afc1638a301d03ad4f9976a441b2cf198f",
+    "source_vol": 30713.69311071397,
+    "stl_vol": 30720.200179347652,
+    "rel_error": 0.0002118621362212685,
+    "size_mm": [
+      92.0,
+      30.0,
+      60.4000015
+    ],
+    "faces": 2828,
+    "vertices": 1392,
+    "closed": true,
+    "vertex_precision_mm": 1e-07,
+    "connected": true,
+    "world_bounds": [
+      -125.0,
+      -46.0,
+      169.8,
+      -95.0,
+      46.0,
+      230.2
+    ],
+    "step_difference": [
+      0.0,
+      0.0
+    ],
+    "assembly_solids": 20,
+    "原始文件名（历史记录）": "M2B手工防撞笼.STL"
+  },
+  "打印说明": "原 M2A 及手工 M2B 的旧网格校核记录，原始文件名仅用于追溯。",
+  "当前打印清单": "../../../hardware/solidworks/直装无绑带_R1B/整车打印清单.csv",
+  "当前网格校核": "打印网格复核.csv",
+  "适用范围": "本记录仅适用于旧版试配。当前整车选用 M4 孔深 8 mm 的 M2A 和带 AUX 圆角让位的 M2B，网格数据见当前网格校核。"
+}

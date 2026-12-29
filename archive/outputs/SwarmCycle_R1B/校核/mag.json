@@ -1,0 +1,17 @@
+﻿{
+  "MF-054": {
+    "clearance": 0.5,
+    "seating_face": 0.0,
+    "bolt_seat": 0.0
+  },
+  "MF-055": {
+    "clearance": 0.5,
+    "seating_face": 0.0,
+    "bolt_seat": 0.0
+  },
+  "MF-057": {
+    "clearance": 0.55,
+    "seating_face": 0.0,
+    "bolt_seat": 0.0
+  }
+}

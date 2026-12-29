@@ -1,0 +1,212 @@
+{
+  "assembly": "SwarmCycle_R1B_MagneticFlat.SLDASM",
+  "instances": 290,
+  "unique_files": 135,
+  "main_groups": 9,
+  "explode_steps": 40,
+  "verified_positions": 290,
+  "interferences": [],
+  "source_files": "all resolved under hardware/solidworks",
+  "scope": "2026-12-24, SW2025, assembled position, component-to-component, including hidden components, excluding coincidence and internal intersections within multibody parts",
+  "sha256": "6e23b6dab4eb2c4fc033b19917c311614e8d282c6079f9062a6beed4c595e49d",
+  "mad": {
+    "assembly": "MAD电机座与防撞笼/M2_尾插电机架与驱动总成.SLDASM",
+    "instances": 14,
+    "explode_steps": 6,
+    "interferences": [
+      {
+        "files": [
+          "M2B手工防撞笼.SLDPRT",
+          "M2E_MKS_ODrive_Mini_主板与元件.SLDPRT"
+        ],
+        "names": [
+          "M2B手工防撞笼-1",
+          "M2E_MKS_ODrive_Mini_主板与元件-1"
+        ],
+        "volume": 0.010000000000003614
+      },
+      {
+        "files": [
+          "M2B手工防撞笼.SLDPRT",
+          "M2E_MKS_ODrive_Mini_主板与元件.SLDPRT"
+        ],
+        "names": [
+          "M2B手工防撞笼-1",
+          "M2E_MKS_ODrive_Mini_主板与元件-1"
+        ],
+        "volume": 0.010000000000002502
+      }
+    ],
+    "sha256": "b8336f855d6dab9f56e882c097e391249c73882c05877031bcd540dd6081777b",
+    "guard_sha256": "0c77dcfbe6f4bed465d6ba40d37c5483d229e1c79d49b24f2bc7e3605ebb92fe",
+    "guard_file": "MAD电机座与防撞笼/M2B手工防撞笼.SLDPRT"
+  },
+  "note": "电子舱固定版。重新打开并重建，复核九组位置与爆炸位移。下方 mad 为原独立总成记录，kp08 为旧版调节试验，均非本次整车复核结果。",
+  "kp08": {
+    "groups": [
+      "A03",
+      "A04"
+    ],
+    "native_before": [
+      {
+        "names": [
+          "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+          "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+        ],
+        "volume_mm3": 0.0100000000000035
+      },
+      {
+        "names": [
+          "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+          "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+        ],
+        "volume_mm3": 0.010000000000002774
+      }
+    ],
+    "native_after": [
+      {
+        "names": [
+          "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+          "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+        ],
+        "volume_mm3": 0.0100000000000035
+      },
+      {
+        "names": [
+          "A05_M6C12与飞轮传动-1/M2E_MKS_ODrive_Mini_主板与元件-1",
+          "A03_模块化叉架与承力骨架-1/M2B手工防撞笼-1"
+        ],
+        "volume_mm3": 0.010000000000002774
+      }
+    ],
+    "new_interferences": [],
+    "hidden_included": [
+      "A03_模块化叉架与承力骨架-1/MF-022_M6_一体化承载式电子舱环框-1"
+    ],
+    "native_collapsed": true,
+    "exploded_positions_verified": 209,
+    "step_solids": 256,
+    "sampled_outward_mm": [
+      -2.0,
+      -1.5,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "files": [
+      "KP08_整车九位置.json",
+      "KP08_关键间隙.json",
+      "KP08_左右组合.json",
+      "KP08_装配位置.json"
+    ],
+    "note": "九个位置均保留两处原有端子重叠。原始 STEP 布尔检查另报 D23 与 M01-4，六向射线和原生模型未确认该交叠。详见整车干涉复核。",
+    "dd_native": [
+      {
+        "body": "电机实体 5",
+        "screw": "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-1",
+        "error": 0,
+        "volumes_mm3": []
+      },
+      {
+        "body": "电机实体 5",
+        "screw": "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-3",
+        "error": 0,
+        "volumes_mm3": []
+      },
+      {
+        "body": "电机实体 5",
+        "screw": "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-2",
+        "error": 0,
+        "volumes_mm3": []
+      },
+      {
+        "body": "电机实体 5",
+        "screw": "A02_DD9015与滚动轮传动-1/M01_M4x10_内六角圆柱头螺钉-4",
+        "error": 0,
+        "volumes_mm3": []
+      }
+    ]
+  },
+  "secured": {
+    "preserved": 184,
+    "moved": 5,
+    "removed": 20,
+    "new_instances": 101,
+    "new_files": 57,
+    "new_solid_occurrences": 397,
+    "config": "默认",
+    "linked_files": 147,
+    "groups": {
+      "A01": 15,
+      "A02": 27,
+      "A03": 87,
+      "A04": 8,
+      "A05": 29,
+      "A06": 55,
+      "A07": 9,
+      "A08": 42,
+      "A09": 18
+    },
+    "verified_exploded_positions": 290,
+    "open_check": {
+      "errors": 0,
+      "warnings": 0,
+      "before_rebuild": 0,
+      "after_rebuild": 0
+    },
+    "subassemblies": {
+      "A03": {
+        "count": 87,
+        "new_fixed": 24,
+        "group_fixed": true,
+        "reference_items": []
+      },
+      "A05": {
+        "count": 29,
+        "new_fixed": 18,
+        "group_fixed": false,
+        "reference_items": []
+      },
+      "A06": {
+        "count": 55,
+        "new_fixed": 55,
+        "group_fixed": false,
+        "reference_items": [
+          [
+            "CON_接口插头_预留包络-1",
+            true
+          ],
+          [
+            "FAN_进风净空_参考-1",
+            true
+          ],
+          [
+            "WHB_电池固定段与USB线_走线参考-1",
+            true
+          ],
+          [
+            "WHM_四路电磁铁线束_走线参考-1",
+            true
+          ],
+          [
+            "WHP_两电机与J6及降压支路_走线参考-1",
+            true
+          ]
+        ]
+      },
+      "A07": {
+        "count": 9,
+        "new_fixed": 4,
+        "group_fixed": false,
+        "reference_items": []
+      }
+    },
+    "hidden": [],
+    "max_import_centre_error_mm": 3.26e-07,
+    "max_import_volume_error_mm3": 0.00010087
+  }
+}

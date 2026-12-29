@@ -1,6 +1,8 @@
-# SwarmCycle R1B（齐平顶四向磁吸版）动力学建模报告
+# SwarmCycle 动力学建模报告
 
-> 本文档面向当前收敛构型 **`SwarmCycle R1B 齐平顶四向磁吸版`**（[`hardware/cad/SwarmCycle_R1B_magnetic_flat.step`](../hardware/cad/SwarmCycle_R1B_magnetic_flat.step)），基于 OpenCascade 对 170 个实体零件逐件提取精确 3×3 惯量张量，建立单机纵向/横向非线性拉格朗日模型、直立线性化状态空间、三维陀螺耦合模型以及多机磁吸拓扑的动力学降维模型。
+> 本报告对应 Ø175 研究基线，参数与结论沿用原实验。最新硬件见 [SwarmCycle 工程首页](../index.html)。
+
+> 本文档面向Ø175 研究基线 **`SwarmCycle Ø175 研究基线`**（[实验基线 STEP](https://github.com/crzzo0129/SwarmCycle/blob/hardware-history/archive/hardware/cad/SwarmCycle_R1B_magnetic_flat.step)），基于 OpenCascade 对 170 个实体零件逐件提取精确 3×3 惯量张量，建立单机纵向/横向非线性拉格朗日模型、直立线性化状态空间、三维陀螺耦合模型以及多机磁吸拓扑的动力学降维模型。
 >
 > **可复用工作流**：后续如调整 CAD 尺寸、配重、飞轮或减速比，只需重新运行以下两条命令（总耗时 < 5 s）即可自动更新全部惯量与线性化矩阵：
 > ```bash
@@ -36,7 +38,7 @@ $$-\dot{x}_c \sin\psi + \dot{y}_c \cos\psi = -r_c \dot{\phi}$$
 
 ## 2. 从 CAD 精确提取的刚体物理参数
 
-通过 [`simulation/dynamics/extract_inertia.py`](../simulation/dynamics/extract_inertia.py) 将 STEP 全部 170 个实体与 [`hardware/cad/mass_properties.json`](../hardware/cad/mass_properties.json) 一一匹配（质心校验误差 < 1 mm），并按运动学从属关系分离各旋转子系统：
+通过 [`simulation/dynamics/extract_inertia.py`](../simulation/dynamics/extract_inertia.py) 将 STEP 全部 170 个实体与 [基线质量属性](https://github.com/crzzo0129/SwarmCycle/blob/hardware-history/archive/hardware/cad/mass_properties.json) 一一匹配（质心校验误差 < 1 mm），并按运动学从属关系分离各旋转子系统：
 
 ### 2.1 子系统质量与质心（接地坐标系）
 

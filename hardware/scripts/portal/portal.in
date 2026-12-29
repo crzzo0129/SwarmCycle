@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle · 硬件工程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23f35621' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23212730'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d252e;--muted:#606e7d;--line:#dde2e7;--accent:#e54c17;--hot:#c13d11;--mono:'SFMono-Regular',Consolas,monospace}
+body{background:#f6f7f9;margin:0;color:var(--ink);font:14px/1.5 Inter,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+a,button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button{background:none;border:0;padding:0}
+a{text-decoration:none}button,a,input,select{-webkit-tap-highlight-color:transparent}
+button,a,select{transition:color .14s,background .14s,border-color .14s}
+button:hover,a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid #f3926d;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+.wrap{width:min(1190px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.search,.btn,.tools,.more,.sectionTitle,.rail,.cardtop,.tag,.heading,.row,.act,.shortcut,.count,.filters,.sub,.foot,.pair,.label,.cardlink,.field{display:flex;align-items:center}
+.bar{min-height:72px;gap:24px}
+.brand{gap:11px;font-size:21px;letter-spacing:-.65px;font-weight:750;color:#192028}
+.brand svg{width:34px;height:34px}
+.brand small{font-weight:500;letter-spacing:0;color:#576371;font-size:14px;border-left:1px solid var(--line);padding-left:15px;margin-left:4px}
+.search{margin-left:auto;border:1px solid #d9dfe4;gap:10px;border-radius:9px;background:#f8f9fb;padding:0 12px;width:min(395px,42%);height:40px;color:var(--muted)}
+.search:focus-within{background:white;border-color:#ee8056;box-shadow:0 0 0 3px #ffede5}
+.search input{border:0;width:100%;padding:0;outline:0;background:none;color:var(--ink);font-size:13px;min-width:0}
+.search input::placeholder{color:#7a8692}
+kbd{border:1px solid var(--line);border-radius:4px;background:white;padding:1px 6px;font:12px/1.45 var(--mono)}
+.more{gap:6px;color:#52606f;font-size:13px;white-space:nowrap}
+main{padding-top:26px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d8dfe5;border-radius:18px;background:linear-gradient(108deg,#fff 8%,#f5f7f9 50%,#e5ebf0 100%);min-height:338px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8293a622 1px,transparent 1px),linear-gradient(90deg,#8293a622 1px,transparent 1px);background-position:center center;background-size:30px 30px;mask-image:linear-gradient(90deg,transparent 25%,#000 78%);z-index:-2}
+.heroText{padding:37px 0 37px 4%;z-index:1}
+.tag{font:600 12px/1.3 var(--mono);letter-spacing:1.4px;gap:9px;color:var(--hot)}
+.tag:before{content:"";height:2px;width:23px;background:var(--accent)}
+h1{font-size:clamp(33px,4.1vw,53px);line-height:1.22;margin:14px 0 7px;letter-spacing:-1.8px;font-weight:750}
+.desc{font-size:15px;color:#546474;margin:0}
+.stats{display:flex;gap:0;margin:24px 0 26px}
+.count{gap:7px;align-items:baseline;padding:0 19px;border-left:1px solid #d3dbe2;color:var(--muted);font-size:13px;white-space:nowrap}
+.count:first-child{border:0;padding:0 19px 0 0}
+.count strong{font-size:23px;font-weight:670;line-height:1.1;letter-spacing:-.4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tools{gap:10px;flex-wrap:wrap}
+.btn{gap:9px;background:white;border:1px solid #d5dce3;padding:0 17px;min-height:43px;justify-content:center;border-radius:9px;font-weight:600;font-size:14px;box-shadow:0 2px 3px #10233406;white-space:nowrap}
+.btn:hover{border-color:#e59370;background:#fffaf7}
+.primary{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 3px 7px #d54c1a21}
+.primary:hover{color:white;background:var(--hot);border-color:var(--hot)}
+.visual{position:absolute;inset:0 2% 0 auto;width:47%;display:grid;place-items:center;z-index:0}
+.visual:before{content:"";position:absolute;left:14%;right:9%;bottom:1%;height:12%;background:radial-gradient(ellipse,#23344536 0%,#31445412 43%,transparent 70%);transform:rotate(-3deg)}
+.visual img{position:absolute;height:96%;width:100%;object-fit:contain;filter:drop-shadow(5px 9px 7px #32465f22);transition:transform .25s ease}
+@media(prefers-reduced-motion:no-preference){.visual:hover img{transform:scale(1.025)}}
+.cross{position:absolute;width:11px;height:11px;background:linear-gradient(#8b9dad,#8b9dad) center/1px 100% no-repeat,linear-gradient(#8b9dad,#8b9dad) center/100% 1px no-repeat}
+.c1{top:9%;left:6%}.c2{top:9%;right:2%}.c3{bottom:9%;left:6%}.c4{bottom:9%;right:2%}
+.fig{position:absolute;bottom:7%;right:2%;color:#697a8b;font:11px var(--mono);letter-spacing:1.3px;writing-mode:vertical-rl;transform:rotate(180deg) translateY(24px)}
+.rail{gap:30px;border-bottom:1px solid #d9dee3;margin-top:16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c1cbd3 transparent}
+.rail button{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:550;font-size:15px;padding:17px 2px 15px;color:var(--muted);border-bottom:3px solid transparent}
+.rail button[aria-pressed=true]{color:var(--ink);border-color:var(--accent);font-weight:700}
+.rail button:hover{color:var(--hot)}
+.rail button:focus-visible{outline-offset:-3px}
+.rail em,.filters b{font:12px var(--mono);color:#637080}
+.rail em{border-radius:5px;padding:2px 6px;background:#e9edf1}
+.rail button[aria-pressed=true] em{background:#fee5dc;color:var(--hot)}
+.sectionTitle{justify-content:space-between;gap:10px;margin:23px 0 15px}
+h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.results{border:1px solid var(--line);background:white;border-radius:14px;box-shadow:0 2px 4px #17263603}
+.card{padding:0 20px 8px}
+.cardtop{gap:12px;padding:18px 0 15px;border-bottom:1px solid #ebedf0}
+.ico{display:grid;place-items:center;width:39px;height:39px;background:#fff0e9;border-radius:10px;color:#dc4b1c;flex:none}
+.ico svg{width:22px;height:22px}
+.card:nth-child(2) .ico,.blue{background:#eaf1fb;color:#3268a3}
+.card:nth-child(3) .ico,.teal{background:#e1f3ef;color:#107365}
+.cardlink{gap:3px;margin-left:auto;font-size:13px;color:var(--muted);padding:6px 0 6px 8px;white-space:nowrap}
+.cardlink svg,.shortcut svg,.pair svg{width:15px;height:15px}
+.shortcut{min-height:46px;gap:10px;justify-content:space-between;width:100%;text-align:left;font-weight:500}
+.shortcut span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shortcut+.shortcut{border-top:1px solid #f0f2f5}
+.shortcut small{font:11px var(--mono);color:#758292;margin-left:auto}
+.shortcut svg{color:#83909c}
+.shortcut:hover svg,.shortcut:hover small{color:var(--hot)}
+.ext.board{background:#f2edfa;color:#65498b}.quick{margin:16px 0}.quick strong{color:var(--ink)}.quick a{gap:4px}.quick a svg{width:14px;height:14px}
+.delivery{display:flex;gap:15px;align-items:center;padding:19px 23px;border-radius:13px;background:#e9eef3;margin-top:18px}
+.delivery>.ico{color:#445971;background:#fff}
+.delivery p{color:var(--muted);font-size:13px;margin-top:4px}
+.delivery .tools{margin-left:auto;flex-shrink:0}.delivery .btn{font-size:13px;min-height:38px}.delivery.warn{background:#fff0dc}.delivery.warn p{color:#864006}
+.foot{color:#74808d;margin:27px 0;font-size:12px;gap:12px;justify-content:space-between}
+.foot .more{font-size:12px}.foot svg{width:14px;height:14px}.foot p{flex:1}
+.filters{gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filters button{border-radius:8px;border:1px solid var(--line);background:white;padding:7px 11px;font-size:13px;display:flex;align-items:center;gap:8px}
+.filters button[aria-pressed=true]{background:#263442;color:white;border-color:#263442}
+.filters button[aria-pressed=true] b{color:#d9e1ea}
+.sub{flex-wrap:wrap;gap:10px 18px;color:#526376;font-size:13px;margin-bottom:15px}
+.sub a,.sub button{display:inline-flex;align-items:center;gap:6px;font-weight:550}
+.sub svg{width:16px;height:16px}
+.sub select{border:1px solid var(--line);background:white;border-radius:7px;padding:6px 9px;max-width:100%}
+.hint{color:var(--muted);font-size:13px;margin:0 0 13px}
+.field{gap:10px}
+.field span{font:13px var(--mono);color:var(--muted)}
+.row{gap:15px;min-height:77px;padding:13px 17px}
+.row+.row{border-top:1px solid #ebeff2}
+.row:hover{background:#fafbfc}
+.heading{flex:1;min-width:0;gap:14px}
+.ext{flex:none;display:grid;place-items:center;font:600 11px var(--mono);width:63px;height:31px;border-radius:6px;background:#edf1f5;color:#51657b}
+.ext.page{background:#fff0e9;color:#b13b14}
+.ext.print{background:#e4f2ef;color:#176b5b}
+.ext.cad{background:#eaf1fb;color:#3268a3}
+.name{min-width:0;display:block}
+.name strong,.name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name strong{font-weight:620}
+.name small{font:12px/1.5 var(--mono),'Microsoft YaHei';color:#76818e;margin-top:4px;direction:rtl;text-align:left;unicode-bidi:plaintext}
+.name small bdi{direction:ltr}
+.meta{font-size:12px;color:#536575;text-align:right;flex:none}
+.meta small{display:block;font:12px/1.6 var(--mono)}
+.meta.warn{color:#9c5316}
+.act{gap:6px;margin-left:auto}
+.act button,.act .out,.top{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;color:#657284}
+.act button:hover,.act .out:hover,.top:hover{background:#fbeee7;color:var(--hot)}
+.pair{gap:5px;font-size:12px;color:#365976;padding:5px 9px;border-radius:6px;border:1px solid #dbe2e8;white-space:nowrap}
+.pair:hover{border-color:#ed926a}
+.empty{padding:50px 10px;text-align:center;color:var(--muted)}
+.empty button{margin-top:15px;color:var(--hot)}
+.top{position:fixed;right:12px;bottom:14px;background:white;border:1px solid var(--line);box-shadow:0 4px 15px #1927371a}
+dialog{border:none;color:var(--ink);padding:25px;border-radius:16px;width:min(460px,90vw);box-shadow:0 12px 60px #12243624}
+dialog::backdrop{background:#17233555;backdrop-filter:blur(3px)}
+dialog p{margin:13px 0;color:#536171;line-height:1.85}
+dialog .btn{margin:20px 0 0 auto;min-height:36px}
+#manual{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px}
+#toast{position:fixed;z-index:5;bottom:30px;left:50%;transform:translateX(-50%);background:#1d2b35;color:white;border-radius:9px;padding:12px 18px;box-shadow:0 4px 16px #10233430}
+@media(max-width:950px){
+ .card{padding:0 14px 7px}.cards{gap:10px}.cardtop{gap:8px}.cardtop h3{font-size:15px}.ico{width:33px;height:33px}
+ .hero{min-height:300px}.heroText{padding:28px 0 28px 3.5%}.visual{width:43%;right:1%}.visual img{height:90%}
+ .stats{margin:20px 0}.count{gap:4px;padding:0 12px}.count:first-child{padding-right:12px}.count strong{font-size:20px}
+ .rail{gap:12px}.rail button{font-size:14px;gap:5px}.btn{font-size:13px;padding:0 12px;min-height:40px}.fig,.cross{display:none}.shortcut small{display:none}
+ .hero .tools{gap:7px}.hero .btn{gap:6px}.bar{gap:17px}.brand{font-size:19px}.brand small{font-size:13px}
+}
+@media(min-width:761px) and (max-width:880px){.cardlink{font-size:0;gap:0}.cardlink svg{width:20px;height:20px}}
+@media(max-width:760px){
+ .cards{grid-template-columns:1fr}.card{padding:0 18px 6px}.cardtop{padding:14px 0 10px}.shortcut small{display:block}
+ .brand small{display:none}.bar{min-height:63px}.desc{font-size:13px}.hero{min-height:254px}.heroText{padding:24px 0 24px 3%}
+ .rail em{display:none}.tools .btn{font-size:12px;padding:0 10px}.count{font-size:12px}.rail{gap:18px}.rail button{font-size:14px}
+ .row{flex-wrap:wrap;gap:8px;padding:13px}.heading{flex-basis:100%;gap:10px}.act{gap:2px}.meta{text-align:left;font-size:12px}
+ .delivery{padding:15px;flex-wrap:wrap;gap:10px}.delivery .ico{display:none}.delivery div{flex:1 0 220px}.delivery .tools{flex:1 1 100%;margin:0}
+ .foot{align-items:start}.foot{flex-wrap:wrap}.foot p{flex-basis:100%}.sectionTitle{margin:18px 0 13px}main{padding-top:16px}
+}
+@media(max-width:620px){
+ .bar{flex-wrap:wrap;justify-content:space-between;padding:14px 0;gap:12px}.search{order:3;width:100%;height:37px}.brand svg{width:28px;height:28px}
+ .hero{border-radius:14px;display:block}.heroText{position:relative;padding:23px 17px 18px;pointer-events:none}.heroText .tools{pointer-events:auto}.tag{font-size:10px;letter-spacing:.55px;gap:6px}
+ .tag:before{width:12px}.visual{width:40%;height:154px;right:0;top:0}.visual img{height:89%}.visual:before{bottom:3%}
+ h1{font-size:clamp(22px,6.3vw,33px);margin:10px 0 5px;letter-spacing:-.8px}.desc{font-size:12px;max-width:58%}
+ .stats{margin:25px 0 19px;justify-content:space-between;max-width:355px}.count,.count:first-child{gap:5px;padding:0;border:0}
+ .count strong{font-size:18px}.tools .btn{flex:1;padding:0 6px;font-size:13px}.tools svg{width:16px}.tools .copyText{display:none}
+ .tools .copyBtn{flex:0 0 38px}.rail{margin-top:6px;gap:17px}.rail button{padding:14px 1px 12px;gap:5px}
+ .sectionTitle h2{font-size:17px}.sectionTitle .more{font-size:12px}.filters{gap:6px}.filters button{font-size:12px;padding:6px 8px}
+ .sub{gap:11px}.meta small{font-size:10px}.ext{width:53px;font-size:10px}.pair{padding:5px 7px}
+ .delivery .btn{margin-left:0}.name strong{font-size:13px}.name small{font-size:11px}
+}
+@media(max-width:390px){.visual{height:134px}.tools .btn{font-size:12px}.heroText{padding:20px 12px 15px}.tag{font-size:9px}.desc{max-width:56%}.stats{margin-top:24px}.count{font-size:11px}.count strong{font-size:16px}}
+.rail strong{display:none}
+@media(max-width:620px){
+ .rail{justify-content:space-between;gap:2px}.rail button{justify-content:center;flex:1}.rail span,.rail em,.separator{display:none}
+ .rail strong{display:inline;font-weight:inherit}.extra{display:block}.hero{min-height:0}
+ .desc{line-height:1.6}.stats{margin-top:24px}.visual{max-height:145px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home" data-tab="home" aria-label="SwarmCycle 工程导航首页">
+<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14.5" stroke="#222d39" stroke-width="5" stroke-dasharray="65 28" transform="rotate(48 18 18)"/><path d="M30.6 10.8A14.5 14.5 0 0 1 31 24.5" stroke="#e54c17" stroke-width="5"/><circle cx="18" cy="18" r="6" stroke="#e54c17" stroke-width="4"/></svg>
+SwarmCycle<small>硬件工程</small>
+</a>
+<div role="search" class="search"><span data-icon="search"></span><input id="q" type="text" aria-label="搜索所有文件" placeholder="搜索件号、名称或文件路径" autocomplete="off" spellcheck="false"><kbd id="slash">/</kbd><button id="clear" hidden type="button" title="清空搜索" aria-label="清空搜索" data-icon="x"></button></div>
+<button class="more" id="help" type="button"><span data-icon="help"></span>使用说明</button>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero">
+ <div class="heroText">
+  <div class="tag">SOLIDWORKS 2025</div>
+  <h1>SwarmCycle</h1>
+  <p class="desc">自平衡独轮机器人<span class="separator"> · </span><span class="extra">四向磁吸对接</span></p>
+  <div class="stats">
+    <div class="count"><strong>@@GROUPS@@</strong>个装配组</div>
+    <div class="count"><strong>@@INSTANCES@@</strong>个零件实例</div>
+    <div class="count"><strong>@@STEPS@@</strong>步爆炸视图</div>
+  </div>
+  <div class="tools">
+   <a class="btn primary" data-file="vehicle"><span data-icon="orbit"></span>查看整车 3D</a>
+   <a class="btn" data-file="main"><span data-icon="cube"></span>打开整车总装</a>
+   <button class="btn copyBtn" data-copy-id="main" title="复制总装路径" aria-label="复制总装路径"><span data-icon="copy"></span><span class="copyText">复制路径</span></button>
+  </div>
+ </div>
+ <a class="visual" data-file="vehicle" aria-label="查看 SwarmCycle 整车三维拆解"><i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+ <img src="data:image/png;base64,@@ROBOT@@" alt="SwarmCycle 整车模型">
+ <span class="fig" aria-hidden="true">SWARMCYCLE &nbsp;/&nbsp; 3D</span></a>
+</section>
+<nav id="tabs" class="rail" aria-label="资源分类"></nav>
+<section id="home">
+ <div class="sectionTitle"><h2>常用入口</h2><a class="more" data-file="manual"><span data-icon="book"></span>装配说明<span data-icon="external"></span></a></div>
+ <div id="cards" class="cards"></div>
+ <div class="sub quick" id="quick"></div>
+ <div class="delivery" id="boardPanel" hidden>
+  <span class="ico" data-icon="board"></span>
+  <div><h3>MAG4 Rev E · 四路电磁铁控制板</h3>
+   <p>电路工程选用 ICM-42605。整车模型中的 MF-046 仍为 Rev B，装配前请核对板卡和接口。</p></div>
+  <div class="tools"><a class="btn" data-file="rev"><span data-icon="book"></span>电路说明</a>
+  <a class="btn" data-file="pcb"><span data-icon="external"></span>打开 EDA 工程</a></div>
+ </div>
+</section>
+<section id="catalog" hidden aria-label="文件列表">
+ <div class="sectionTitle"><div class="field"><h2 id="title"></h2><span id="hits" aria-live="polite"></span></div><button class="more" data-tab="home"><span data-icon="home"></span>返回首页</button></div>
+ <div class="filters" id="filters" aria-label="筛选文件"></div><div id="sub" class="sub"></div>
+ <p class="hint" id="hint"></p>
+ <div id="rows" class="results"></div>
+</section>
+<noscript>请启用 JavaScript 查看完整目录。也可直接打开 <a href="@@MAIN_PATH@@">SwarmCycle 整车总装</a>、<a href="hardware/solidworks/整车/打印/">打印目录</a> 或 <a href="hardware/solidworks/整车/建模/">建模目录</a>。</noscript>
+<footer class="foot"><p>本地工程目录 · 可复制模型路径，在 SolidWorks 中打开。</p>@@ARCHIVE@@</footer>
+</main>
+<button id="top" class="top" title="回到顶部" aria-label="回到顶部" hidden data-icon="up"></button>
+<dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">使用说明</h2>
+<div id="tips">
+<p>按 <kbd>/</kbd> 在工程目录中搜索，空格可同时匹配多个词。按 <kbd>Esc</kbd> 清空搜索。可用件号、装配组或文件路径查找。</p>
+<p>在本地双击本页使用。若浏览器拦截文件夹或直接下载模型，点击复制按钮，把完整路径粘贴到资源管理器或 SolidWorks 的打开窗口。</p>
+<p>打印页分列整车打印件、排盘和独立的落地支座。可按用途筛选，点击“模型”查看对应零件。左右叉与夹座排盘里的六件已在整车清单内，避免重复打印。</p>
+<p>整车工程包用于换电脑或交付。先完整解压并保留目录结构，再从 index.html 进入。直接打开整车装配文件时，也要保留零件和子装配目录。</p>
+</div>
+<input readonly id="manual" aria-label="文件路径" hidden>
+<form method="dialog"><button class="btn">关闭</button></form>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script type="application/json" id="data">@@CATALOG@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent), items=db.items;
+const paths={
+ board:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 1v3m4-3v3m4-3v3M8 20v3m4-3v3m4-3v3M1 8h3m-3 4h3m-3 4h3m16-8h3m-3 4h3m-3 4h3M8 8h8v8H8z"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ x:'<path d="M6 6l12 12M6 18 18 6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.9q-1 .4-1 2M12 17h.01"/>',
+ cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>',
+ orbit:'<path d="m12 3 5 3v6l-5 3-5-3V6zM7 6l5 3 5-3M12 9v6M4 12c-6 4 1 8 8 8s14-4 8-8M10 17l3 3-3 3"/>',
+ external:'<path d="M6 18 18 6M6.5 6H18v11.5"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
+ book:'<path d="M3 4q6-2 9 1 3-3 9-1v15q-5-2-9 1-4-3-9-1zM12 5v15"/>',
+ folder:'<path d="M2 7V5a1 1 0 0 1 1-1h6l2 3h10a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20"/>',
+ right:'<path d="m9 6 6 6-6 6"/>',
+ page:'<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.1m3 0h.1M10 12l5 2.5-5 2.5z"/>',
+ print:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+ home:'<path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/>',
+ up:'<path d="M12 21V3m-7 7 7-7 7 7"/>'
+};
+const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const href=(p,view='')=>p.split('/').map(encodeURIComponent).join('/')+(view?'#'+encodeURIComponent(view):'');
+const target=' target="_blank" rel="noopener"';
+const labels={home:'工程首页',page:'交互展示',cad:'模型与装配',print:'打印文件',doc:'文档与交付'};
+const normal=s=>s.normalize("NFKC").toLowerCase().replace(/[\s._\-\\/×]/g,"");
+const byId={},byPath={},totals={},groups={};
+for (const x of items){
+ if(x.id) byId[x.id]=x;
+ byPath[x.p]=x;
+ x.search=normal([x.t,x.alias||'',x.p,x.g,x.note||'',x.dims||'',x.code||'',x.e].join(' '));
+ totals[x.k]=(totals[x.k]||0)+1;
+ const g=groups[x.k]??={};g[x.g]=(g[x.g]||0)+1;
+}
+if(totals.board)labels.board='电路板';
+function dest(key){return db.folders[key]||byId[key].p}
+function link(p,body,cls,label='',view=''){
+ return '<a class="'+cls+'" href="'+href(p,view)+'" title="'+esc(p)+'"'+(label?' aria-label="'+esc(label)+'"':'')+target+'>'+body+'</a>';
+}
+function copyBtn(path,label){
+ return '<button type="button" data-copy="'+esc(path)+'" title="复制路径" aria-label="复制'+esc(label)+'的路径">'+icon("copy")+'</button>';
+}
+const counts=totals;
+const packageNote=db.changed.length?'工程包内有 '+db.changed.length+' 个文件与工作目录不同，使用前请重新打包。':'换电脑时请完整解压，保留目录结构。';
+const compact={home:'首页',page:'展示',print:'打印',cad:'模型',doc:'文档',board:'电路板'};
+const views={primary:'树莓派与 MAG4',battery:'抽拉换电',power:'分电板供电',canable:'CANable 夹座'};
+const cards=[
+ ['page','交互展示','page',['electronics','stand','demo','swarm','zipper']],
+ ['cad','模型与装配','cube',['main','step','bayStep','currentBom','currentIndex']],
+ ['print','打印与交付','print',['prints','guide','currentPrint','plate',byId.zip?'zip':'verified']]
+];
+function shortcut(key){
+ const row=byId[key];
+ const name=key==='prints'?'整车打印目录':row.t;
+ const type=key==='prints'?items.filter(x=>x.g==='整车打印件').length+' STL':row.e;
+ return link(dest(key),'<span>'+esc(name)+'</span><small>'+type+'</small>'+icon('external'),'shortcut');
+}
+function details(){
+ return '<strong>电子舱分解</strong>'+Object.entries(views).map(([scene,title])=>
+  link(dest('electronics'),esc(title)+icon('external'),'',title,scene)).join('');
+}
+function init(){
+ if(byId.pcb)$('boardPanel').hidden=false;
+ else $('boardPanel').remove();
+ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+ document.querySelectorAll('[data-file]').forEach(el=>{
+  el.href=href(dest(el.dataset.file),el.dataset.view);el.target="_blank";el.rel="noopener";el.title=dest(el.dataset.file);
+ });
+ $('cards').innerHTML=cards.map(([k,t,i,list])=>'<section class="card"><div class="cardtop"><span class="ico">'+icon(i)+'</span><h3>'+t+'</h3><button class="cardlink" aria-label="进入'+t+'目录" data-tab="'+k+'">进入目录'+icon('right')+'</button></div>'+list.map(shortcut).join('')+'</section>').join('');
+ $('quick').innerHTML=details();
+ if(db.changed.length){
+  const notice=document.createElement('p');notice.className='delivery warn';notice.textContent=packageNote;
+  $('home').prepend(notice);
+ }
+}
+const hints={
+ '整车打印件':'装配模型展示已安装的螺套，STL 显示试配底孔。先打印试片，再按打印说明核对用途和数量。',
+ '切片工程':'排盘中包含左右叉、CANable 上下座和降压模块上下座。六件无需重复打印，请按设备和材料重新切片。',
+ '落地支座':'支座为独立附件，仅用于断电静态停放。先按尺寸核对图检查叉脚和轴端余量。',
+ '总装':'整车总装与电子舱总成分别提供 STEP。打开 SolidWorks 装配体时请保留子装配和零件目录。',
+ '装配零件':'数量来自整车零件清单。点击 STL 可直接打开对应打印文件。',
+ '零件 STEP':'装配模型展示已安装的螺套，试孔请使用对应的 STL。',
+ '整车工程包':packageNote
+};
+function row(x){
+ const name='<span class="ext '+x.k+'">'+esc(x.e)+'</span><span class="name"><strong>'+esc(x.t)+'</strong><small><bdi>'+esc(x.p)+'</bdi></small></span>';
+ const warn=x.warn;
+ const note=x.note||x.g;
+ const meta='<div class="meta'+(warn?' warn':'')+'">'+esc(note)+(x.dims?'<small>'+esc(x.dims)+' mm</small>':'')+'</div>';
+ const pair=x.pair?link(x.pair,icon(x.k==='print'?'cube':'print')+(x.k==='print'?'模型':'STL'),'pair','打开 '+byPath[x.pair].t):'';
+ return '<article class="row">'+link(x.p,name,'heading')+meta+'<div class="act">'+pair+copyBtn(x.p,x.t)+link(x.p,icon('external'),'out','打开 '+x.t)+'</div></article>';
+}
+let tab='home',group='',detail='',lastTab='',timer;
+const input=$('q');
+function secondary(kind,group,rows){
+ const tools=[];
+ if(kind==='page'&&group!=='多机协同')tools.push(details());
+ if(kind==='print'){
+  if(!group||group==='整车打印件'){
+   const states=[...new Set(rows.map(x=>x.state))];
+   tools.push('<select id="purpose" aria-label="按打印用途筛选"><option value="">全部用途</option>'+states.map(s=>'<option'+(s===detail?' selected':'')+' value="'+esc(s)+'">'+esc(s)+' ('+rows.filter(x=>x.state===s).length+')</option>').join('')+'</select>');
+  }
+  tools.push(link(dest('guide'),icon('book')+'打印说明',''),
+    link(dest('currentPrint'),icon('print')+'整车打印清单',''),
+    link(dest('prints'),icon('folder')+'整车打印目录',''),copyBtn(dest('prints'),'整车打印目录'));
+ }
+ if(kind==='cad'){
+  tools.push(link(dest('base'),icon('folder')+'SolidWorks 目录',''),copyBtn(dest('base'),'SolidWorks 目录'),
+   link(dest('models'),icon('folder')+'零件 STEP 目录',''),link(dest('manual'),icon('book')+'装配说明',''),
+   link(dest('currentBom'),icon('book')+'整车零件清单',''),link(dest('currentIndex'),icon('cube')+'装配索引',''));
+ }
+ if(group==='落地支座')tools.push(link(dest('standManual'),icon('book')+'支座说明',''),link(dest('standDrawing'),icon('page')+'尺寸核对图',''));
+ if(kind==='board')tools.push(link(dest('rev'),icon('book')+'电路说明',''),link(dest('ordering'),icon('book')+'下单核对单',''));
+ return tools.join('');
+}
+function render(){
+ const q=input.value.trim(),searching=q.length>0;
+ $('slash').hidden=!!input.value;$('clear').hidden=!input.value;
+ const home=tab==='home'&&!searching;
+ $('hero').hidden=!home;$('home').hidden=!home;$('catalog').hidden=home;
+ const key=searching?'search':tab;
+ if(lastTab!==key){
+  $('tabs').innerHTML=Object.entries(labels).map(([k,name])=>'<button data-tab="'+k+'" aria-label="'+name+'" aria-pressed="'+(k===key)+'"><span>'+name+'</span><strong aria-hidden="true">'+compact[k]+'</strong>'+(counts[k]?'<em>'+counts[k]+'</em>':'')+'</button>').join('');
+  lastTab=key;
+  const active=$('tabs').querySelector('[aria-pressed=true]');
+  if(active) $('tabs').scrollLeft=Math.max(0,active.offsetLeft-$("tabs").offsetLeft-30);
+ }
+ if(home)return;
+ const tokens=q.split(/\s+/).map(normal);
+ const candidates=searching?items.filter(x=>tokens.every(t=>x.search.includes(t))):items.filter(x=>x.k===tab);
+ const filters={};
+ if(searching){
+  const score=x=>x.code&&normal(x.code)===normal(q)?0:x.id==='vehicle'?1:x.id==='electronics'?2:3;
+  candidates.sort((a,b)=>score(a)-score(b));
+  for(const k of Object.keys(labels)){
+   const n=candidates.filter(x=>x.k===k).length;if(n)filters[k]=n;
+  }
+ }else Object.assign(filters,groups[tab]);
+ const opt=(k,n)=>'<button data-filter="'+esc(k)+'" aria-pressed="'+(group===k)+'">'+esc(labels[k]||k||'全部')+'<b>'+n+'</b></button>';
+ $('filters').innerHTML=Object.entries(filters).map(([k,n])=>opt(k,n)).join('')+opt('',candidates.length);
+ $('filters').prepend($('filters').lastElementChild);
+ let found=group?candidates.filter(x=>(searching?x.k:x.g)===group):candidates;
+ const sub=searching?'':secondary(tab,group,found);
+ $('sub').hidden=!sub;$('sub').innerHTML=sub;
+ if(detail)found=found.filter(x=>x.state===detail);
+ $('hits').textContent=found.length+' 项';
+ $('title').textContent=searching?'全局搜索':labels[tab];
+ const hint=searching?(db.portable?'搜索整车工程包内的文件。':'搜索硬件工程中的文件，可用空格组合多个关键词。'):hints[group]||
+  (tab==='print'?'标为「几何试配」的四件仅用于核对尺寸和间隙。左右叉与四个夹座已含在排盘中。':
+   tab==='board'?'电路工程为 MAG4 Rev E 42605。整车装配中的 MF-046 为 MAG4 Rev B，请区分使用。':'');
+ $('hint').textContent=hint;$('hint').hidden=!hint;
+ $('rows').innerHTML=found.length?found.map(row).join(''):'<div class="empty">没有匹配的文件，请尝试更短的名称或件号。<br><button data-reset>清空筛选</button></div>';
+}
+function show(tabName,filter){
+ tab=Object.hasOwn(labels,tabName)?tabName:'home';
+ group=tab!=='home'&&Object.hasOwn(groups[tab],filter)?filter:'';
+ input.value='';detail='';render();window.scrollTo(0,0);
+}
+function go(k,filter){
+ const hash='#'+k+(filter!==undefined?'/'+encodeURIComponent(filter):'');
+ if(location.hash!==hash){
+  try{history.pushState(null,'',hash)}catch{location.hash=hash}
+ }
+ show(k,filter);
+}
+function restore(){
+ const [k,f]=location.hash.slice(1).split('/');
+ let val;
+ try{if(f!==undefined)val=decodeURIComponent(f)}catch{}
+ show(k,val);
+}
+function showDialog(path=''){
+ $('tips').hidden=!!path;$('manual').hidden=!path;
+ $('dialogTitle').textContent=path?'选中路径后按 Ctrl+C 复制':'使用说明';
+ $('dialog').showModal();
+ if(path){$('manual').value=path;$('manual').focus();$('manual').select()}
+}
+function absolute(path,base=location.href){
+ const url=new URL(href(path),base);
+ if(url.protocol!=='file:')return url.href;
+ const p=decodeURIComponent(url.pathname);
+ if(url.host)return ('//'+url.host+p).replace(/\//g,'\\');
+ return /^\/[A-Za-z]:\//.test(p)?p.slice(1).replace(/\//g,'\\'):p;
+}
+async function copy(path){
+ const value=absolute(path);
+ try{await navigator.clipboard.writeText(value)}
+ catch{
+  const field=document.createElement('textarea');
+  field.value=value;field.style='position:fixed;left:-200vw';document.body.append(field);
+  field.select();let ok=false;
+  try{ok=document.execCommand('copy')}catch{}finally{field.remove()}
+  if(!ok){showDialog(value);return}
+ }
+ $('toast').textContent='路径已复制';$('toast').hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1800);
+}
+let previousFilter='',previousDetail='';
+function search(){
+ if(input.value.trim()){
+  if(lastTab!=='search'){previousFilter=group;previousDetail=detail}
+  group='';detail='';
+ }else if(lastTab==='search'){group=previousFilter;detail=previousDetail}
+ render();
+}
+function resetSearch(){input.value='';search();input.focus()}
+input.addEventListener('input',search);
+$('clear').onclick=resetSearch;$('help').onclick=()=>showDialog();
+$('top').onclick=()=>window.scrollTo(0,0);
+window.addEventListener('scroll',()=>$('top').hidden=window.scrollY<340,{passive:true});
+window.addEventListener('hashchange',restore);
+document.addEventListener('keydown',e=>{
+ if($('dialog').open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();input.select()}
+ if(e.key==='Escape'){if(input.value)resetSearch();else input.blur()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='purpose'){detail=e.target.value;render();$('purpose').focus()}
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-tab]');if(!el)return;
+ const d=el.dataset;
+ if('tab' in d){e.preventDefault();go(d.tab)}
+ else if('filter' in d){
+  if(input.value.trim()){group=d.filter;render()}else go(tab,d.filter);
+ }else if(d.copy||d.copyId)copy(d.copy||dest(d.copyId));
+ else if('reset' in d){if(input.value)resetSearch();else show(tab)}
+});
+init();restore();
+</script>
+</body>
+</html>
+

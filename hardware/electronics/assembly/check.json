@@ -1,0 +1,334 @@
+{
+  "reference": "9791b9f373ffa6684054f2dc519827c0855f0551dbda450604026ec88e3a5a38",
+  "primary": {
+    "axes": [
+      {
+        "xz": [
+          -39,
+          250.5
+        ],
+        "drive_and_nut_access_before_install": [],
+        "tip_to_R01": 1.2,
+        "head_to_frame": 18.8,
+        "rail_to_cooler": 0.85,
+        "radial_clearance": 0.1
+      },
+      {
+        "xz": [
+          19,
+          250.5
+        ],
+        "drive_and_nut_access_before_install": [],
+        "tip_to_R01": 4.50439,
+        "head_to_frame": 18.8,
+        "rail_to_cooler": 0.85,
+        "radial_clearance": 0.1
+      },
+      {
+        "xz": [
+          -39,
+          299.5
+        ],
+        "drive_and_nut_access_before_install": [],
+        "tip_to_R01": 1.2,
+        "head_to_frame": 8.05776,
+        "rail_to_cooler": 1.35,
+        "radial_clearance": 0.1
+      },
+      {
+        "xz": [
+          19,
+          299.5
+        ],
+        "drive_and_nut_access_before_install": [],
+        "tip_to_R01": 1.2,
+        "head_to_frame": 0.35,
+        "rail_to_cooler": 1.35,
+        "radial_clearance": 0.1
+      }
+    ],
+    "pcb_gap": 16.0,
+    "conflicts": [],
+    "identical_rails_mm3": [
+      1613.7026644707653,
+      1613.7026644707742
+    ]
+  },
+  "fittings": {
+    "clashes_mm3": [],
+    "seat_checks": 14,
+    "CANable": {
+      "pcb_mm": [
+        54.5,
+        15.5
+      ],
+      "with_terminal_mm": 63.5,
+      "pcb_slot_mm": [
+        55.0,
+        15.9
+      ],
+      "fork_pitch_mm": [
+        31.5,
+        16
+      ],
+      "assumed_thickness_mm": 1.6,
+      "assumed_notch_offsets_mm": [
+        10.4,
+        41.0
+      ],
+      "contact_intervals_mm": [
+        [
+          35.3,
+          37.7
+        ],
+        [
+          2.0,
+          6.0
+        ]
+      ],
+      "plug_clearance_mm": {
+        "CANable USB-C": 0.4,
+        "CAN terminal": 6.75,
+        "CANable / plug allowance": 0.5,
+        "CANable / USB allowance": 1.75,
+        "CANable / electronics": 2.95
+      },
+      "note": "Only 54.5, 15.5 and 63.5 are specified. Check pads, solder and plugs in hand."
+    },
+    "insert_envelopes_OD_length_mm": {
+      "2": [
+        3.2,
+        2.5
+      ],
+      "2.5": [
+        3.8,
+        4
+      ],
+      "3": [
+        4.5,
+        4
+      ]
+    },
+    "engagement_mm": {
+      "M7": 4,
+      "CAN": 4,
+      "PD": 2.2,
+      "IMU": 4
+    },
+    "CAN_cap_to_ring_mm": 0.25,
+    "PD_upper_cap_to_rear_dock_mm": 1.85,
+    "PD_case_mm": [
+      58.0,
+      44.0
+    ],
+    "PD_pcb_M3_pitch_mm": [
+      48.0,
+      33.0
+    ],
+    "PD_stops_clear_mm": 58.4,
+    "PD_plug_gaps_mm": {
+      "DC input": 1.0,
+      "PD USB-C": 1.25
+    },
+    "gate_tool_obstructions_mm3": [],
+    "note": "Installed insert envelopes only. Check pilot size against selected hardware."
+  },
+  "pdb_mount": {
+    "clashes": [],
+    "lead_to_bolt": 1.06086,
+    "lead_to_A": 1.07523,
+    "A_to_rim": 1.05,
+    "MKS_XT30": 0.0,
+    "XT90_A": 0.0,
+    "XT90_B": 0.0,
+    "MKS_z": 244.5,
+    "A_z": 232.25,
+    "x_z": [
+      [
+        16,
+        235
+      ],
+      [
+        16,
+        279
+      ],
+      [
+        80,
+        235
+      ],
+      [
+        80,
+        279
+      ]
+    ],
+    "engagement": 2.5
+  },
+  "drive_nuts": {
+    "clashes_mm3": [],
+    "rear_nut_loading_mm3": [],
+    "front_access_before_M2B_mm3": [],
+    "seats": 6,
+    "DIN562_M3_AF_height_mm": [
+      5.5,
+      1.8
+    ],
+    "pocket_AF_R_depth_mm": [
+      5.65,
+      0.2,
+      2.9
+    ],
+    "web_mm": 1.5,
+    "min_outer_wall_mm": 0.375,
+    "pocket_to_integral_ear_mm": 0.375,
+    "ear_to_motor_mm": 0.05,
+    "tip_beyond_nut_mm": 0.6,
+    "tip_to_motor_mm": 0.55,
+    "nut_to_motor_mm": 1.15,
+    "motor_stop_area_at_outer_play_mm2": [
+      2.2803,
+      23.1814,
+      2.2803,
+      2.2803,
+      23.1814,
+      2.2803
+    ],
+    "order": "Load nuts from +X, attach M2D to motor, fit MKS from -X, then close M2B."
+  },
+  "battery": {
+    "main_lead_clearance_mm": {
+      "Main A 0": {
+        "MKS feed": 0.82091,
+        "Battery A": 1.07,
+        "Battery B": 0.82,
+        "MF-022 / 15 mm integral rim": 0.45
+      },
+      "Main B 2": {
+        "MKS feed": 0.56772,
+        "Battery A": 12.95435,
+        "Battery B": 8.08868,
+        "MF-022 / 15 mm integral rim": 2.15
+      },
+      "Main B 3": {
+        "MKS feed": 2.2046,
+        "Battery A": 14.47716,
+        "Battery B": 8.89391,
+        "MF-022 / 15 mm integral rim": 0.45
+      }
+    },
+    "tests_mm3": {
+      "static": [],
+      "bench_load_50_mm": [],
+      "lead_slot_all_float": [],
+      "gate_leads_plus_20_mm": [],
+      "tray_rail_stroke": [],
+      "pack_pad_lead_stroke_with_float": []
+    },
+    "cover_residual_mm3": {
+      "38 x 77.4 x 38.5 mm": 0.0,
+      "Balance 1": 0.0,
+      "Balance 2": 0.0,
+      "Balance 3": 0.0,
+      "Balance 4": 0.0,
+      "Balance 5": 0.0,
+      "Balance 6": 0.0,
+      "Balance 7": 0.0,
+      "Main A": 0.0,
+      "Main B": 0.0,
+      "Pad": 0.0,
+      "M7 / thin slide trial": 0.0,
+      "Main A rounded": 0.0
+    },
+    "tray_stops": {
+      "L02": {
+        "gap_mm": 0.25,
+        "overrun_min_mm3": 0.728
+      },
+      "R02": {
+        "gap_mm": 0.25,
+        "overrun_min_mm3": 0.728
+      },
+      "Battery front gate": {
+        "gap_mm": 0.4,
+        "overrun_min_mm3": 14.2139
+      }
+    },
+    "pack_stop_offsets_xyz_mm": {
+      "rear": [
+        -0.5,
+        0,
+        0
+      ],
+      "left": [
+        0,
+        -0.25,
+        0
+      ],
+      "right": [
+        0,
+        0.3,
+        0
+      ],
+      "roof": [
+        0,
+        0,
+        0.45
+      ],
+      "gate": [
+        1.45,
+        0,
+        0
+      ]
+    },
+    "tray_stroke_x_mm": [
+      -0.25,
+      135
+    ],
+    "tray_play_yz_mm": 0.4,
+    "pack_gate_clearance_after_tray_at_front_mm": 1.05,
+    "main_A_to_MKS_at_combined_extremes_mm": 0.82091,
+    "tray_mm3": 23209.63,
+    "note": "Rigid translational checks only. Hold pack on pad during service. Trial-fit wire roots and plugs, print tolerances and actual wrapped pack."
+  },
+  "replace": [
+    "BUCK",
+    "BUCL",
+    "BUCS",
+    "BUCU",
+    "CAN",
+    "CANL",
+    "CANS",
+    "CANU",
+    "CANW",
+    "CON",
+    "IMUC",
+    "IMUS",
+    "L02",
+    "M2D",
+    "M2S",
+    "M7B",
+    "M7G",
+    "M7K",
+    "M7S",
+    "M7T",
+    "MF-022",
+    "MF-023",
+    "PDBS",
+    "PDC",
+    "PDF",
+    "PDS",
+    "PIAD",
+    "PIST",
+    "R02",
+    "WHB",
+    "WHP"
+  ],
+  "solids_or_sets": 351,
+  "conflicts_mm3": [],
+  "export": {
+    "file": "SwarmCycle_Electronics.step",
+    "parts": 351,
+    "max_extent_error_mm": 4.3e-06,
+    "max_volume_error_mm3": 0.0
+  },
+  "sha256": "b2e1aff0ba29d1ee77ef7aceecc9da95914f971648de06cf4630088fdc84d666"
+}

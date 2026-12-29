@@ -1,4 +1,4 @@
-"""Build the standalone offline SwarmCycle R1B Zipper & Dual-Chain Dynamic Network 3D demo."""
+"""Build the offline SwarmCycle demo using the shared CAD and motion scripts."""
 
 from pathlib import Path
 
@@ -11,6 +11,8 @@ OUTPUT = ROOT / "hardware" / "demos" / "zipper_demo" / "index.html"
 
 def main() -> None:
     html = TEMPLATE.read_text(encoding="utf-8")
+    layout = (HERE.parent / "layout.css").read_text(encoding="utf-8")
+    html = html.replace("/* SCENE_LAYOUT */", layout, 1)
     three = THREE_JS.read_text(encoding="utf-8")
     if "/* THREE_BUNDLE */" not in html:
         raise RuntimeError("Missing /* THREE_BUNDLE */ placeholder in demo.html.in")

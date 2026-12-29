@@ -1,0 +1,95 @@
+{
+  "main_lead_clearance_mm": {
+    "Main A 0": {
+      "MKS feed": 0.82091,
+      "Battery A": 1.07,
+      "Battery B": 0.82,
+      "MF-022 / 15 mm integral rim": 0.45
+    },
+    "Main B 2": {
+      "MKS feed": 0.56772,
+      "Battery A": 12.95435,
+      "Battery B": 8.08868,
+      "MF-022 / 15 mm integral rim": 2.15
+    },
+    "Main B 3": {
+      "MKS feed": 2.2046,
+      "Battery A": 14.47716,
+      "Battery B": 8.89391,
+      "MF-022 / 15 mm integral rim": 0.45
+    }
+  },
+  "tests_mm3": {
+    "static": [],
+    "bench_load_50_mm": [],
+    "lead_slot_all_float": [],
+    "gate_leads_plus_20_mm": [],
+    "tray_rail_stroke": [],
+    "pack_pad_lead_stroke_with_float": []
+  },
+  "cover_residual_mm3": {
+    "38 x 77.4 x 38.5 mm": 0.0,
+    "Balance 1": 0.0,
+    "Balance 2": 0.0,
+    "Balance 3": 0.0,
+    "Balance 4": 0.0,
+    "Balance 5": 0.0,
+    "Balance 6": 0.0,
+    "Balance 7": 0.0,
+    "Main A": 0.0,
+    "Main B": 0.0,
+    "Pad": 0.0,
+    "M7 / thin slide trial": 0.0,
+    "Main A rounded": 0.0
+  },
+  "tray_stops": {
+    "L02": {
+      "gap_mm": 0.25,
+      "overrun_min_mm3": 0.728
+    },
+    "R02": {
+      "gap_mm": 0.25,
+      "overrun_min_mm3": 0.728
+    },
+    "Battery front gate": {
+      "gap_mm": 0.4,
+      "overrun_min_mm3": 14.2139
+    }
+  },
+  "pack_stop_offsets_xyz_mm": {
+    "rear": [
+      -0.5,
+      0,
+      0
+    ],
+    "left": [
+      0,
+      -0.25,
+      0
+    ],
+    "right": [
+      0,
+      0.3,
+      0
+    ],
+    "roof": [
+      0,
+      0,
+      0.45
+    ],
+    "gate": [
+      1.45,
+      0,
+      0
+    ]
+  },
+  "tray_stroke_x_mm": [
+    -0.25,
+    135
+  ],
+  "tray_play_yz_mm": 0.4,
+  "pack_gate_clearance_after_tray_at_front_mm": 1.05,
+  "main_A_to_MKS_at_combined_extremes_mm": 0.82091,
+  "tray_mm3": 23209.63,
+  "note": "Rigid translational checks only. Hold pack on pad during service. Trial-fit wire roots and plugs, print tolerances and actual wrapped pack."
+}

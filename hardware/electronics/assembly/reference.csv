@@ -1,0 +1,366 @@
+﻿name,code,group,color
+PD / base,BUCK,pd,#294054
+PD / PCB,BUCK,pd,#246EA5
+PD / DC input,BUCK,pd,#284056
+PD / C input,BUCK,pd,#B9CFD8
+PD / C output,BUCK,pd,#BED2DD
+PD / A output,BUCK,pd,#B3C8D8
+PD / cooler frame,BUCK,pd,#283746
+PD / fan,BUCK,pd,#455A69
+PD / blade 0,BUCK,pd,#596B7C
+PD / blade 1,BUCK,pd,#596B7C
+PD / blade 2,BUCK,pd,#596B7C
+PD / blade 3,BUCK,pd,#596B7C
+PD / blade 4,BUCK,pd,#596B7C
+PD / blade 5,BUCK,pd,#596B7C
+PD / blade 6,BUCK,pd,#596B7C
+CANable / board allowance,CAN,can,#16649F
+CANable / plug allowance,CAN,can,#218D73
+CANable / USB allowance,CAN,can,#C3D3DD
+CANable / electronics,CAN,can,#253A4B
+CANable / terminal 0,CAN,can,#CDDADD
+CANable / terminal 1,CAN,can,#CDDADD
+CANable / terminal 2,CAN,can,#CDDADD
+Pi 5 PCB,MF-042,pi,#26996A
+Active Cooler,MF-042,pi,#96B8C1
+GPIO,MF-042,pi,#21364A
+USB and RJ45,MF-042,pi,#96B8C1
+Pi edge ports,MF-042,pi,#96B8C1
+B0 / MAG4 B / FR4 1.00 mm / 2L,MF-046,pi,#068779
+B1 / J1 underside socket body 13.5,MF-046,pi,#213F4B
+B2 / J1 tails 3.0 mm,MF-046,pi,#213F4B
+B3 / J1 solder envelope,MF-046,pi,#213F4B
+B4 / U1 VOS618A-8T,MF-046,pi,#213F4B
+B5 / Q1 IRLML0060TRPBF,MF-046,pi,#213F4B
+B6 / D1 PMEG6010CEH-Q,MF-046,pi,#213F4B
+B7 / D5 BZT52C12S,MF-046,pi,#213F4B
+B8 / R1 1k,MF-046,pi,#213F4B
+B9 / R5 10k,MF-046,pi,#213F4B
+B10 / R9 15k,MF-046,pi,#213F4B
+B11 / R13 10k,MF-046,pi,#213F4B
+B12 / U2 VOS618A-8T,MF-046,pi,#213F4B
+B13 / Q2 IRLML0060TRPBF,MF-046,pi,#213F4B
+B14 / D2 PMEG6010CEH-Q,MF-046,pi,#213F4B
+B15 / D6 BZT52C12S,MF-046,pi,#213F4B
+B16 / R2 1k,MF-046,pi,#213F4B
+B17 / R6 10k,MF-046,pi,#213F4B
+B18 / R10 15k,MF-046,pi,#213F4B
+B19 / R14 10k,MF-046,pi,#213F4B
+B20 / U3 VOS618A-8T,MF-046,pi,#213F4B
+B21 / Q3 IRLML0060TRPBF,MF-046,pi,#213F4B
+B22 / D3 PMEG6010CEH-Q,MF-046,pi,#213F4B
+B23 / D7 BZT52C12S,MF-046,pi,#213F4B
+B24 / R3 1k,MF-046,pi,#213F4B
+B25 / R7 10k,MF-046,pi,#213F4B
+B26 / R11 15k,MF-046,pi,#213F4B
+B27 / R15 10k,MF-046,pi,#213F4B
+B28 / U4 VOS618A-8T,MF-046,pi,#213F4B
+B29 / Q4 IRLML0060TRPBF,MF-046,pi,#213F4B
+B30 / D4 PMEG6010CEH-Q,MF-046,pi,#213F4B
+B31 / D8 BZT52C12S,MF-046,pi,#213F4B
+B32 / R4 1k,MF-046,pi,#213F4B
+B33 / R8 10k,MF-046,pi,#213F4B
+B34 / R12 15k,MF-046,pi,#213F4B
+B35 / R16 10k,MF-046,pi,#213F4B
+B36 / D9 PMEG6030EP,MF-046,pi,#213F4B
+B37 / D10 SMAJ26A,MF-046,pi,#213F4B
+B38 / C1 4.7u / 50V X7R,MF-046,pi,#213F4B
+B39 / C2 100n / 100V X7R,MF-046,pi,#213F4B
+B40 / P1 M2.5 spacer L16,PIST,pi,#91A7B5
+B41 / W1 insulation L2,PIST,pi,#91A7B5
+B42 / P1 CSK M2.5 x 8,PIST,pi,#91A7B5
+B43 / P1 M2.5 x 6 Pi underside,PIST,pi,#91A7B5
+B44 / P2 M2.5 spacer L16,PIST,pi,#91A7B5
+B45 / W2 insulation L2,PIST,pi,#91A7B5
+B46 / P2 CSK M2.5 x 8,PIST,pi,#91A7B5
+B47 / P2 M2.5 x 6 Pi underside,PIST,pi,#91A7B5
+B48 / P3 M2.5 spacer L16,PIST,pi,#91A7B5
+B49 / W3 insulation L2,PIST,pi,#91A7B5
+B50 / P3 CSK M2.5 x 8,PIST,pi,#91A7B5
+B51 / P3 M2.5 x 6 Pi underside,PIST,pi,#91A7B5
+B52 / P4 M2.5 spacer L16,PIST,pi,#91A7B5
+B53 / W4 insulation L2,PIST,pi,#91A7B5
+B54 / P4 CSK M2.5 x 8,PIST,pi,#91A7B5
+B55 / P4 M2.5 x 6 Pi underside,PIST,pi,#91A7B5
+B56 / A  rear   1.2 mm SS / CSK on alternate faces,PIAD,pi,#91A7B5
+B57 / B  front  1.2 mm SS / CSK on alternate faces,PIAD,pi,#91A7B5
+B58 / F1 CSK M2 x 12,PIAD,pi,#91A7B5
+B59 / F1 washer OD5 x 0.50,PIAD,pi,#91A7B5
+B60 / F1 M2 locknut AF4,PIAD,pi,#91A7B5
+B61 / F2 CSK M2 x 12,PIAD,pi,#91A7B5
+B62 / F2 washer OD5 x 0.50,PIAD,pi,#91A7B5
+B63 / F2 M2 locknut AF4,PIAD,pi,#91A7B5
+B64 / F3 CSK M2 x 12,PIAD,pi,#91A7B5
+B65 / F3 washer OD5 x 0.50,PIAD,pi,#91A7B5
+B66 / F3 M2 locknut AF4,PIAD,pi,#91A7B5
+B67 / F4 CSK M2 x 12,PIAD,pi,#91A7B5
+B68 / F4 washer OD5 x 0.50,PIAD,pi,#91A7B5
+B69 / F4 M2 locknut AF4,PIAD,pi,#91A7B5
+B94 / J6.1 insulated wire OD2.6,MF-046,pi,#91A7B5
+B95 / J6.2 insulated wire OD2.6,MF-046,pi,#91A7B5
+B96 / J2 1844210 MC 1.5-2-G-3.5,MF-046,pi,#268860
+B97 / J3 1844210 MC 1.5-2-G-3.5,MF-046,pi,#268860
+B98 / J4 1844210 MC 1.5-2-G-3.5,MF-046,pi,#268860
+B99 / J5 1844210 MC 1.5-2-G-3.5,MF-046,pi,#268860
+B100 / J6 XT30UPB-M body,MF-046,pi,#D9A433
+B101 / J6.1 1.60 pin,MF-046,pi,#91A7B5
+B102 / J6.2 1.60 pin,MF-046,pi,#91A7B5
+B103 / J2.1 slotted screw,MF-046,pi,#91A7B5
+B104 / J2.2 slotted screw,MF-046,pi,#91A7B5
+B105 / J2 removable 1840366 plug keepout,MF-046,pi,#268860
+B106 / J3.1 slotted screw,MF-046,pi,#91A7B5
+B107 / J3.2 slotted screw,MF-046,pi,#91A7B5
+B108 / J3 removable 1840366 plug keepout,MF-046,pi,#268860
+B109 / J4.1 slotted screw,MF-046,pi,#91A7B5
+B110 / J4.2 slotted screw,MF-046,pi,#91A7B5
+B111 / J4 removable 1840366 plug keepout,MF-046,pi,#268860
+B112 / J5.1 slotted screw,MF-046,pi,#91A7B5
+B113 / J5.2 slotted screw,MF-046,pi,#91A7B5
+B114 / J5 removable 1840366 plug keepout,MF-046,pi,#268860
+B115 / J6 XT30U-F clearance body,MF-046,pi,#D9A433
+J2.1.seat,WHM,wire,#E75538
+J2.1.link,WHM,wire,#E75538
+J2.1.cabin,WHM,wire,#E75538
+J2.1.tail,WHM,wire,#E75538
+J2.2.seat,WHM,wire,#344C82
+J2.2.link,WHM,wire,#344C82
+J2.2.cabin,WHM,wire,#344C82
+J2.2.tail,WHM,wire,#344C82
+J3.1.cabin,WHM,wire,#E75538
+J3.1.tail,WHM,wire,#E75538
+J3.2.cabin,WHM,wire,#344C82
+J3.2.tail,WHM,wire,#344C82
+J4.1.seat,WHM,wire,#E75538
+J4.1.link,WHM,wire,#E75538
+J4.1.cabin,WHM,wire,#E75538
+J4.1.tail,WHM,wire,#E75538
+J4.2.seat,WHM,wire,#344C82
+J4.2.link,WHM,wire,#344C82
+J4.2.cabin,WHM,wire,#344C82
+J4.2.tail,WHM,wire,#344C82
+J5.1.seat,WHM,wire,#E75538
+J5.1.link,WHM,wire,#E75538
+J5.1.cabin,WHM,wire,#E75538
+J5.1.tail,WHM,wire,#E75538
+J5.2.seat,WHM,wire,#344C82
+J5.2.link,WHM,wire,#344C82
+J5.2.cabin,WHM,wire,#344C82
+J5.2.tail,WHM,wire,#344C82
+rear.out,WHM,wire,#344C82
+rear.in,WHM,wire,#344C82
+rear.loop,WHM,wire,#344C82
+38 x 77.4 x 38.5 mm,MF-040,pack,#B4C8D3
+MF-022 / 15 mm integral rim,MF-022,rim,#477D91
+M7 / thin slide trial,MF-023,pack,#518796
+R01,,frame,#879CAD
+R02,R02,frame,#879CAD
+L02,L02,frame,#879CAD
+CANable USB-C,CON,gauge,#F18C60
+CAN terminal,CON,gauge,#F18C60
+IMU reserve,MF-045,imu,#935CC1
+Pi USB-A outer,CON,gauge,#F18C60
+Pi USB-C,CON,gauge,#F18C60
+mjpower-ss r2,PDB,pdb,#E29C32
+XT90,CON,gauge,#F18C60
+JST,CON,gauge,#F18C60
+XT30 DD9015 feed,CON,gauge,#F18C60
+XT30 MKS feed,CON,gauge,#F18C60
+XT30 J6 feed,CON,gauge,#F18C60
+XT30 Buck feed,CON,gauge,#F18C60
+DC input,CON,gauge,#F18C60
+PD USB-C,CON,gauge,#F18C60
+Fan keepout,FAN,gauge,#35BAC8
+DD9015 feed,WHP,dd,#E76427
+MKS feed,WHP,mks,#B74885
+J6 feed,WHP,mag,#7956C5
+Buck feed,WHP,buck,#078875
+CANable USB,WHB,lead,#1766A6
+Pi power,WHB,lead,#079981
+Battery A,WHB,lead,#C72F39
+Battery B,WHB,lead,#C72F39
+Buck wire -1,WHP,buck,#078875
+J6 wire -1,WHP,mag,#7956C5
+Buck wire 1,WHP,buck,#078875
+J6 wire 1,WHP,mag,#7956C5
+D37:18.0,,drive,#546C80
+M2E:66.0,M2E,drive,#546C80
+M2E:66.2,M2E,drive,#546C80
+M2E:66.3,M2E,drive,#546C80
+M2E:66.4,M2E,drive,#546C80
+M2E:66.5,M2E,drive,#546C80
+M2E:66.6,M2E,drive,#546C80
+MF-054A:90.0,,arm,#617789
+MF-054A:104.0,,arm,#617789
+MF-028:206.0,,drive,#7190A3
+MF-028:208.0,,drive,#7190A3
+Pad,M7P,pack,#9CA7AF
+Band -28,M7B,pack,#13576B
+Band +16,M7B,pack,#13576B
+Main A,M7L,exit,#D05232
+Main B,M7L,exit,#303A4A
+Balance 1,M7L,exit,#8E5EBE
+Balance 2,M7L,exit,#8E5EBE
+Balance 3,M7L,exit,#8E5EBE
+Balance 4,M7L,exit,#8E5EBE
+Balance 5,M7L,exit,#8E5EBE
+Balance 6,M7L,exit,#8E5EBE
+Balance 7,M7L,exit,#8E5EBE
+MF-047,,tray,#86ACBC
+M4 nut 1,,support,#AD7729
+M4x32 bolt 1,E32,support,#AD7729
+M4 nut 2,,support,#AD7729
+M4x32 bolt 2,E32,support,#AD7729
+M4 nut 3,,support,#AD7729
+M4x32 bolt 3,E32,support,#AD7729
+M4 nut 4,,support,#AD7729
+M4x32 bolt 4,E32,support,#AD7729
+MF-056B:0.0,,arm,#688597
+M4-FL:14.0,,arm,#688597
+M4-FL:15.0,,arm,#688597
+M4-FL:16.0,,arm,#688597
+M4-FL:17.0,,arm,#688597
+D23:25.0,,drive,#718296
+D23:25.1,,drive,#718296
+D23:25.2,,drive,#718296
+D23:25.3,,drive,#718296
+D23:25.4,,drive,#718296
+D23:25.5,,drive,#718296
+M2C,,drive,#718296
+MF-034,,drive,#718296
+MF-054B:92.0,,arm,#688597
+M4-FL:94.0,,arm,#688597
+M4-FL:97.0,,arm,#688597
+M4-FL:100.0,,arm,#688597
+M4-FL:103.0,,arm,#688597
+MF-054B:106.0,,arm,#688597
+M4-FL:108.0,,arm,#688597
+M4-FL:111.0,,arm,#688597
+M4-FL:114.0,,arm,#688597
+M4-FL:117.0,,arm,#688597
+MF-055A:118.0,,arm,#688597
+M4-FL:126.0,,arm,#688597
+M4-FL:127.0,,arm,#688597
+M4-FL:128.0,,arm,#688597
+M4-FL:129.0,,arm,#688597
+M3-10:148.0,,drive,#718296
+M2A,,drive,#718296
+M2B,M2B,drive,#718296
+M3-10:153.0,,drive,#718296
+M3-10:155.0,,drive,#718296
+M2F:156.0,,drive,#718296
+M2F:157.0,,drive,#718296
+M2F:158.0,,drive,#718296
+M2F:159.0,,drive,#718296
+M3-10:160.0,,drive,#718296
+Roller LB1 M4x16 low head,LB1L,forkfix,#AC6A28
+Dock M4 threaded bush 01,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 02,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 03,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 04,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 05,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 06,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 07,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 08,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 09,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 10,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 11,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 12,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 13,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 14,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 15,M6DB,dockfix,#9E671D
+Dock M4 threaded bush 16,M6DB,dockfix,#9E671D
+Fork M3 threaded bush 1,M6FB,forkfix,#B29259
+Fork M3x12 1,M6FS,forkfix,#B29259
+Fork M3 threaded bush 2,M6FB,forkfix,#B29259
+Fork M3x12 2,M6FS,forkfix,#B29259
+Fork M3 threaded bush 3,M6FB,forkfix,#B29259
+Fork M3x12 3,M6FS,forkfix,#B29259
+Fork M3 threaded bush 4,M6FB,forkfix,#B29259
+Fork M3x12 4,M6FS,forkfix,#B29259
+PDB carrier M2x5 CSK 1,PDS,pfix,#B29259
+PDB carrier M2x5 CSK 2,PDS,pfix,#B29259
+PDB carrier M2x5 CSK 3,PDS,pfix,#B29259
+PDB carrier M2x5 CSK 4,PDS,pfix,#B29259
+PDB insulating washer 1,PDW,pfix,#E6DDC7
+PDB board M2x4 1,PDBS,pfix,#B29259
+PDB insulating washer 2,PDW,pfix,#E6DDC7
+PDB board M2x4 2,PDBS,pfix,#B29259
+PDB insulating washer 3,PDW,pfix,#E6DDC7
+PDB board M2x4 3,PDBS,pfix,#B29259
+PDB insulating washer 4,PDW,pfix,#E6DDC7
+PDB board M2x4 4,PDBS,pfix,#B29259
+PDB dielectric 0.2,PDF,pfix,#E6DDC7
+PDB tapped carrier,PDC,pfix,#B47423
+Battery front gate,M7G,gate,#159C8D
+Battery gate M3x8 -57 225,M7S,bolts,#FCC06A
+Battery gate M3x8 -57 262,M7S,bolts,#FCC06A
+Battery keeper M3x5 -57,M7T,keeper,#B29259
+Battery tapped strip -57,M7K,keeper,#B56721
+Battery gate M3x8 +57 225,M7S,bolts,#FCC06A
+Battery gate M3x8 +57 262,M7S,bolts,#FCC06A
+Battery keeper M3x5 +57,M7T,keeper,#B29259
+Battery tapped strip +57,M7K,keeper,#B56721
+CAN back liner bottom -12.5,CANW,cfix,#E6DDC7
+CAN face liner bottom -12.5,CANW,cfix,#E6DDC7
+CAN M2.5x12 bottom -12.5,CANS,cfix,#B29259
+CAN back liner bottom 19,CANW,cfix,#E6DDC7
+CAN face liner bottom 19,CANW,cfix,#E6DDC7
+CAN M2.5x12 bottom 19,CANS,cfix,#B29259
+CAN cradle bottom,CANL,cfix,#368BA5
+CAN back liner top -12.5,CANW,cfix,#E6DDC7
+CAN face liner top -12.5,CANW,cfix,#E6DDC7
+CAN M2.5x12 top -12.5,CANS,cfix,#B29259
+CAN back liner top 19,CANW,cfix,#E6DDC7
+CAN face liner top 19,CANW,cfix,#E6DDC7
+CAN M2.5x12 top 19,CANS,cfix,#B29259
+CAN cradle top,CANU,cfix,#368BA5
+PD lower liner -43,BUCW,dfix,#E6DDC7
+PD lower liner -23,BUCW,dfix,#E6DDC7
+PD M2x5 lower -45,BUCS,dfix,#B29259
+PD M2x5 lower -7,BUCS,dfix,#B29259
+PD lower cradle,BUCL,dfix,#CD663D
+PD upper liner -19,BUCW,dfix,#E6DDC7
+PD upper liner -5,BUCW,dfix,#E6DDC7
+PD M2x5 upper -45,BUCS,dfix,#B29259
+PD M2x5 upper -9,BUCS,dfix,#B29259
+PD upper keeper,BUCU,dfix,#CD663D
+IMU M2.5x10 -14.5,IMUS,ifix,#B29259
+IMU M2.5x10 14.5,IMUS,ifix,#B29259
+IMU pocket,IMUC,ifix,#9275BC
+IMU isolating pad,IMUP,ifix,#9275BC
+Drive MKS power 2P reference,M2E,drive,#54705B
+Drive MKS phase 3P reference,M2E,drive,#54705B
+Drive MKS AUX reference,M2E,drive,#54705B
+Drive M2D keyed adapter,M2D,motorfix,#CD6739
+Drive PCB 1 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 1 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 1 M3x5 envelope,M2S,motorfix,#B29259
+Drive PCB 2 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 2 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 2 M3x5 envelope,M2S,motorfix,#B29259
+Drive PCB 3 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 3 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 3 M3x5 envelope,M2S,motorfix,#B29259
+Drive PCB 4 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 4 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 4 M3x5 envelope,M2S,motorfix,#B29259
+Drive PCB 5 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 5 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 5 M3x5 envelope,M2S,motorfix,#B29259
+Drive PCB 6 back insulator,M2W,motorfix,#E6DDC7
+Drive PCB 6 face insulator,M2W,motorfix,#E6DDC7
+Drive PCB 6 M3x5 envelope,M2S,motorfix,#B29259
+Drive MAD rear 1 gauge,M2R,motorfix,#B29259
+Drive MAD rear 2 gauge,M2R,motorfix,#B29259
+Drive MAD rear 3 gauge,M2R,motorfix,#B29259
+Drive MAD rear 4 gauge,M2R,motorfix,#B29259
+Drive MF034 face shim,M2P,motorfix,#CD6739
+Drive MAD output 1 gauge,M2O,motorfix,#B29259
+Drive MAD output 2 gauge,M2O,motorfix,#B29259
+Drive MAD output 3 gauge,M2O,motorfix,#B29259
+Drive MAD output 4 gauge,M2O,motorfix,#B29259
+Aux M3x8 -52.5,AXS,aux,#B29259
+Aux M3 threaded bush -52.5,AXB,aux,#B29259
+Aux M3x8 52.5,AXS,aux,#B29259
+Aux M3 threaded bush 52.5,AXB,aux,#B29259
+Aux tie shelf,AXP,aux,#6577AA

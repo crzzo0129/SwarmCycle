@@ -1,4 +1,4 @@
-"""Build the standalone offline 4-Robot Golden Minimum 10-Scenario Interactive 3D Story Demo."""
+"""Build the offline SwarmCycle demo using the shared CAD and motion scripts."""
 
 from pathlib import Path
 
@@ -11,6 +11,8 @@ OUTPUT = ROOT / "hardware" / "demos" / "four_robot_demo" / "index.html"
 
 def main() -> None:
     html = TEMPLATE.read_text(encoding="utf-8")
+    layout = (HERE.parent / "layout.css").read_text(encoding="utf-8")
+    html = html.replace("/* SCENE_LAYOUT */", layout, 1)
     three = THREE_JS.read_text(encoding="utf-8")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(html.replace("/* THREE_BUNDLE */", three, 1), encoding="utf-8")

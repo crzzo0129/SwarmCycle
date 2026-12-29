@@ -1,8 +1,8 @@
-"""Extract exact mass, CoM, and 3x3 inertia tensors from the R1B Flat-Top STEP assembly.
+"""Extract exact mass, CoM, and 3x3 inertia tensors from the SwarmCycle Ø175 STEP assembly.
 
 Reads:
-  - hardware/cad/SwarmCycle_R1B_magnetic_flat.step
-  - hardware/cad/mass_properties.json
+  - archive/hardware/cad/SwarmCycle_R1B_magnetic_flat.step
+  - archive/hardware/cad/mass_properties.json
 
 For every solid in the STEP file, computes its volume, centre of mass, and
 3x3 inertia tensor (via OpenCascade BRepGProp.VolumeProperties_s), scales each
@@ -43,8 +43,8 @@ from OCP.TDocStd import TDocStd_Document
 from OCP.XCAFDoc import XCAFDoc_DocumentTool
 
 ROOT = Path(__file__).resolve().parents[2]
-STEP_PATH = ROOT / "hardware" / "cad" / "SwarmCycle_R1B_magnetic_flat.step"
-MASS_JSON_PATH = ROOT / "hardware" / "cad" / "mass_properties.json"
+STEP_PATH = ROOT / "archive" / "hardware" / "cad" / "SwarmCycle_R1B_magnetic_flat.step"
+MASS_JSON_PATH = ROOT / "archive" / "hardware" / "cad" / "mass_properties.json"
 OUT_JSON_PATH = Path(__file__).resolve().parent / "robot_params.json"
 
 GROUND_Z_MM = 2.5  # WHEEL_Z (90.0) - WHEEL_DIAMETER/2 (87.5)
@@ -382,7 +382,8 @@ def main():
     Iw_cross_total = Iw_cross_cad + N_w * I_dd9015_rotor_est
 
     result = {
-        "model": "SwarmCycle R1B Flat-Top 4-Way Magnetic (hardware/cad/SwarmCycle_R1B_magnetic_flat.step)",
+        "model": "SwarmCycle",
+        "source_step": "archive/hardware/cad/SwarmCycle_R1B_magnetic_flat.step",
         "units": {"mass": "kg", "length": "m", "inertia": "kg*m^2", "torque": "N*m", "angle": "rad"},
         "geometry": {
             "wheel_radius_R_w": 0.0875,
@@ -452,7 +453,7 @@ def main():
 
     OUT_JSON_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("=== SwarmCycle R1B Flat-Top Exact Inertia Extraction ===")
+    print("=== SwarmCycle Ø175 Exact Inertia Extraction ===")
     print(f"Total mass: {full_mass:.4f} kg, CoM (ground frame): {[round(x*1000, 2) for x in full_com]} mm")
     for k in ("chassis", "wheel_rotor", "wheel_motor_rotor", "flywheel_rotor", "flywheel_motor_rotor"):
         s = agg[k]

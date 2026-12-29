@@ -9,8 +9,8 @@ import mujoco
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "hardware" / "scripts"))
-sys.path.insert(0, str(ROOT / "hardware" / "scripts" / "magnetic_flat"))
+sys.path.insert(0, str(ROOT / "archive" / "hardware" / "scripts"))
+sys.path.insert(0, str(ROOT / "archive" / "hardware" / "scripts" / "magnetic_flat"))
 sys.path.insert(0, str(ROOT / "simulation" / "scripts"))
 
 import build as base  # noqa: E402
@@ -23,7 +23,7 @@ def main() -> None:
     base.configure_flywheel_transmission(20, 40, 273, 8)
     base.PARTS.clear()
     base.make_wheel()
-    mf.make_drive_with_fallback(base, ROOT / "hardware" / "scripts")
+    mf.make_drive_with_fallback(base, ROOT / "archive" / "hardware" / "scripts")
     base.make_frame()
     base.make_flywheels(base.stock_flywheel_parts())
     base.make_electronics()

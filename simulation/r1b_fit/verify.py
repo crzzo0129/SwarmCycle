@@ -424,12 +424,13 @@ def run(extended=False, logs=None):
     results = read_json(HERE / "dynamics_results.json")
     dy = results["variants"]
     require(results["inertia_sha256"] == sha256(HERE / "inertia_summary.json"), "Stale gains")
-    # Standalone releases omit both hardware trees. In a checkout, a missing
-    # archived reference must fail the check just like any other missing input.
-    check_sources = (ROOT / "hardware").is_dir() or (ROOT / "archive/hardware").is_dir()
-    if check_sources:
-        for name, digest in s["source_sha256"].items():
+    # The historical input tree lives on the hardware-history branch.
+    # Validate every archived source when that optional tree is present.
+    check_sources = (ROOT / "archive/hardware").is_dir()
+    for name, digest in s["source_sha256"].items():
+        if check_sources or (not name.startswith("archive/") and (ROOT / "hardware").is_dir()):
             require(sha256(ROOT / name) == digest, f"Stale hardware source: {name}")
+    if check_sources:
         source = read_json(ROOT / "archive/hardware/r1b_fit/mass.json")["after"]
         original = s["variants"]["rev_a"]["total_locked"]
         near(original["mass_kg"] * 1000, source["mass_g"], 1e-7)

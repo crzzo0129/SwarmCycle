@@ -1,0 +1,45 @@
+/* Keep wrapped controls and legends clear of adjacent overlays. */
+.app {height:100dvh}
+.scope {margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.controls,.caption {
+  position:absolute;left:12px;right:12px;display:grid;gap:7px;
+  pointer-events:none;
+}
+.controls {top:12px;justify-items:start}
+.caption {bottom:12px}
+.controls > *,.caption > * {position:static}
+.controls button {pointer-events:auto}
+.submode-bar {flex-wrap:wrap}
+.phase-banner,.phase-pill {border-radius:9px}
+.hud-badge {max-width:540px}
+.hud-bottom {align-items:center;gap:10px}
+.hud-bottom > span {flex:none}
+.legend {gap:3px 10px}
+.ctrl-row input[type=range] {min-width:0}
+header a {white-space:nowrap}
+@media (max-width:1350px) {
+  .hud-bottom > span,header .meta > span {display:none}
+}
+@media (max-width:960px) {
+  .app {height:auto;grid-template-rows:auto auto}
+  header {padding:9px 12px;flex-wrap:wrap;gap:7px}
+  header .meta {display:flex;flex-wrap:wrap}
+  .workspace {grid-template-columns:minmax(0,1fr);min-height:0}
+  .stage {height:clamp(500px,72dvh,780px);grid-row:1}
+  nav.sidebar {overflow:visible}
+  .scenario-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .scenario-btn .s-desc {display:none}
+  aside.inspector {overflow:visible}
+  .scope {grid-column:1/-1}
+}
+@media (max-width:620px) {
+  header .meta {margin-left:0}
+  .controls,.caption {left:8px;right:8px;gap:5px}
+  .controls {top:8px}
+  .caption {bottom:8px}
+  .hud-top,.submode-bar {gap:4px}
+  .controls .btn {padding:4px 6px;font-size:11px}
+  .hud-badge {font-size:11px;padding:6px 8px}
+  .phase-pill,.phase-banner {font-size:11px}
+  .hud-bottom .legend {gap:2px 8px}
+}

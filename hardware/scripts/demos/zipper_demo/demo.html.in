@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SwarmCycle R1B · Zipper 拉链结构与双链动态网络 3D Demo</title>
+<title>SwarmCycle · 双链编队</title>
 <style>
 :root{
   color-scheme:dark;
@@ -166,16 +166,17 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
 @media(max-width:560px){
   aside.inspector{grid-template-columns:1fr}
 }
+/* SCENE_LAYOUT */
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>SwarmCycle R1B <span>Zipper 拉链结构 · 双链动态网络 3D Demo</span></h1>
+    <h1>SwarmCycle <span>双链编队 · Zipper</span></h1>
     <div class="meta">
-      <span>单位节距 U = 320 mm · 3 刚性面 + 后置 ±30° Yaw 铰链</span>
-      <a href="../swarm_demo/index.html">基础与货运方案 Demo</a>
-      <a href="../../cad/index.html">单机齐平版 CAD</a>
+      <span>单位节距 U = 320 mm · 3 刚性面 + 后置 ±30° 偏航铰链</span>
+      <a href="../swarm_demo/index.html">编队与货运</a>
+      <a href="../../cad/index.html">整车模型</a>
     </div>
   </header>
 
@@ -193,40 +194,45 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
 
     <section class="stage">
       <div id="view"></div>
+      <div class="controls">
 
-      <div class="hud-top">
-        <button class="btn primary" id="btn-play" aria-pressed="true">暂停演示</button>
-        <button class="btn" id="btn-reset">重置</button>
-        <span style="width:4px"></span>
-        <button class="btn" data-view="iso" aria-pressed="true">等轴</button>
-        <button class="btn" data-view="top" aria-pressed="false">俯视</button>
-        <button class="btn" data-view="side" aria-pressed="false">侧视</button>
-        <button class="btn" id="btn-follow" aria-pressed="true">跟随</button>
-        <button class="btn" id="btn-cargo" aria-pressed="true">显示货箱</button>
-      </div>
-
-      <div class="submode-bar" id="submode-bar"></div>
-      <div class="phase-banner" id="phase-banner">● 状态</div>
-
-      <div class="hud-badge">
-        <div class="b-title" id="badge-title">—</div>
-        <div class="b-body" id="badge-body">—</div>
-      </div>
-
-      <div class="hud-bottom">
-        <div class="legend">
-          <span><i class="dot" style="background:#507d91"></i>链A (左)</span>
-          <span><i class="dot" style="background:#5a70a8"></i>链B (右)</span>
-          <span><i class="dot" style="background:#68e0c9"></i>跨链咬合磁铁</span>
-          <span><i class="dot" style="background:#f4b46e"></i>活动 Yaw 铰链</span>
-          <span><i class="dot" style="background:#6de39b"></i>轮速矢量</span>
-          <span><i class="dot" style="background:#ff6b6b"></i>近距/断开提示</span>
+        <div class="hud-top">
+          <button class="btn primary" id="btn-play" aria-pressed="true">暂停演示</button>
+          <button class="btn" id="btn-reset">重置</button>
+          <span style="width:4px"></span>
+          <button class="btn" data-view="iso" aria-pressed="true">等轴</button>
+          <button class="btn" data-view="top" aria-pressed="false">俯视</button>
+          <button class="btn" data-view="side" aria-pressed="false">侧视</button>
+          <button class="btn" id="btn-follow" aria-pressed="true">跟随</button>
+          <button class="btn" id="btn-cargo" aria-pressed="true">隐藏货箱</button>
         </div>
-        <span>左键旋转 · 滚轮缩放 · 右键平移</span>
+
+        <div class="submode-bar" id="submode-bar"></div>
+        <div class="phase-banner" id="phase-banner">● 状态</div>
+
+      </div>
+      <div class="caption">
+        <div class="hud-badge">
+          <div class="b-title" id="badge-title">—</div>
+          <div class="b-body" id="badge-body">—</div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="legend">
+            <span><i class="dot" style="background:#507d91"></i>链A (左)</span>
+            <span><i class="dot" style="background:#5a70a8"></i>链B (右)</span>
+            <span><i class="dot" style="background:#68e0c9"></i>跨链咬合磁铁</span>
+            <span><i class="dot" style="background:#f4b46e"></i>活动 Yaw 铰链</span>
+            <span><i class="dot" style="background:#6de39b"></i>轮速矢量</span>
+            <span><i class="dot" style="background:#ff6b6b"></i>近距/断开提示</span>
+          </div>
+          <span>左键旋转 · 滚轮缩放 · 右键平移</span>
+        </div>
       </div>
     </section>
 
     <aside class="inspector">
+      <p class="scope">Ø152 × 46 mm 圆冠轮 · 磁面节距 320 mm<br>轨迹和载荷为运动学示意，未做实车验证。</p>
       <div class="card">
         <h2>动态控制 <span class="pill ok" id="mode-pill">自动演练</span></h2>
         <div class="ctrl-row">
@@ -270,7 +276,7 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
           <dt>最大 Yaw 铰链角</dt><dd id="t-yaw">0.0°</dd>
           <dt>同侧相邻翼净距</dt><dd id="t-winggap">—</dd>
           <dt>活跃跨链咬合数</dt><dd id="t-active-links">—</dd>
-          <dt>真实轮端侧滑率</dt><dd id="t-slip" class="val-ok">0.0%</dd>
+          <dt>估算轮端侧滑率</dt><dd id="t-slip" class="val-ok">0.0%</dd>
           <dt>平行四边形错位 ΔY</dt><dd id="t-skew">—</dd>
         </dl>
       </div>
@@ -286,24 +292,20 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
 <script>
 /* THREE_BUNDLE */
 </script>
+<script src="../../cad/SwarmCycle.js"></script>
+<script src="../robot.js"></script>
 <script>
 (() => {
 'use strict';
 
 // ============================================================================
-// 1. Exact SwarmCycle R1B Magnetic Dome CAD constants (mm, Z-up, +X fwd, +Y left)
+// 1. SwarmCycle geometry in mm, Z up, +X forward, +Y left
 // ============================================================================
-const FACE_OFFSET = 160;
-const U = FACE_OFFSET * 2; // 320 mm robot-to-robot unit pitch
-const PIVOT_X = -128;      // Rear yaw pin X in robot local frame
-const ARM_LEN = 32;        // 160 - 128 = 32 mm
+const {face: FACE_OFFSET, pivotX: PIVOT_X, wheelRadius: WHEEL_R,
+       dockHeight: DOCK_Z, topHeight: TOP_Z} = SwarmCycleDemo;
+const U = FACE_OFFSET * 2;
+const ARM_LEN = FACE_OFFSET + PIVOT_X;
 const PIVOT_LIMIT_DEG = 30;
-const DOCK_Z = 295;
-const WHEEL_R = 87.5;
-const WHEEL_W = 50;
-const ROOF_EQ = 400;
-const ROOF_R = 77;
-const TOP_Z = ROOF_EQ; // 400 mm flat-top load-bearing deck (converged magnetic_flat)
 
 const DEG = Math.PI / 180;
 const RAD = 180 / Math.PI;
@@ -400,7 +402,7 @@ const SCENARIOS = [
     tag: '结构直视',
     short: '同尺度并排展示 Dense (5U/4点) 与 Mirrored (6U/2点) 拓扑差异',
     badgeTitle: '同屏对比：左 = 同相密集拉链网 (5U · 4处死锁) ｜ 右 = 镜像稀疏网 (6U · 2处翼尖)',
-    badgeBody: '同样 16 台完全同构的 SwarmCycle R1B：左侧 Dense 网咬合距 2U、无中空、4 处跨链死锁（密度最高）；右侧 Mirrored 网咬合距 3U、覆盖 6U 更大面积、仅 2 处翼尖对吸，且第 1 排可独立前导偏转、第 2~4 排留有 2U 中空区。',
+    badgeBody: '同样 16 台完全同构的 SwarmCycle：左侧 Dense 网咬合距 2U、无中空、4 处跨链死锁（密度最高）；右侧 Mirrored 网咬合距 3U、覆盖 6U 更大面积、仅 2 处翼尖对吸，且第 1 排可独立前导偏转、第 2~4 排留有 2U 中空区。',
     scale: '各 16 台 (同屏共 32 台)',
     width: '左 5U (1.6m) vs 右 6U (1.92m)',
     links: '左 4 处交错 vs 右 2 处翼尖',
@@ -428,7 +430,7 @@ const camera = new THREE.PerspectiveCamera(40, 1, 20, 22000);
 camera.up.set(0, 0, 1);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
@@ -467,26 +469,9 @@ const overlayGroup = new THREE.Group();
 scene.add(worldGroup, overlayGroup);
 
 // ============================================================================
-// 4. Shared Materials & SwarmCycle R1B Robot Factory
+// 4. Shared Materials & SwarmCycle Robot Factory
 // ============================================================================
 const MAT = {
-  tire: new THREE.MeshStandardMaterial({ color: 0x20272f, roughness: 0.85, metalness: 0.08 }),
-  rim: new THREE.MeshStandardMaterial({ color: 0x7b8d9c, roughness: 0.4, metalness: 0.65 }),
-  chassis: new THREE.MeshStandardMaterial({ color: 0x2e4152, roughness: 0.6, metalness: 0.3 }),
-  skinA: new THREE.MeshStandardMaterial({ color: 0x507d91, roughness: 0.55, metalness: 0.15 }),
-  skinB: new THREE.MeshStandardMaterial({ color: 0x5a70a8, roughness: 0.55, metalness: 0.15 }),
-  skinWingA: new THREE.MeshStandardMaterial({ color: 0x3e697d, roughness: 0.55, metalness: 0.15 }),
-  skinWingB: new THREE.MeshStandardMaterial({ color: 0x485c8f, roughness: 0.55, metalness: 0.15 }),
-  door: new THREE.MeshStandardMaterial({ color: 0x6b9fb5, roughness: 0.5, metalness: 0.15 }),
-  ledA: new THREE.MeshBasicMaterial({ color: 0x7df7e2 }),
-  ledB: new THREE.MeshBasicMaterial({ color: 0xb6c4ff }),
-  arm: new THREE.MeshStandardMaterial({ color: 0x3d5b70, roughness: 0.55, metalness: 0.35 }),
-  yawFree: new THREE.MeshStandardMaterial({ color: 0xf0a04b, roughness: 0.45, metalness: 0.35 }),
-  yawLocked: new THREE.MeshStandardMaterial({ color: 0x45a89b, roughness: 0.45, metalness: 0.35 }),
-  pin: new THREE.MeshStandardMaterial({ color: 0xe6edf2, roughness: 0.25, metalness: 0.85 }),
-  magCase: new THREE.MeshStandardMaterial({ color: 0x45515c, roughness: 0.5, metalness: 0.5 }),
-  magFace: new THREE.MeshStandardMaterial({ color: 0xa4b3bc, roughness: 0.3, metalness: 0.75 }),
-  flyIdle: new THREE.MeshStandardMaterial({ color: 0x526575, roughness: 0.45, metalness: 0.6 }),
   cargoSoft: new THREE.MeshStandardMaterial({ color: 0xd99b5e, roughness: 0.8, transparent: true, opacity: 0.25, depthWrite: false }),
   cargoRigid: new THREE.MeshStandardMaterial({ color: 0x68b5e8, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
   cargoEdge: new THREE.LineBasicMaterial({ color: 0xffe0ba, transparent: true, opacity: 0.65 }),
@@ -494,147 +479,13 @@ const MAT = {
   hollowLine: new THREE.LineBasicMaterial({ color: 0x67b7ff, transparent: true, opacity: 0.7 })
 };
 
-const GEO = {
-  // Analytic circular-crown tire (Torus R_major = 62.5 mm, r_crown = 25 mm -> Ø175 x 50 mm) + Ø128 mm hub
-  wheel: new THREE.TorusGeometry(WHEEL_R - WHEEL_W / 2, WHEEL_W / 2, 18, 30),
-  rim: new THREE.CylinderGeometry(64, 64, WHEEL_W - 2, 20),
-  spoke: new THREE.BoxGeometry(116, WHEEL_W + 2, 10),
-  flyRing: new THREE.TorusGeometry(42, 5.5, 8, 18),
-  frame: new THREE.BoxGeometry(176, 148, 130),
-  cabin: new THREE.BoxGeometry(180, 154, 92),
-  dome: new THREE.SphereGeometry(ROOF_R, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-  door: new THREE.BoxGeometry(6, 118, 74),
-  led: new THREE.BoxGeometry(4, 52, 7),
-  armX: new THREE.BoxGeometry(56, 24, 20),
-  armY: new THREE.BoxGeometry(24, 68, 20),
-  rearBracket: new THREE.BoxGeometry(42, 28, 20),
-  rearSwing: new THREE.BoxGeometry(22, 22, 18),
-  pin: new THREE.CylinderGeometry(4.5, 4.5, 36, 12),
-  magCyl: new THREE.CylinderGeometry(16, 16, 18, 14),
-  magFace: new THREE.CylinderGeometry(13, 13, 2, 14),
-  marker: new THREE.SphereGeometry(18, 14, 10)
-};
+const GEO = { marker: new THREE.SphereGeometry(18, 14, 10) };
 
 function createRobot(chainId, isWing) {
-  const root = new THREE.Group();
-  const body = new THREE.Group();
-  body.position.z = WHEEL_R;
-  root.add(body);
-
-  // Wheel with analytic circular-crown torus profile (R_major=62.5, r_crown=25)
-  const wheelGroup = new THREE.Group();
-  const tire = new THREE.Mesh(GEO.wheel, MAT.tire);
-  tire.rotation.x = Math.PI / 2; // Align torus axis with wheel axle (+Y)
-  tire.castShadow = true;
-  const rimMesh = new THREE.Mesh(GEO.rim, MAT.rim);
-  const spoke = new THREE.Mesh(GEO.spoke, MAT.chassis);
-  wheelGroup.add(tire, rimMesh, spoke);
-  body.add(wheelGroup);
-
-  // Idle flywheels (0W in all Zipper topologies!)
-  for (const s of [-1, 1]) {
-    const fw = new THREE.Mesh(GEO.flyRing, MAT.flyIdle);
-    fw.rotation.y = Math.PI / 2;
-    fw.position.set(0, s * 56, 205 - WHEEL_R);
-    body.add(fw);
-  }
-
-  const skinMat = chainId === 'B'
-    ? (isWing ? MAT.skinWingB : MAT.skinB)
-    : (isWing ? MAT.skinWingA : MAT.skinA);
-
-  const frame = new THREE.Mesh(GEO.frame, MAT.chassis);
-  frame.position.z = 220 - WHEEL_R;
-  frame.castShadow = true;
-  body.add(frame);
-
-  const cabin = new THREE.Mesh(GEO.cabin, skinMat);
-  cabin.position.z = 354 - WHEEL_R;
-  cabin.castShadow = true;
-  body.add(cabin);
-
-  // Flat-top load-bearing deck + quick-mount payload recess (144x118x2.5) + 4 dowel holes (NO dome)
-  const recess = new THREE.Mesh(
-    new THREE.BoxGeometry(144, 118, 2.6),
-    new THREE.MeshStandardMaterial({ color: 0x263e4f, roughness: 0.65 })
-  );
-  recess.position.z = ROOF_EQ - 1.2 - WHEEL_R;
-  body.add(recess);
-  for (const dx of [-64, 64]) for (const dy of [-50, 50]) {
-    const hole = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 3, 10), MAT.tire);
-    hole.rotation.x = Math.PI / 2;
-    hole.position.set(dx, dy, ROOF_EQ - 1.0 - WHEEL_R);
-    body.add(hole);
-  }
-
-  const door = new THREE.Mesh(GEO.door, MAT.door);
-  door.position.set(90, 0, 355 - WHEEL_R);
-  const led = new THREE.Mesh(GEO.led, chainId === 'B' ? MAT.ledB : MAT.ledA);
-  led.position.set(93, 0, 392 - WHEEL_R);
-  body.add(door, led);
-
-  const dz = DOCK_Z - WHEEL_R;
-  function addMag(parent, x, y, z, rotZ) {
-    const g = new THREE.Group();
-    g.position.set(x, y, z);
-    g.rotation.z = rotZ;
-    const cyl = new THREE.Mesh(GEO.magCyl, MAT.magCase);
-    cyl.rotation.z = Math.PI / 2;
-    cyl.position.x = -9;
-    const face = new THREE.Mesh(GEO.magFace, MAT.magFace);
-    face.rotation.z = Math.PI / 2;
-    face.position.x = -0.5;
-    g.add(cyl, face);
-    parent.add(g);
-  }
-
-  // Front rigid arm (+X)
-  const armF = new THREE.Mesh(GEO.armX, MAT.arm);
-  armF.position.set(116, 0, dz);
-  body.add(armF);
-  addMag(body, FACE_OFFSET, 0, dz, 0);
-
-  // Left (+Y) & Right (-Y) rigid arms
-  for (const s of [-1, 1]) {
-    const armS = new THREE.Mesh(GEO.armY, MAT.arm);
-    armS.position.set(0, s * 110, dz);
-    body.add(armS);
-    addMag(body, 0, s * FACE_OFFSET, dz, s * Math.PI / 2);
-  }
-
-  // Rear Yaw Hinge (-X)
-  const bracket = new THREE.Mesh(GEO.rearBracket, MAT.arm);
-  bracket.position.set(-109, 0, dz);
-  body.add(bracket);
-
-  const pin = new THREE.Mesh(GEO.pin, MAT.pin);
-  pin.rotation.x = Math.PI / 2;
-  pin.position.set(PIVOT_X, 0, dz);
-  body.add(pin);
-
-  const rearYawPivot = new THREE.Group();
-  rearYawPivot.position.set(PIVOT_X, 0, dz);
-  const rearSwing = new THREE.Mesh(GEO.rearSwing, MAT.yawFree);
-  rearSwing.position.set(-11, 0, 0);
-  rearYawPivot.add(rearSwing);
-  addMag(rearYawPivot, -ARM_LEN, 0, 0, Math.PI);
-  body.add(rearYawPivot);
-
-  return {
-    root,
-    wheelGroup,
-    rearYawPivot,
-    rearSwing,
-    wheelAngle: 0,
-    setPose(x, y, psi, yawRad, wheelDelta, yawLocked) {
-      root.position.set(x, y, 0);
-      root.rotation.z = psi;
-      rearYawPivot.rotation.z = yawRad || 0;
-      rearSwing.material = yawLocked ? MAT.yawLocked : MAT.yawFree;
-      this.wheelAngle += wheelDelta || 0;
-      wheelGroup.rotation.y = this.wheelAngle;
-    }
-  };
+  const color = chainId === 'B'
+    ? (isWing ? 0x485c8f : 0x5a70a8)
+    : (isWing ? 0x3e697d : 0x507d91);
+  return SwarmCycleDemo.create(color);
 }
 
 // ============================================================================
@@ -924,8 +775,11 @@ function loadScenario(id, subId) {
   renderSidebarActive();
   renderSubmodes();
   updateInspectorStatic();
-  fitCameraForScenario(id);
   stepSim(0);
+  fitCameraForScenario(id);
+  // The side-by-side view renders 32 assemblies. Skip its second shadow pass.
+  sun.castShadow = id !== 'compare_both';
+  resize();
 }
 
 function convexHull2D(pts) {
@@ -1324,7 +1178,7 @@ function stepSim(dt) {
       link4 = Math.abs(r4Dist - U) < 12;
       S.phaseText = link4
         ? '★ “断 1 留 1”出弯拉直 → 第 4 排两翼尖自动贴合重吸！'
-        : '★ “断 1 留 1”真实非完整滚动过弯：内链折角大、外链折角小（真阿克曼 · ~0% 侧滑）';
+        : '断 1 留 1 · 内链折角大，外链折角小';
     } else if (currentSubmode === 'lead') {
       // Both bridges locked (Row 2 & Row 4): mild curve -> honest skid on Row 2-4, Row 1 leads tangent
       const om = auto ? 0.16 * Math.sin(simTime * 0.7) : steerPct * 0.25;
@@ -1341,7 +1195,7 @@ function stepSim(dt) {
       yawsA = [-leadA, 0, 0]; yawsB = [-leadB, 0, 0];
       solA = solveZipperChain(1, axA, ayA, S.psi, yawsA, WINGS_MIRROR_A);
       solB = solveZipperChain(1, axB, ayB, S.psi, yawsB, WINGS_MIRROR_B);
-      S.phaseText = '● 全网咬合 + 第 1 排前导转向（第 2/4 排锁死：可见第 2/4 排存在真实差速滑移，第 1 排零侧滑）';
+      S.phaseText = '● 全网咬合 + 第 1 排前导转向（第 2/4 排锁死：可见第 2/4 排存在差速滑移，第 1 排零侧滑）';
     } else if (currentSubmode === 'para') {
       // Static/slow F=1 parallelogram demonstration (honestly shows wheel skew when crabbing!)
       const phiDeg = auto ? 18 * Math.sin(simTime * 0.9) : steerPct * 25;
@@ -1358,7 +1212,7 @@ function stepSim(dt) {
       solA = solveZipperChain(1, axA, ayA, S.psi, yawsA, WINGS_MIRROR_A);
       solB = solveZipperChain(1, axB, ayB, S.psi, yawsB, WINGS_MIRROR_B);
       skewMm = -U * Math.sin(phiRad);
-      S.phaseText = '● 平行四边形 F=1 错位演示（注意：第 3 排轮轴偏斜会引发真实侧滑，故直行需软件拉正！）';
+      S.phaseText = '● 平行四边形 F=1 错位演示（注意：第 3 排轮轴偏斜会引发侧滑，故直行需软件拉正！）';
     } else {
       // Break both bridges -> two fully independent non-holonomic Zipper chains!
       link2 = false; link4 = false; sepU = 3.35;
@@ -1521,7 +1375,7 @@ function fitCameraForScenario(id) {
     single_zipper: [0.72, 0.58, 2200],
     dense_zipper: [0.68, 0.65, 3150],
     mirrored_sparse: [0.68, 0.65, 3400],
-    compare_both: [0.02, 1.28, 4900]
+    compare_both: [Math.PI, 1.28, 4900]
   };
   const [az, el, dist] = map[id] || [0.72, 0.62, 3000];
   cam.az = az; cam.el = el; cam.dist = dist;
@@ -1572,6 +1426,8 @@ function resize() {
   const w = Math.max(1, host.clientWidth);
   const h = Math.max(1, host.clientHeight);
   camera.aspect = w / h;
+  const ratio = currentScenario.id === 'compare_both' ? 1.6 : 1.16;
+  camera.zoom = Math.min(1, camera.aspect / ratio);
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
 }
@@ -1684,12 +1540,13 @@ document.getElementById('btn-follow').onclick = e => {
 document.getElementById('btn-cargo').onclick = e => {
   showCargo = !showCargo;
   e.target.setAttribute('aria-pressed', showCargo ? 'true' : 'false');
-  e.target.textContent = showCargo ? '显示货箱' : '隐藏货箱';
+  e.target.textContent = showCargo ? '隐藏货箱' : '显示货箱';
 };
 document.querySelectorAll('[data-view]').forEach(btn => {
   btn.onclick = () => {
     const [az, el] = VIEW_PRESETS[btn.dataset.view];
-    cam.az = az; cam.el = el;
+    cam.az = currentScenario.id === 'compare_both' && btn.dataset.view === 'top' ? Math.PI : az;
+    cam.el = el;
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
   };
 });

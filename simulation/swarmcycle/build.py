@@ -17,12 +17,11 @@ from OCP.TopAbs import TopAbs_FACE
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 
-from archive.hardware.r1b_fit.wheel.crown import Crown
-from archive.hardware.r1b_fit.wheel.mesh import contact_arrays, save_stl_m
 from simulation.dynamics.extract_inertia import load_step_shapes, shape_inertia_at_com
 from simulation.r1b_fit import dynamics
 from simulation.scripts.build_mujoco import tessellate_shapes_to_stl
 from . import mass, mjcf
+from .tire import Crown, contact_arrays, save_stl_m
 from .model import (BELL, CONFIGS, DEFAULT, HERE, NORMALS, ROOT, read_json,
                     rigid_bodies, sha256, write_json)
 
@@ -174,7 +173,7 @@ def geometry(index, shapes):
     def meters(table):
         return {key: (np.asarray(v) / 1000).round(10).tolist() for key, v in table.items()}
 
-    tread = {k: v for k, v in profile.summary().items() if "pocket" not in k and k != "notes"}
+    tread = profile.summary()
     return dict(origins=meters(origins), sites=meters(sites), boxes=meters(boxes),
                 ground_z_mm=ground, tire=tread, sectors=SECTORS), profile
 

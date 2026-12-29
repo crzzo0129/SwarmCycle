@@ -1,0 +1,79 @@
+{
+  "clashes_mm3": [],
+  "seat_checks": 14,
+  "CANable": {
+    "pcb_mm": [
+      54.5,
+      15.5
+    ],
+    "with_terminal_mm": 63.5,
+    "pcb_slot_mm": [
+      55.0,
+      15.9
+    ],
+    "fork_pitch_mm": [
+      31.5,
+      16
+    ],
+    "assumed_thickness_mm": 1.6,
+    "assumed_notch_offsets_mm": [
+      10.4,
+      41.0
+    ],
+    "contact_intervals_mm": [
+      [
+        35.3,
+        37.7
+      ],
+      [
+        2.0,
+        6.0
+      ]
+    ],
+    "plug_clearance_mm": {
+      "CANable USB-C": 0.4,
+      "CAN terminal": 6.75,
+      "CANable / plug allowance": 0.5,
+      "CANable / USB allowance": 1.75,
+      "CANable / electronics": 2.95
+    },
+    "note": "Only 54.5, 15.5 and 63.5 are specified. Check pads, solder and plugs in hand."
+  },
+  "insert_envelopes_OD_length_mm": {
+    "2": [
+      3.2,
+      2.5
+    ],
+    "2.5": [
+      3.8,
+      4
+    ],
+    "3": [
+      4.5,
+      4
+    ]
+  },
+  "engagement_mm": {
+    "M7": 4,
+    "CAN": 4,
+    "PD": 2.2,
+    "IMU": 4
+  },
+  "CAN_cap_to_ring_mm": 0.25,
+  "PD_upper_cap_to_rear_dock_mm": 1.85,
+  "PD_case_mm": [
+    58.0,
+    44.0
+  ],
+  "PD_pcb_M3_pitch_mm": [
+    48.0,
+    33.0
+  ],
+  "PD_stops_clear_mm": 58.4,
+  "PD_plug_gaps_mm": {
+    "DC input": 1.0,
+    "PD USB-C": 1.25
+  },
+  "gate_tool_obstructions_mm3": [],
+  "note": "Installed insert envelopes only. Check pilot size against selected hardware."
+}

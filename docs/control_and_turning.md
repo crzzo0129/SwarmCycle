@@ -1,10 +1,12 @@
-# SwarmCycle R1B 统一构型感知模型控制与多构型形态计算报告
+# SwarmCycle 统一构型感知模型控制与多构型形态计算报告
 
-> 本文档汇总 **SwarmCycle R1B（齐平顶四向磁吸全 3D 打印 PETG 版，提交 `7cc0db2`，单机 `5.499 kg`）** 在完整 MuJoCo 刚体模型（[`simulation/mujoco/swarmcycle_r1b.xml`](../simulation/mujoco/swarmcycle_r1b.xml)）下，**全部 6 个构型（4 主构型 + 2 可拓展性构型）**在**统一模型控制框架（[`control/swarmcycle_controllers.py`](../control/swarmcycle_controllers.py)）**且**100% 保持原装被动尾铰链（零新增铰链舵机）**下的完整验证结果、临界速度物理包络、控制降维分析与本地全真机 CAD 视频。
+> 本报告对应 Ø175 研究基线，参数与结论沿用原实验。最新硬件见 [SwarmCycle 工程首页](../index.html)。
+
+> 本文档汇总 **SwarmCycle（齐平顶四向磁吸全 3D 打印 PETG 版，提交 `7cc0db2`，单机 `5.499 kg`）** 在完整 MuJoCo 刚体模型（[`simulation/mujoco/swarmcycle_r1b.xml`](../simulation/mujoco/swarmcycle_r1b.xml)）下，**全部 6 个构型（4 主构型 + 2 可拓展性构型）**在**统一模型控制框架（[`control/swarmcycle_controllers.py`](../control/swarmcycle_controllers.py)）**且**100% 保持原装被动尾铰链（零新增铰链舵机）**下的完整验证结果、临界速度物理包络、控制降维分析与本地全真机 CAD 视频。
 >
 > 功耗统计口径说明：本文仅统计基于电机规格书参数可精确计算的**绕组铜损 `P_cu = c_cu · τ²`**（`DD9015-1`: `12.8 W/(N·m)²`，`M6C12`: `22.0 W/(N·m)²`）；在缺乏驱动板实测标定前，**不引入假设性的静态使能损耗 `P_0`**。
 >
-> 配套文档：动力学建模 [`docs/dynamics_modeling.md`](dynamics_modeling.md) | 仿真模型 [`simulation/mujoco/README.md`](../simulation/mujoco/README.md) | 总体设计 [`docs/system_report.md`](system_report.md)
+> 配套文档：动力学建模 [`docs/dynamics_modeling.md`](dynamics_modeling.md) | 仿真模型 [`simulation/mujoco/README.md`](../simulation/mujoco/README.md) | 总体设计 [`docs/system_report.md`](https://github.com/crzzo0129/SwarmCycle/blob/hardware-history/archive/docs/system_report.md)
 
 ---
 
@@ -48,7 +50,7 @@
 | **`t_shape_3p1`** | 主构型（T 型 3+1） | `22.00` | **100.0%** | **`0.007`** | `0.205` | `5.17` | **`0.00`** | `5.17` | `1.29` | **`0`** | [`t_shape_3p1_ctrl_eval.mp4`](../experiments/videos_ctrl/t_shape_3p1_ctrl_eval.mp4) |
 | **`grid_2x2`** | 仅控前后磁铁（断外侧/双断） | `22.00` | **100.0%** | **`0.007`** | **`0.019`** | **`0.17`** | **`0.00`** | **`0.17`** | **`0.04`** | **`0`** | [`grid_2x2_ctrl_eval.mp4`](../experiments/videos_ctrl/grid_2x2_ctrl_eval.mp4) / [`grid_2x2_split_1x2_ctrl.mp4`](../experiments/videos_ctrl/grid_2x2_split_1x2_ctrl.mp4) |
 
-### 合成对比视频（本机全最新 `7cc0db2` 13-STL 真机 CAD 渲染）
+### 合成对比视频（复现实验 `7cc0db2` 13-STL 真机 CAD 渲染）
 - **四主构型 2×2 总对比**（`single` / `side_1x2` / `snake_3x1` / `t_shape_3p1`，`1920×1080`, `25 fps`, `12.0 s`）：[`all4_main_ctrl_comparison.mp4`](../experiments/videos_ctrl/all4_main_ctrl_comparison.mp4)
 - **可拓展性 1×2 对比**（`side_1x3` 证明 `1×n` | `snake_4x1` 证明 `n×1`，`1920×540`, `25 fps`, `12.0 s`）：[`scalability_1x3_4x1_ctrl.mp4`](../experiments/videos_ctrl/scalability_1x3_4x1_ctrl.mp4)
 

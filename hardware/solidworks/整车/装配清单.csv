@@ -1,0 +1,33 @@
+﻿子装配,变更件号,说明,数量,STEP 对应名
+A03,RB-M6,环框与热熔座,1,MF-022 / 15 mm integral rim
+A03,RB-M7,前抽托盘,1,M7 / thin slide trial
+A03,RB-M7G,前挡板,1,Battery front gate
+A03,RB-M7S,挡板圆柱头M3x8,4,Battery gate M3x8 -57 225 | Battery gate M3x8 -57 262 | Battery gate M3x8 +57 225 | Battery gate M3x8 +57 262
+A03,RB-M7I,挡板热熔M3,4,Battery insert M3 -57 225 | Battery insert M3 -57 262 | Battery insert M3 +57 225 | Battery insert M3 +57 262
+A03,RB-R02,右叉主控通孔,1,R02
+A03,RB-L02,左叉圆柱头座,1,L02
+A05,RB-M2D,驱动板方母座,1,Drive M2D keyed adapter
+A05,RB-M2S,驱动板圆柱头M3x6,6,Drive PCB 1 M3x6 | Drive PCB 2 M3x6 | Drive PCB 3 M3x6 | Drive PCB 4 M3x6 | Drive PCB 5 M3x6 | Drive PCB 6 M3x6
+A05,RB-M2N,驱动板方螺母M3,6,Drive PCB 1 M3 square nut | Drive PCB 2 M3 square nut | Drive PCB 3 M3 square nut | Drive PCB 4 M3 square nut | Drive PCB 5 M3 square nut | Drive PCB 6 M3 square nut
+A06,RB-PIS,主控圆柱头M2.5x30,4,P1 / bolt M2.5x30 | P2 / bolt M2.5x30 | P3 / bolt M2.5x30 | P4 / bolt M2.5x30
+A06,RB-PIN,主控六角螺母M2.5,4,P1 / nut M2.5 | P2 / nut M2.5 | P3 / nut M2.5 | P4 / nut M2.5
+A06,RB-RA,开口边梁,2,Edge rail lower | Edge rail upper
+A06,RB-CANL,CAN下夹,1,CAN cradle bottom
+A06,RB-CANU,CAN上夹,1,CAN cradle top
+A06,RB-BUCL,降压下夹,1,PD lower cradle
+A06,RB-BUCU,降压上夹,1,PD upper keeper
+A06,RB-IMUC,IMU座,1,IMU pocket
+A06,RB-PDBS,分电板圆柱头M2x5,4,PDB board M2x5 1 | PDB board M2x5 2 | PDB board M2x5 3 | PDB board M2x5 4
+A06,RB-PDBI,分电板热熔M2,4,PDB insert M2 1 | PDB insert M2 2 | PDB insert M2 3 | PDB insert M2 4
+A06,RB-BUCS,降压圆柱头M2x5,4,PD M2x5 lower -45 | PD M2x5 lower -7 | PD M2x5 upper -45 | PD M2x5 upper -9
+A06,RB-BUCI,降压热熔M2,4,PD insert M2 lower -45 | PD insert M2 lower -7 | PD insert M2 upper -45 | PD insert M2 upper -9
+A06,RB-CANS,总线圆柱头M2.5x8,4,CAN M2.5x8 bottom -12.5 | CAN M2.5x8 bottom 19 | CAN M2.5x8 top -12.5 | CAN M2.5x8 top 19
+A06,RB-CANI,总线热熔M2.5,4,CAN insert M2.5 bottom -12.5 | CAN insert M2.5 bottom 19 | CAN insert M2.5 top -12.5 | CAN insert M2.5 top 19
+A06,RB-IMUS,惯导圆柱头M2.5x10,2,IMU M2.5x10 -14.5 | IMU M2.5x10 14.5
+A06,RB-IMUI,惯导热熔M2.5,2,IMU insert M2.5 -14.5 | IMU insert M2.5 14.5
+A06,RB-CAN,CANable_V1.0,1,CANable / board allowance | CANable / plug allowance | CANable / USB allowance | CANable / electronics | CANable / terminal 0 | CANable / terminal 1 | CANable / terminal 2
+A06,RB-CANW,CAN夹座衬片组,1,CAN back liner bottom -12.5 | CAN face liner bottom -12.5 | CAN back liner bottom 19 | CAN face liner bottom 19 | CAN back liner top -12.5 | CAN face liner top -12.5 | CAN back liner top 19 | CAN face liner top 19
+A06,RB-CON,接口插头预留,1,CAN terminal | Pi USB-A outer | Pi USB-C | XT90 | JST | XT30 DD9015 feed | XT30 MKS feed | XT30 J6 feed | XT30 Buck feed | DC input | PD USB-C | CANable USB-C
+A06,RB-BUCK,降压模块带背壳58x44,1,PD / base | PD / PCB | PD / DC input | PD / C input | PD / C output | PD / A output | PD / cooler frame | PD / fan | PD / blade 0 | PD / blade 1 | PD / blade 2 | PD / blade 3 | PD / blade 4 | PD / blade 5 | PD / blade 6
+A06,RB-WHP,分电板四路供电,1,DD9015 feed | J6 feed | J6 wire -1 | J6 wire 1 | Buck feed | Buck wire -1 | Buck wire 1 | MKS feed
+A06,RB-WHB,总线与电池线束,1,CANable USB | Pi power | Battery B | Battery A

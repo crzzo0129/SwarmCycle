@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SwarmCycle R1B · 4 机黄金最小集与连续协同 10 场景 3D 演示</title>
+<title>SwarmCycle · 四机协同</title>
 <style>
 :root{
   color-scheme:dark;
@@ -94,60 +94,67 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
   aside.inspector{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible}
 }
 @media(max-width:560px){aside.inspector{grid-template-columns:1fr}}
+/* SCENE_LAYOUT */
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>SwarmCycle R1B <span>4 机“黄金最小集” · 性能四幕剧本 & 1～4 号连续协同 6 场景</span></h1>
+    <h1>SwarmCycle <span>四机协同 · 10 个任务场景</span></h1>
     <div class="meta">
-      <a href="../swarm_demo/index.html">全拓扑与货运 Demo</a>
-      <a href="../zipper_demo/index.html">16 机 Zipper 扩展</a>
+      <a href="../../cad/index.html">整车模型</a>
+      <a href="../swarm_demo/index.html">编队与货运</a>
+      <a href="../zipper_demo/index.html">双链编队</a>
     </div>
   </header>
 
   <div class="workspace">
     <nav class="sidebar">
       <div>
-        <div class="group-title">一、黄金最小集 · 四幕性能剧本</div>
+        <div class="group-title">协同能力</div>
         <div class="scenario-list" id="list-acts"></div>
       </div>
       <div>
-        <div class="group-title">二、1～4 号协同合作与连续换任务（6 场景）</div>
+        <div class="group-title">连续任务</div>
         <div class="scenario-list" id="list-coop"></div>
       </div>
     </nav>
 
     <section class="stage">
       <div id="view"></div>
-      <div class="hud-top">
-        <button class="btn primary" id="btn-play" aria-pressed="true">暂停</button>
-        <button class="btn" id="btn-replay">重播本幕</button>
-        <span style="width:4px"></span>
-        <button class="btn" data-view="iso" aria-pressed="true">等轴</button>
-        <button class="btn" data-view="top" aria-pressed="false">俯视</button>
-        <button class="btn" data-view="side" aria-pressed="false">侧视</button>
-        <button class="btn" id="btn-follow" aria-pressed="true">跟随</button>
-      </div>
-      <div class="phase-pill" id="phase-pill">● 演示进行中</div>
-      <div class="hud-badge">
-        <div class="b-title" id="badge-title">—</div>
-        <div class="b-body" id="badge-body">—</div>
-      </div>
-      <div class="hud-bottom">
-        <div class="legend">
-          <span><i class="dot" style="background:#56b4e9"></i>#1 号</span>
-          <span><i class="dot" style="background:#6de39b"></i>#2 号</span>
-          <span><i class="dot" style="background:#f4b46e"></i>#3 号</span>
-          <span><i class="dot" style="background:#c58af9"></i>#4 号</span>
-          <span><i class="dot" style="background:#ff944d"></i>飞轮开启</span>
-          <span><i class="dot" style="background:#ff5e5e"></i>瘫痪/沟壑</span>
+      <div class="controls">
+        <div class="hud-top">
+          <button class="btn primary" id="btn-play" aria-pressed="true">暂停</button>
+          <button class="btn" id="btn-replay">重播本幕</button>
+          <span style="width:4px"></span>
+          <button class="btn" data-view="iso" aria-pressed="true">等轴</button>
+          <button class="btn" data-view="top" aria-pressed="false">俯视</button>
+          <button class="btn" data-view="side" aria-pressed="false">侧视</button>
+          <button class="btn" id="btn-follow" aria-pressed="true">跟随</button>
         </div>
-        <span>左键旋转 · 滚轮缩放 · 右键平移</span>
+        <div class="phase-pill" id="phase-pill">● 演示进行中</div>
+      </div>
+      <div class="caption">
+        <div class="hud-badge">
+          <div class="b-title" id="badge-title">—</div>
+          <div class="b-body" id="badge-body">—</div>
+        </div>
+        <div class="hud-bottom">
+          <div class="legend">
+            <span><i class="dot" style="background:#56b4e9"></i>#1 号</span>
+            <span><i class="dot" style="background:#6de39b"></i>#2 号</span>
+            <span><i class="dot" style="background:#f4b46e"></i>#3 号</span>
+            <span><i class="dot" style="background:#c58af9"></i>#4 号</span>
+            <span><i class="dot" style="background:#ff944d"></i>飞轮开启</span>
+            <span><i class="dot" style="background:#ff5e5e"></i>瘫痪/沟壑</span>
+          </div>
+          <span>左键旋转 · 滚轮缩放 · 右键平移</span>
+        </div>
       </div>
     </section>
 
     <aside class="inspector">
+      <p class="scope">Ø152 × 46 mm 圆冠轮 · 磁面节距 320 mm<br>轨迹和载荷为运动学示意，未做实车验证。</p>
       <div class="card">
         <h2>活跃驱动器统计 <span class="pill ok" id="motor-pill">2 / 8 电机</span></h2>
         <div class="motor-bar"><div class="motor-fill" id="motor-fill" style="width:25%"></div></div>
@@ -175,16 +182,15 @@ dl.kv dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular
 <script>
 /* THREE_BUNDLE */
 </script>
+<script src="../../cad/SwarmCycle.js"></script>
+<script src="../robot.js"></script>
 <script>
 (() => {
 'use strict';
 
-const U = 320;
-const FACE = 160;
-const PIVOT_X = -128;
-const ARM = 32;
-const WHEEL_R = 87.5;
-const ROOF_Z = 400;
+const {wheelRadius: WHEEL_R, topHeight: ROOF_Z, face: FACE, pivotX: PIVOT_X} = SwarmCycleDemo;
+const U = FACE * 2;
+const ARM = FACE + PIVOT_X;
 const DEG = Math.PI / 180;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -197,25 +203,25 @@ const SCENARIOS = [
   // Group 1: 4robot场景.md (Golden Minimum 4 Acts)
   {
     id: 'act1_infiltrate', group: 'acts',
-    title: '第一幕：窄缝潜入', tag: '8/8 电机',
+    title: '第一幕 · 窄门通行', tag: '8/8 电机',
     short: '4 台独立独轮开启飞轮，穿过普通四轮车进不去的狭窄门缝',
     badgeTitle: '第一幕 · 潜入（4 台独立独轮 · 8/8 电机全开）',
     badgeBody: '4 台车各自开启飞轮维持平衡，凭借极窄的单机宽度依次穿过普通四轮车无法通过的狭窄障碍通道，抵达目标货区集结。',
     motors: '8 / 8 (全开)', motorPct: 100, fly: ['4 台飞轮全开 (高耗电)', 'warn-t'], topo: '4× 独立独轮', used: '4 台',
     notes: [
-      '展示独轮形态不可替代的窄通道通过性（单机车身宽仅 154 mm，含磁臂 320 mm）。',
-      '代价是 4 台车共 8 个电机（4 主轮 + 4 飞轮）全部耗电工作，为下一幕“合体省 75% 电机”做对比铺垫。'
+      '四台车依次通过 440 mm 宽的门洞。单车左右磁面间距为 320 mm。',
+      '每台车的主轮和飞轮都在工作，共启用 8 台电机。'
     ]
   },
   {
     id: 'act2_eco_t', group: 'acts',
-    title: '第二幕：T 型省电运货', tag: '仅 2/8 电机',
+    title: '第二幕 · T 型运货', tag: '仅 2/8 电机',
     short: '拼成对称 T 型，4 飞轮全关，仅靠前排左右 2 轮差速拉货（省 75%）',
-    badgeTitle: '第二幕 · 省电运货（4 机对称 T 型 · 仅 2/8 活跃电机，省 75%！）',
+    badgeTitle: '第二幕 · T 型运货（2 台主轮电机工作）',
     badgeBody: '1/2/3 号前排刚性并排托住货箱，4 号吸在 2 号后置 Yaw 铰链上充当防倾覆尾轮（不触货）。4 个飞轮全部断电休眠，2 号与 4 号主轮自由滑行，仅靠 1、3 号 2 个轮子差速拉货无侧滑过弯！',
-    motors: '2 / 8 (省 75%！)', motorPct: 25, fly: ['0 W · 4 飞轮全休眠', 'ok-t'], topo: '对称 T 型 (1×3 + 尾1)', used: '4 台',
+    motors: '2 / 8 (减少 75%)', motorPct: 25, fly: ['0 W · 4 飞轮全休眠', 'ok-t'], topo: '对称 T 型 (1×3 + 尾1)', used: '4 台',
     notes: [
-      '硬核指标：活跃驱动器从 8 个骤降至 2 个（省 75%），实现 0 飞轮静稳定 + 近零侧滑转向。',
+      '工作电机从 8 台减至 2 台，减少 75%。实际能耗还取决于载荷、速度和电磁铁功耗。',
       '注意 4 号尾车顶部完全不接触货箱，随动摆角避免甩尾干涉。'
     ]
   },
@@ -227,7 +233,7 @@ const SCENARIOS = [
     badgeBody: '遇到单机绝对无法通过的宽沟壑（220 mm 宽深沟）：四机锁死为 2×2 闭环刚性平板，前排悬空时由后排支撑直推，前排着陆后拉动后排过沟，全程 0 飞轮稳态通过！',
     motors: '4 / 8 (接地轮接力)', motorPct: 50, fly: ['0 W · 4 飞轮全休眠', 'ok-t'], topo: '2×2 闭环刚性平板', used: '4 台',
     notes: [
-      '几何闭环自动锁死后置 Yaw 铰链，四轮对称抗扭极强，绝不会像单链跨沟那样侧翻。',
+      '观察闭环对后置铰链的约束。跨沟时的抗倾覆能力还需结合重心和载荷单独验证。',
       '过沟后再解开恢复 T 型即可继续零侧滑转弯。'
     ]
   },
@@ -236,7 +242,7 @@ const SCENARIOS = [
     title: '第四幕：残缺自救 (3健+1残)', tag: '容错扛走',
     short: '4 号断电瘫痪，其余 3 台靠拢吸合将其拼入 T 型尾轮扛走',
     badgeTitle: '第四幕 · 残缺自救（3 健 + 1 残 · 2~3/8 电机）',
-    badgeBody: '模拟 4 号车飞轮与主轮彻底断电瘫痪（红灯闪烁，单机必倒）。1、2、3 号组成前排靠拢，2 号后置 Yaw 磁头直接吸住瘫痪的 4 号，将其变成被动尾轮“扛”走继续完成任务！',
+    badgeBody: '模拟 4 号车飞轮与主轮彻底断电瘫痪（顶板与飞轮标红）。1、2、3 号组成前排靠拢，2 号后置 Yaw 磁头直接吸住瘫痪的 4 号，将其变成被动尾轮“扛”走继续完成任务！',
     motors: '2 / 8 (仅 1、3 号驱动)', motorPct: 25, fly: ['0 W · 瘫痪机无需平衡', 'ok-t'], topo: '3 健 + 1 残 (T 型拖拽)', used: '4 台',
     notes: [
       '彻底克服独轮机器人“一断电就倒地瘫痪”的固有脆弱性。',
@@ -331,7 +337,7 @@ const camera = new THREE.PerspectiveCamera(38, 1, 20, 18000);
 camera.up.set(0, 0, 1);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = true;
 host.appendChild(renderer.domElement);
 
@@ -340,6 +346,8 @@ const sun = new THREE.DirectionalLight(0xfff6e8, 1.5);
 sun.position.set(1400, -1800, 2600);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 200; sun.shadow.camera.far = 7000;
+sun.shadow.bias = -0.0005;
 const sd = 2600;
 sun.shadow.camera.left = -sd; sun.shadow.camera.right = sd;
 sun.shadow.camera.top = sd; sun.shadow.camera.bottom = -sd;
@@ -362,15 +370,6 @@ scene.add(propGroup, cargoGroup);
 
 // Shared materials
 const M = {
-  tire: new THREE.MeshStandardMaterial({ color: 0x20272f, roughness: 0.85 }),
-  hub: new THREE.MeshStandardMaterial({ color: 0x8ea3b5, roughness: 0.35, metalness: 0.65 }),
-  frame: new THREE.MeshStandardMaterial({ color: 0x2e4152, roughness: 0.6, metalness: 0.3 }),
-  body: new THREE.MeshStandardMaterial({ color: 0x4f7d91, roughness: 0.55, metalness: 0.15 }),
-  arm: new THREE.MeshStandardMaterial({ color: 0x3d5b70, roughness: 0.55, metalness: 0.35 }),
-  yawArm: new THREE.MeshStandardMaterial({ color: 0xd9934c, roughness: 0.45, metalness: 0.35 }),
-  flyIdle: new THREE.MeshStandardMaterial({ color: 0x526575, roughness: 0.45, metalness: 0.6 }),
-  flyOn: new THREE.MeshStandardMaterial({ color: 0xff944d, emissive: 0x7a3200, roughness: 0.35 }),
-  dead: new THREE.MeshStandardMaterial({ color: 0xff4d4d, emissive: 0x660000, roughness: 0.5 }),
   cargo: new THREE.MeshStandardMaterial({ color: 0xd69b5c, transparent: true, opacity: 0.36, depthWrite: false }),
   cargoSolid: new THREE.MeshStandardMaterial({ color: 0xc98f54, roughness: 0.72 }),
   cargoEdge: new THREE.LineBasicMaterial({ color: 0xffe2be, transparent: true, opacity: 0.8 }),
@@ -399,78 +398,21 @@ function makeBadgeTexture(num, hexColor) {
   return new THREE.CanvasTexture(c);
 }
 
-// Create the 4 persistent isomorphic flat-top robots (#1..#4)
-const GEO_TIRE = new THREE.TorusGeometry(62.5, 25, 16, 28);
-const GEO_HUB = new THREE.CylinderGeometry(64, 64, 48, 20);
-const GEO_FLY = new THREE.TorusGeometry(42, 5.5, 8, 18);
-
 function createRobot(idx) {
-  const root = new THREE.Group();
-  const wheelG = new THREE.Group();
-  wheelG.position.z = WHEEL_R;
-  const tire = new THREE.Mesh(GEO_TIRE, M.tire);
-  tire.rotation.x = Math.PI / 2; tire.castShadow = true;
-  const hub = new THREE.Mesh(GEO_HUB, M.hub);
-  const spoke = new THREE.Mesh(new THREE.BoxGeometry(116, 52, 9), M.frame);
-  wheelG.add(tire, hub, spoke);
-  root.add(wheelG);
-
-  const flys = [];
-  for (const s of [-1, 1]) {
-    const fw = new THREE.Mesh(GEO_FLY, M.flyIdle);
-    fw.rotation.y = Math.PI / 2;
-    fw.position.set(0, s * 56, 205);
-    root.add(fw);
-    flys.push(fw);
-  }
-
-  const lower = new THREE.Mesh(new THREE.BoxGeometry(176, 148, 130), M.frame);
-  lower.position.z = 220; lower.castShadow = true;
-  const upper = new THREE.Mesh(new THREE.BoxGeometry(180, 154, 92), M.body);
-  upper.position.z = 354; upper.castShadow = true;
-
-  // Flat-top numbered ID plate (#1..#4) inside quick-mount recess
+  const robot = SwarmCycleDemo.create(ROBOT_COLORS[idx]);
   const badge = new THREE.Mesh(
-    new THREE.PlaneGeometry(132, 110),
-    new THREE.MeshBasicMaterial({ map: makeBadgeTexture(idx + 1, ROBOT_COLORS[idx]) })
+    new THREE.PlaneGeometry(66, 66),
+    new THREE.MeshBasicMaterial({map: makeBadgeTexture(idx + 1, ROBOT_COLORS[idx])})
   );
-  badge.position.z = ROOF_Z + 1.2;
-  // Front LED strip (+X)
-  const ledMat = new THREE.MeshBasicMaterial({ color: ROBOT_COLORS[idx] });
-  const led = new THREE.Mesh(new THREE.BoxGeometry(5, 64, 9), ledMat);
-  led.position.set(92, 0, 390);
-
-  // 4-way magnetic arms (front/left/right rigid + rear yaw pivot)
-  const armF = new THREE.Mesh(new THREE.BoxGeometry(70, 24, 20), M.arm);
-  armF.position.set(125, 0, 295);
-  const armY = new THREE.Mesh(new THREE.BoxGeometry(24, 320, 20), M.arm);
-  armY.position.set(0, 0, 295);
-  const rearB = new THREE.Mesh(new THREE.BoxGeometry(40, 26, 20), M.arm);
-  rearB.position.set(-108, 0, 295);
-  const yawPivot = new THREE.Group();
-  yawPivot.position.set(PIVOT_X, 0, 295);
-  const rearS = new THREE.Mesh(new THREE.BoxGeometry(34, 22, 18), M.yawArm);
-  rearS.position.set(-17, 0, 0);
-  yawPivot.add(rearS);
-
-  root.add(lower, upper, badge, led, armF, armY, rearB, yawPivot);
-  scene.add(root);
-
+  badge.position.z = SwarmCycleDemo.deckHeight + 0.5;
+  robot.root.add(badge);
+  scene.add(robot.root);
   return {
-    id: idx + 1, root, wheelG, flys, yawPivot, led, ledMat,
-    wheelAngle: 0, flyAngle: idx,
     set(x, y, psi, yawRad, vRoll, dt, flyOn, isDead, visible = true) {
-      root.visible = visible;
-      root.position.set(x, y, 0);
-      root.rotation.z = psi;
-      yawPivot.rotation.z = yawRad || 0;
-      this.wheelAngle += (vRoll * dt) / WHEEL_R;
-      wheelG.rotation.y = this.wheelAngle;
-      for (const fw of flys) {
-        fw.material = isDead ? M.dead : (flyOn ? M.flyOn : M.flyIdle);
-        if (flyOn && !isDead) fw.rotation.x += 0.35;
-      }
-      ledMat.color.setHex(isDead ? 0xff4444 : ROBOT_COLORS[idx]);
+      robot.root.visible = visible;
+      robot.setPose(x, y, psi, yawRad, vRoll * dt / WHEEL_R, false, {
+        dt: playing ? dt : 0, active: flyOn, failed: isDead
+      });
     }
   };
 }
@@ -589,6 +531,7 @@ function loadScenario(id) {
   renderSidebarActive();
   updateStaticUI();
   step(0);
+  if (follow) cam.target.copy(focusTarget);
 }
 
 function setChips(states) {
@@ -623,12 +566,12 @@ function step(dt) {
       R[i].set(x, y, psi, 0, playing ? 190 : 0, dt, true, false, true);
     }
     phase = '第一幕：4 台独立独轮开飞轮纵队穿过窄门缝（活跃电机 8/8）';
-    focusTarget.set(clamp(baseX - 400, -700, 600), 0, 240);
+    focusTarget.set(baseX - 360, 0, 185);
     setChips([0,1,2,3].map(() => ({ badge: '2/2 电机', col: '#f4b46e', text: '独立独轮 + 飞轮开' })));
   }
 
   // ------------------------------------------------------------------
-  // ACT 2: Symmetric T-type eco haul (ONLY 2/8 motors active, -75%!)
+  // ACT 2: T-shaped formation, two main-wheel motors active
   // ------------------------------------------------------------------
   else if (id === 'act2_eco_t') {
     const ang = 0.55 * Math.sin(t * 0.55);
@@ -647,7 +590,7 @@ function step(dt) {
     R[3].set(pX - (ARM + FACE) * Math.cos(tPsi), pY - (ARM + FACE) * Math.sin(tPsi), tPsi, 0, playing ? 220 : 0, dt, false, false, true);
     cargoObjs[0].position.set(cx, cy, ROOF_Z + 110);
     cargoObjs[0].rotation.z = psi;
-    phase = '第二幕：对称 T 型巡航 — 仅 #1/#3 轮驱动，4 飞轮全关（省 75% 电机！）';
+    phase = '第二幕 · 1、3 号驱动，四台飞轮全部关闭';
     focusTarget.set(cx, cy, 260);
     setChips([
       { badge: '主驱 1/2', col: '#6de39b', text: '左翼主动差速驱动' },
@@ -682,7 +625,7 @@ function step(dt) {
   }
 
   // ------------------------------------------------------------------
-  // ACT 4: 3 Healthy + 1 Disabled Self-Rescue
+  // ACT 4: Recover a disabled vehicle
   // ------------------------------------------------------------------
   else if (id === 'act4_rescue') {
     const cyc = t % 12;
@@ -691,7 +634,7 @@ function step(dt) {
       const u = smooth(cyc / 4.5);
       cx = lerp(-600, 320, u);
       d4x = 0;
-      phase = '第四幕 · 阶段 1：#4 号断电瘫痪（红灯），#1~#3 组成前排靠拢对接';
+      phase = '第四幕 · 阶段 1：#4 号断电瘫痪（红色标记），#1~#3 组成前排靠拢对接';
     } else {
       const u = smooth((cyc - 4.5) / 7.5);
       cx = lerp(320, 1250, u);
@@ -1032,7 +975,9 @@ host.addEventListener('wheel', e => {
 
 function resize() {
   const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
+  camera.aspect = w / h;
+  camera.zoom = Math.min(1, camera.aspect);
+  camera.updateProjectionMatrix();
   renderer.setSize(w, h);
 }
 new ResizeObserver(resize).observe(host);

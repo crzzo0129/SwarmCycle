@@ -1,6 +1,10 @@
-# SwarmCycle R1B（齐平顶四向磁吸版）MuJoCo 动力学模型
+# SwarmCycle · Ø175 论文仿真基线
 
-本目录包含直接从最新 167 零件 CAD 总装（[`hardware/cad/SwarmCycle_R1B_magnetic_flat.step`](../../hardware/cad/SwarmCycle_R1B_magnetic_flat.step) + [`hardware/cad/mass_properties.json`](../../hardware/cad/mass_properties.json)，所有 3D 打印支架与外壳按 PETG `1.27 g/cm³ × 85%` / `100%` 统计）自动生成的高保真 **MuJoCo MJCF 模型**。
+此模型用于复现实验。轮径、车架、电子舱和惯量均沿用归档设计。另有 [Ø152 试装仿真包](https://github.com/crzzo0129/SwarmCycle/tree/hardware-history/archive/outputs/首台试装与仿真)。当前整车的结构、打印件和装配关系请看 [SwarmCycle 硬件工程](../../hardware/solidworks/整车/README.md)。
+
+运行现有场景无需旧硬件。若需从 CAD 复算，请按[硬件维护说明](../../hardware/README.md)临时恢复 `archive/`。
+
+模型依据[归档 STEP](https://github.com/crzzo0129/SwarmCycle/blob/hardware-history/archive/hardware/cad/SwarmCycle_R1B_magnetic_flat.step) 和[归档质量清单](https://github.com/crzzo0129/SwarmCycle/blob/hardware-history/archive/hardware/cad/mass_properties.json)中的 167 个零件建立。3D 打印支架与外壳按 PETG 密度 1.27 g/cm³ 及 85% 或 100% 填充率统计。
 
 - **整机质量**：`5.499 kg`（接地系质心 `[+0.91, -0.37, 207.11] mm`）
 - **整机主惯量 `I_com`**：`[0.05933, 0.05894, 0.03428] kg·m²`（MuJoCo 与 CAD 误差 `1.35e-7 kg·m²`）
@@ -22,10 +26,11 @@
 # 1. 打开 MuJoCo 交互式可视化界面
 python -m mujoco.viewer --mjcf=simulation/mujoco/scene.xml
 
-# 2. 若修改了 CAD 或质量参数，一键重新生成并校验
+# 2. 用归档 CAD 与质量参数重建本基线并校验
 python simulation/dynamics/extract_inertia.py
 python simulation/dynamics/dynamics_model.py
 python simulation/scripts/build_mujoco.py
+python simulation/scripts/compose_mjcf.py
 python simulation/scripts/verify_mujoco.py
 ```
 

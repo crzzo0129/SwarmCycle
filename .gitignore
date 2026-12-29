@@ -4,6 +4,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /hardware/scripts/DD9015_supplier.step
+# Temporary recovery of hardware-history inputs
+/archive/
 *.aux
 *.log
 *.out

@@ -1,0 +1,214 @@
+{
+  "R1B-direct.step": {
+    "sha256": "ad07fdb10e2d1a114011557ed539ca234678bfa26410e1fd78b840381df9d9a6",
+    "smt_checked": 42,
+    "closest": [
+      [
+        0.8,
+        "RB-R02",
+        "R02",
+        "D10",
+        0
+      ],
+      [
+        0.8,
+        "RB-R02",
+        "R02",
+        "U1",
+        0
+      ],
+      [
+        0.8,
+        "RB-R02",
+        "R02",
+        "U2",
+        0
+      ],
+      [
+        0.8,
+        "RB-R02",
+        "R02",
+        "U3",
+        0
+      ],
+      [
+        0.8,
+        "RB-R02",
+        "R02",
+        "U4",
+        0
+      ],
+      [
+        1.05,
+        "RB-R02",
+        "R02",
+        "C1",
+        0
+      ],
+      [
+        1.11803,
+        "MF-046",
+        "B100 / J6 XT30UPB-M body",
+        "D9",
+        0
+      ],
+      [
+        1.7,
+        "RB-R02",
+        "R02",
+        "C2",
+        0
+      ],
+      [
+        1.85,
+        "RB-R02",
+        "R02",
+        "Q1",
+        0
+      ],
+      [
+        1.85,
+        "RB-R02",
+        "R02",
+        "Q2",
+        0
+      ],
+      [
+        1.85,
+        "RB-R02",
+        "R02",
+        "Q3",
+        0
+      ],
+      [
+        1.85,
+        "RB-R02",
+        "R02",
+        "Q4",
+        0
+      ],
+      [
+        1.87409,
+        "MF-046",
+        "B1 / J1 underside socket body 13.5",
+        "R18",
+        0
+      ],
+      [
+        1.95,
+        "RB-R02",
+        "R02",
+        "D1",
+        0
+      ]
+    ],
+    "intersections": [],
+    "checked_solids": 312
+  },
+  "R1B-xIMU3.step": {
+    "sha256": "31cbfba68f59febd3afb10db7811f355fa96926c03c23f2bd34a7db67ead5940",
+    "smt_checked": 42,
+    "closest": [
+      [
+        0.8,
+        "Vehicle reference",
+        "R02",
+        "D10",
+        0
+      ],
+      [
+        0.8,
+        "Vehicle reference",
+        "R02",
+        "U1",
+        0
+      ],
+      [
+        0.8,
+        "Vehicle reference",
+        "R02",
+        "U2",
+        0
+      ],
+      [
+        0.8,
+        "Vehicle reference",
+        "R02",
+        "U3",
+        0
+      ],
+      [
+        0.8,
+        "Vehicle reference",
+        "R02",
+        "U4",
+        0
+      ],
+      [
+        1.05,
+        "Vehicle reference",
+        "R02",
+        "C1",
+        0
+      ],
+      [
+        1.11803,
+        "Vehicle reference",
+        "B100 / J6 XT30UPB-M body",
+        "D9",
+        0
+      ],
+      [
+        1.7,
+        "Vehicle reference",
+        "R02",
+        "C2",
+        0
+      ],
+      [
+        1.85,
+        "Vehicle reference",
+        "R02",
+        "Q1",
+        0
+      ],
+      [
+        1.85,
+        "Vehicle reference",
+        "R02",
+        "Q2",
+        0
+      ],
+      [
+        1.85,
+        "Vehicle reference",
+        "R02",
+        "Q3",
+        0
+      ],
+      [
+        1.85,
+        "Vehicle reference",
+        "R02",
+        "Q4",
+        0
+      ],
+      [
+        1.87409,
+        "Vehicle reference",
+        "B1 / J1 underside socket body 13.5",
+        "R18",
+        0
+      ],
+      [
+        1.95,
+        "Vehicle reference",
+        "R02",
+        "D1",
+        0
+      ]
+    ],
+    "intersections": [],
+    "checked_solids": 324
+  }
+}

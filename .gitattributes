@@ -8,3 +8,12 @@
 *.pdf binary
 *.mp4 binary
 *.zip binary
+*.SLDASM binary
+*.SLDPRT binary
+*.STEP binary
+*.STL binary
+*.3mf binary
+# Preserve hardware package bytes and checksum manifests across checkouts.
+hardware/** -text
+*.epro binary
+*.epro2 binary

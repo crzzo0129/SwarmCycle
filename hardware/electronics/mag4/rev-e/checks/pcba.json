@@ -1,0 +1,31 @@
+{
+  "revision": "E",
+  "step_filename": "Mag4-E-PCBA.step",
+  "sha256": "7cc9fd77a83e50ee563cec01b6260122d0a8ad573e4c82c8bd9c3b8dea8c6734",
+  "method": "KiCad STEP placement from a clean extraction. One nominal 1.00 mm body extruded from the machined lower face including all 103 holes, representing the finished laminate and coatings. Component references moved with the nominal seating planes. Assembly re-read with OpenCascade and all 49 instances validated. No explicit solder, tracks or wires.",
+  "pcb_mm": [
+    90,
+    56,
+    1.0
+  ],
+  "body_holes": 103,
+  "smd": 42,
+  "thru_hole_connectors": 6,
+  "origin": "lower left of board bounding box, lower PCB surface at Z=0 mm, upper PCB surface at Z=1 mm",
+  "C1_nominal_package_height_mm": 1.8,
+  "socket_height_mm": 13.5,
+  "phoenix_square_pin_width_mm": 0.8,
+  "phoenix_pth_mm": 1.2,
+  "all_components_bbox_mm": [
+    -0.4,
+    -0.0,
+    -13.5,
+    90.0,
+    56.0,
+    3.4
+  ],
+  "solid_intersections_mm3": [],
+  "limitation": "Nominal models. See R1B fit checks and verify actual solder, tolerance and wiring before use.",
+  "original_geometry_report_step_sha256": "908b60ba03dc661deb0d3ad14691be5039f691546460b677e84f6f84148fabd6",
+  "revision_note": "Original Rev E geometry report. Only U1–U5 part labels in the STEP were updated. Mechanical envelope and locations remain identical."
+}

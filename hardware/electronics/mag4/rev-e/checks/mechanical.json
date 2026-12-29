@@ -1,0 +1,175 @@
+{
+  "view": "mechanical",
+  "leaf_count": 122,
+  "revision": "E",
+  "units": "mm",
+  "board_size_mm": [
+    90,
+    56,
+    1.0
+  ],
+  "board_bbox_mm": [
+    -67.5,
+    44.8,
+    247.0,
+    22.5,
+    45.8,
+    303.0
+  ],
+  "SMT_count": 42,
+  "relocated_or_new_count": 5,
+  "updated": {
+    "D9": {
+      "pcb_xy_rotation_deg": [
+        93.1,
+        106.9,
+        180
+      ],
+      "bbox_mm": [
+        -51.4,
+        45.8,
+        282.6,
+        -47.4,
+        47.05,
+        285.2
+      ]
+    },
+    "D10": {
+      "pcb_xy_rotation_deg": [
+        98.22,
+        108.9,
+        -90
+      ],
+      "bbox_mm": [
+        -45.755,
+        45.8,
+        283.575,
+        -42.805,
+        48.2,
+        288.225
+      ]
+    },
+    "C1": {
+      "pcb_xy_rotation_deg": [
+        92.15,
+        111.42,
+        -90
+      ],
+      "bbox_mm": [
+        -51.7,
+        45.8,
+        286.67,
+        -49.0,
+        47.95,
+        290.17
+      ]
+    },
+    "C2": {
+      "pcb_xy_rotation_deg": [
+        95.25,
+        111.1,
+        -90
+      ],
+      "bbox_mm": [
+        -47.975,
+        45.8,
+        287.01,
+        -46.525,
+        47.3,
+        289.19
+      ]
+    },
+    "R18": {
+      "pcb_xy_rotation_deg": [
+        122.85,
+        78.1,
+        180
+      ],
+      "bbox_mm": [
+        -20.875,
+        45.8,
+        254.625,
+        -18.425,
+        46.43,
+        255.575
+      ]
+    }
+  },
+  "near_other_smt": [
+    {
+      "gap_mm": 0.705,
+      "reference": "R18",
+      "object": "R5"
+    },
+    {
+      "gap_mm": 0.77,
+      "reference": "C2",
+      "object": "D10"
+    },
+    {
+      "gap_mm": 0.77,
+      "reference": "D10",
+      "object": "C2"
+    },
+    {
+      "gap_mm": 1.025,
+      "reference": "C1",
+      "object": "C2"
+    },
+    {
+      "gap_mm": 1.025,
+      "reference": "C2",
+      "object": "C1"
+    },
+    {
+      "gap_mm": 1.47,
+      "reference": "C1",
+      "object": "D9"
+    },
+    {
+      "gap_mm": 1.47,
+      "reference": "D9",
+      "object": "C1"
+    }
+  ],
+  "other_items": [
+    {
+      "gap_mm": 0.805,
+      "reference": "D10",
+      "object": "A  rear   1.2 mm SS / CSK on alternate faces"
+    },
+    {
+      "gap_mm": 1.11803,
+      "reference": "D9",
+      "object": "J6 XT30UPB-M body"
+    },
+    {
+      "gap_mm": 1.87409,
+      "reference": "R18",
+      "object": "J1 underside socket body 13.5"
+    },
+    {
+      "gap_mm": 2.005,
+      "reference": "R18",
+      "object": "J1 solder envelope"
+    },
+    {
+      "gap_mm": 2.535,
+      "reference": "R18",
+      "object": "J1 tails 3.0 mm"
+    },
+    {
+      "gap_mm": 3.31096,
+      "reference": "D9",
+      "object": "J6.2 1.60 pin"
+    }
+  ],
+  "source_cad_filenames": "D models and revised KiCad top-side positions",
+  "check": "Exported STEP read back. Leaf count, name, bounding box, volume, and all new components checked. Phoenix tails match 0.80 mm nominal. All other unchanged parts retained. New and moved parts tested against existing parts, solder envelopes and board seating plane.",
+  "model_limitations": "Nominal mechanical envelopes only. Electrical pins, solder and vias simplified. Locations in R1B coordinates. No tolerance, stress or thermal simulation.",
+  "model": "Mag4-E.step",
+  "sha256": "b9ff17c0f31b05bb4b48a4c0da8fbd6a78b954387bc1f0115166e8b786da6013",
+  "source_step_sha256": "a85aee859cd8810d8967952a7ff6ec121a2d0579bd2d8605349297a952049dc4",
+  "original_geometry_report_step_sha256": "b7803da0e1406ee0688fdd3296c7ecb9df2ce71ce70d1f930e58922f80119166",
+  "revision_note": "Original Rev E geometry report. Only U1–U5 part labels in the STEP were updated. Mechanical envelope and locations remain identical."
+}

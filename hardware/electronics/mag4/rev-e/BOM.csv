@@ -1,0 +1,35 @@
+﻿类别,项目,位号或位置,单机净用量,单位,厂家或参考,订货型号或图号,规格,装配与采购注意,立创料号参考,资料或料号链接
+背面插件,直插排母,J1,1,件,Kiwi Electronics,KW-1502 或等尺寸,2×20 直排母，2.54 mm 间距，塑壳 13.5 mm，焊尾 3 mm,装板底，实插后两板净距 16 mm。尾针焊后总露高 ≤2.4 mm，先试配再焊。,,https://www.kiwi-electronics.com/en/40-pin-gpio-header-2x20-female-extra-tall-1163
+背面插件,电磁铁板座,"J2,J3,J4,J5",4,件,Phoenix Contact,1844210,"MC 1,5/2-G-3,5，2P，3.50 mm 弯针座，通孔 Ø1.2 mm",底面焊接，开口朝板外。1 接 VMAG，2 为独立的 SW。配 1840366。,,https://www.tme.eu/en/details/mc1.5_2-g-3.5/pluggable-terminal-blocks/phoenix-contact/1844210/
+背面插件,支路电源板座,J6,1,件,AMASS,XT30UPB-M,XT30 立式公头，脚距 5.00 mm，通孔 Ø1.8 mm,1 为 PGND，2 为经支路保险与断电开关的正极。按外壳的 ± 和万用表核对，不得用卧式 XT30PW。,,https://www.tme.eu/Document/13a9dbcb5bc701dbb34b9c266898b8a2/XT30UPB-M.pdf
+正面贴片,光耦,"U1,U2,U3,U4",4,件,Vishay,VOS618A-3T,SSOP-4，脚距 1.27 mm，4.4 × 2.6 mm 本体,选 -3T 分档。1 脚圆点朝右下（J1 朝上时）。含焊锡高度 ≤2.4 mm。首板复测栅源波形。,C17494890,https://www.lcsc.com/product-detail/C17494890.html
+正面贴片,N 沟道 MOSFET,"Q1,Q2,Q3,Q4",4,件,Infineon,IRLML0060TRPBF,SOT-23，60 V，1 G / 2 S / 3 D,功率侧低边开关。栅源极限 ±16 V。,C67274,https://www.lcsc.com/product-detail/C67274.html
+正面贴片,线圈续流,"D1,D2,D3,D4",4,件,Nexperia,PMEG6010CEH-QX,SOD-123F，60 V，1 A，肖特基,1 脚阴极接 VMAG。-QX 为 -Q 的订货型号。,C5311567,https://www.lcsc.com/product-detail/C5311567.html
+正面贴片,栅源钳位,"D5,D6,D7,D8",4,件,Diodes Incorporated,BZT52C12S-7-F,SOD-323，12 V 稳压管,1 脚阴极接栅极。核对末尾 S，避免混入 SOD-123。,C124208,https://www.lcsc.com/product-detail/C124208.html
+正面贴片,串联防反接,D9,1,件,Nexperia,"PMEG6030EP,115",SOD-128，60 V，3 A，肖特基,1 脚阴极接 VMAG，2 脚阳极接 J6.2（VIN_FUSED）。检查四路全开温升。,C456127,https://www.lcsc.com/product-detail/C456127.html
+正面贴片,电源瞬态钳位,D10,1,件,Littelfuse,SMAJ26A,SMA，单向，反向工作电压 26 V,1 脚阴极接 VMAG。含焊锡高度 ≤2.4 mm。不可持续过压。,C148225,https://www.lcsc.com/product-detail/C148225.html
+正面贴片,输入滤波,C1,1,件,Samsung,CL32B475KBUYNNE,1210，4.7 µF，50 V，X7R，±10%,低矮型，本体最大 2.0 mm。确认直流偏压下有效电容和纹波。,C170099,https://www.lcsc.com/product-detail/C170099.html
+正面贴片,输入旁路,C2,1,件,Samsung,CL21B104KCFNNNE,0805，100 nF，100 V，X7R，±10%,靠近电源回路。,C28233,https://www.lcsc.com/product-detail/C28233.html
+正面贴片,厚膜电阻,"R1,R2,R3,R4",4,件,UNI-ROYAL,0603WAF1001T5E,0603，1kΩ，1%，0.1 W,光耦 LED 限流,C21190,https://www.lcsc.com/product-detail/C21190.html
+正面贴片,厚膜电阻,"R5,R6,R7,R8,R13,R14,R15,R16,R17",9,件,UNI-ROYAL,0603WAF1002T5E,0603，10kΩ，1%，0.1 W,R5–8 为 GPIO 下拉，R13–16 为栅极下拉，R17 为 SPI0 片选上拉。,C25804,https://www.lcsc.com/product-detail/C25804.html
+正面贴片,厚膜电阻,"R9,R10,R11,R12",4,件,UNI-ROYAL,0603WAF1502T5E,0603，15kΩ，1%，0.1 W,光耦集电极串联限流,C22809,https://www.lcsc.com/product-detail/C22809.html
+正面贴片,SPI 时钟串阻,R18,1,件,UNI-ROYAL,0603WAF330JT5E,0603，33 Ω，1%，0.1 W,SCLK 串阻，贴在 R5 上方。手焊 J1 前核对 X=47.850、Y=47.900 mm。,C23140,https://www.lcsc.com/product-detail/C23140.html
+正面贴片,六轴 IMU,U5,1,件,TDK InvenSense,ICM-42605,LGA-14，0.5 mm 脚距，3.3 V，四线 SPI0 + INT1,顶视 J1 在上、凤凰座在左，U5 的 1 脚在左上角三角标记处。核对 C2655099，上电识别值 0x42。,C2655099,https://www.lcsc.com/product-detail/C2655099.html
+正面贴片,VDD 高频去耦,C3,1,件,YAGEO,CC0603KRX7R9BB104,0603，100 nF，50 V，X7R，±10%,紧邻 U5.8，与 C4 并联。,C14663,https://www.lcsc.com/product-detail/C14663.html
+正面贴片,VDD 去耦,C4,1,件,Samsung,CL10B225KP8NNNC,0603，2.2 µF，10 V，X7R，±10%,U5 右下侧，检查实装高度和直流偏压下有效电容。,C100082,https://www.lcsc.com/product-detail/C100082.html
+正面贴片,VDDIO 去耦,C5,1,件,FH,0603B103K500NT,0603，10 nF，50 V，X7R，±10%,紧邻 U5.5，位于芯片下方。,C57112,https://www.lcsc.com/product-detail/C57112.html
+制板,电路板,MAG4,1,块,自制,Mag4-E-Gerber.zip,90 × 56 × 1.0 mm，FR-4 双层，1 oz，绿色白字,单片按 90 × 56 mm 计价。顶面 SMT，U5 为细间距 LGA，建议沉金。4 个 Ø2.7 非金属化孔，成品去工艺边。,,
+线端配套,双位螺钉插头,J2–J5 线端,4,个,Phoenix Contact,1840366,"MC 1,5/2-ST-3,5，2P，3.50 mm 螺钉夹线，按具体导体核对 0.14–1.5 mm²",每只线圈两根散线分别锁入一个插头。先核对线径、剥线长度和夹紧要求。两芯做拉力检查。,,https://www.tme.eu/en/details/mc1.5_2-st-3.5/pluggable-terminal-blocks/phoenix-contact/1840366/
+线端配套,电源线端母头,J6 线端,1,个,AMASS,XT30U-F,绝缘母头，配 XT30UPB-M,仅接 6S 电磁铁支路。电池端若已有匹配且极性正确的母头，不重复购买。焊杯绝缘并固定。,,https://www.tme.eu/en/details/xt30upb-m/dc-power-connectors/amass/
+配线,绝缘和固定,线束,1,套,,按实车走线配,热缩管、扎线座、线号,线对并行或绞合，固定在车体上，不向插头或加宽区域施力。预接线后装入车架。,,
+电源,支路直流保险及座,J6 上游,1,套,,取电点串联,至少 32 V DC，电流与分断能力待实测选型,核对短路电流、最细引线耐受、线束温度及时间电流曲线。不能只靠整车总保险。,,https://www.littelfuse.com/assetdocs/fuseology-selection-guide?assetguid=d812dff2-1c47-4dc3-bce7-07a4001ddc32
+电源,独立断电手段,J6 上游,1,套,,可沿用合规的现有支路开关,按实际直流负载及浪涌选型,不依赖 Pi 或应用程序。断电会释放，先落实机械防坠。,,
+散热,主动散热器,K02 散热部分,1,套,Raspberry Pi,Active Cooler for Raspberry Pi 5,带导热垫和专用四针风扇线,首选。已有铝壳仅在尺寸、接口和封舱热测全部达标时保留。两者二选一。,,https://www.raspberrypi.com/products/active-cooler/
+R1B 直装,上下边梁,RB-RA,2,根,项目打印件,RB-RA,同件对调，板间净距 16 mm,沿用四孔直装车架，开口朝板中心。直装和台架固定二选一。,,
+R1B 直装,内六角圆柱头螺钉,H1–H4,4,根,,M2.5 × 30,全牙，配四孔直装右叉 RB-R02,由右叉外侧向内穿过支承台、MAG4、边梁和树莓派，复核实物头径、头高及露牙。,,
+R1B 直装,六角螺母,H1–H4,4,枚,,M2.5,对边 5 mm，厚 2 mm,树莓派背面每孔一枚。直装版无需额外铜柱，台架版另按独立台架项备料。,,
+独立台架,圆形双内牙支柱,H1–H4,4,件,,M2.5 × 16,外径 ≤4.7 mm，两端有效牙深须大于实际拧入量,仅台架用，实测板间净距 16 mm。直装版由两根边梁撑高。,,
+独立台架,Pi 背面低头螺钉,H1–H4,4,件,,M2.5 × 6,头径 ≤4.7 mm，高 ≤1.7 mm,仅台架用，检查树莓派背面元件及螺钉拧入深度。,,
+独立台架,板面螺钉及绝缘垫,H1–H4,4,套,,M2.5 × 5，垫厚约 0.5 mm,仅不装转接片的台架使用,仅台架用，核对拧入深度。,,
+沿用,电磁铁,M01,4,只,朗硕达,LSD-P34/18 DC 24 V,单只标称 0.15 A、3.5 W，Ø34 × 18 mm，M4，两根 300 mm 散线,24 V 版，每只 0.15 A。两根 300 mm 出线分别锁入 1840366。采用前确认导体截面积与磁极方向。,,https://www.100y.com.tw/pdf_file/29-LSD-Px.pdf#page=4
+沿用,主控与供电,K01 / P05,1,套,,Pi 5 及独立 USB-C 降压供电,含已配置的启动卡，核对线缆、供电协商与实际负载,单独给 Pi 供电。J6 不给 Pi 供电。,,

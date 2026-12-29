@@ -1,0 +1,181 @@
+{
+  "revision": "E",
+  "base_revision": "D",
+  "copper_layers": 2,
+  "outline_mm": [
+    90,
+    56,
+    1
+  ],
+  "identical_electrical_pins": 158,
+  "unchanged_BOM_and_rotations": false,
+  "unchanged_connector_and_mount_placements": true,
+  "moved_smt": {
+    "C1": {
+      "D": [
+        122,
+        118.9,
+        -90
+      ],
+      "E": [
+        92.15,
+        111.42,
+        -90
+      ]
+    },
+    "C2": {
+      "D": [
+        125.55,
+        118.9,
+        -90
+      ],
+      "E": [
+        95.25,
+        111.1,
+        -90
+      ]
+    },
+    "D10": {
+      "D": [
+        117.25,
+        118.9,
+        -90
+      ],
+      "E": [
+        98.22,
+        108.9,
+        -90
+      ]
+    },
+    "D9": {
+      "D": [
+        109.75,
+        115.85,
+        180
+      ],
+      "E": [
+        93.1,
+        106.9,
+        180
+      ]
+    },
+    "R18": {
+      "D": [
+        122.1,
+        77.48,
+        180
+      ],
+      "E": [
+        122.85,
+        78.1,
+        180
+      ]
+    }
+  },
+  "coordinates": "KiCad absolute mm, degrees",
+  "trace_lengths_mm_no_vias_or_pads": {
+    "/SPI0_SCLK": {
+      "D": 15.4243,
+      "E": 14.2926
+    },
+    "/IMU_SCLK": {
+      "D": 57.137,
+      "E": 57.4024
+    },
+    "/IMU_CS_N": {
+      "D": 77.4006,
+      "E": 74.4798
+    },
+    "/VIN_FUSED": {
+      "D": 26.2321,
+      "E": 5.4355
+    }
+  },
+  "prior_files_checked": {
+    "rev-b": 15,
+    "rev-c": 23,
+    "rev-d": 25
+  },
+  "prior_files_byte_identical": true,
+  "rev_D_sha256": {
+    "rev-d/BOM.csv": "726d6a809e39362aaadd36d6181431b77eaca23c98cbf2651b017be822755304",
+    "rev-d/Mag4-D-bottom.png": "9f3445530ad867d4751104ca421f84227e3877d58f47c760e20e945ccc7aad75",
+    "rev-d/Mag4-D-CPL.csv": "9a688c18d51c1a4b06fee3df461a70f2962ed8e646895334111030f420cd77df",
+    "rev-d/Mag4-D-Gerber.zip": "c5c7c5c0ca9d362a0b0d4683dd73fcda6d58cfae5fa1e356e4683494cbcae1d6",
+    "rev-d/Mag4-D-IMU.png": "6111049abbc68bba98e904dcdf545d3908f42d6ca60c56ada461f8cfeee7b363",
+    "rev-d/Mag4-D-Pi5.step": "ab5745c3249ff9df2a7a26adf369f5ee49ee726b6b1aa6fc163902e0e8bf214f",
+    "rev-d/Mag4-D-release.zip": "5e19b4705d7eb47aec94d7e35ce9ef6d9d2a247f4d4698c6cdd4ca33c605bb09",
+    "rev-d/Mag4-D-schematic.pdf": "6e25ad7e5a65384179872fc6e359b0d736e4343cc4f16be6807d6a648146424e",
+    "rev-d/Mag4-D-SMT-BOM.csv": "b2195c0b02909edbf72916c53d9451e211e4d82a0f93f1a7621747ecc472478c",
+    "rev-d/Mag4-D-top.png": "8e3365c6df82a63b4f1635315c6295d9ba52882e772bfe34e09b8766436ac6c8",
+    "rev-d/Mag4-D.epro": "6cf8754c237aed17dd8aff16012c588f2010999ec1484291ed4830e78220f1c6",
+    "rev-d/Mag4-D.step": "a85aee859cd8810d8967952a7ff6ec121a2d0579bd2d8605349297a952049dc4",
+    "rev-d/ordering.md": "9fd77518048f12e1b8ebc46dca71292daff2cf1f825d78932d21f40e9cb8ed26",
+    "rev-d/README.md": "807a92c39d7505cd3cf9027a4df2c8b150ace964bc45e6ca49cfbeceb2b48849",
+    "rev-d/SHA256SUMS.txt": "096c8a374d095fac3d08eede701ff9f266f28d2908709dbf04bf3955295716f6",
+    "rev-d/bringup/imu_spi.py": "076b8519e92559d6b3c4b475a2782004c9ab47816aceddf41ff83c822773adc7",
+    "rev-d/checks/bringup.json": "16edff1bb919a4762ae3e8f3861c8b6b892e22b0f3f92b9f796eb4565daef3c4",
+    "rev-d/checks/direct.json": "4d423fd7453e63bdaa90b37fada35bf8eefd38f78fab2126cccdd7731bd5ca1b",
+    "rev-d/checks/drc.txt": "48f79f320ad513686493f3c76757fda9c2718ae2c6982ae438543641afefec33",
+    "rev-d/checks/epro.txt": "125856123b3f7c2e71c936a2eaed005ffd10113f40d077287e9831d65ee178b0",
+    "rev-d/checks/erc.txt": "c67dcedb788153629362fd2d2a9e1e7004dd1c32d9a199f3864f7cd465ef31d8",
+    "rev-d/checks/gerber.json": "bd0b3a887ce9ec7b0f7c310f3cbc0e93f39bf3b1457235ed80dfb4716db77723",
+    "rev-d/checks/mechanical.json": "698bb7a9a58ca96d8dcfaaac21279cac4ab92127ad322b639ce255e815cbd8ef",
+    "rev-d/checks/revision.json": "80fa10f0a1755993c666ee338ff65e7a66265d24ea51c24c96901e1dfbba5a6b",
+    "rev-d/source/Mag4-D-KiCad.zip": "e85cd62ea48d5812f662be19bea683160d88d27a66d90ab94042e2ab07b18861"
+  },
+  "hand_solder_update": {
+    "moved_from_previous_E": [
+      "R18"
+    ],
+    "electrical_assignments_unchanged": true,
+    "other_smt_placements_unchanged": 41,
+    "SMT_BOM_byte_identical": false,
+    "source_mm": [
+      122.85,
+      78.1
+    ],
+    "CPL_mm": [
+      47.85,
+      47.9
+    ],
+    "rotation_deg": 180,
+    "package": "0603",
+    "ohms": 33,
+    "J1_to_R18_nominal_mask_gap_mm": 2.005,
+    "source_to_R18_mm": 14.2926,
+    "R18_to_U5_mm": 57.4024,
+    "updated_clock_total_trace_mm": 71.695,
+    "qualification": "Geometry and connectivity. No physical soldering, temperature or waveform measurement.",
+    "BOM_note": "The original R18 relocation used an identical BOM. The current revision also updates U1–U5."
+  },
+  "unchanged_smt_rotations": true,
+  "updated_smt": {
+    "U5": [
+      "ICM-42605",
+      "C2655099"
+    ],
+    "U1-U4": [
+      "VOS618A-3T",
+      "C17494890"
+    ]
+  },
+  "historical_layout_source": {
+    "source_zip_sha256": "4bd3237f617d34f4de1e998d7597155d39f9439a4b02c2f964e10e7660f9f89a",
+    "source_reextracted_and_checked": true,
+    "exported_from_reextracted_source": [
+      "Gerber",
+      "Excellon",
+      "CPL",
+      "PCBA",
+      "ERC",
+      "DRC",
+      "XML"
+    ],
+    "scope": "Before the component update. Only the matched Gerber and CPL use the previous release unchanged. See jlceda.json for the current design."
+  },
+  "current_design": "Mag4-E.epro2",
+  "compatibility_design": "Mag4-E.epro",
+  "native_validation": "jlceda.json",
+  "rev_D_files_rechecked": true
+}

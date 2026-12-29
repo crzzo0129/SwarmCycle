@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "device": "ICM-42605",
+  "WHO_AM_I": "0x42",
+  "scope": "Offline SPI and GPIO mocks. No physical test. Unexpected or inconsistent initial IDs rejected before any write.",
+  "script_sha256": "724013ff516d6d1ec641115f252ea20a24110bb08fe290a59ab9e8d4169a6b09",
+  "test_sha256": "52a1fd04c2e1cdd094d64563f4fd43c5e1ccc6aa60265ae25ad3cc3c9ec3f021",
+  "tests": [
+    "test_dropped_late_or_clipped",
+    "test_id_only",
+    "test_normal",
+    "test_reject_old_or_unstable_id_before_writing",
+    "test_rejections"
+  ]
+}

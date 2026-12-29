@@ -1,0 +1,193 @@
+{
+  "view": "direct",
+  "leaf_count": 85,
+  "revision": "E",
+  "units": "mm",
+  "board_size_mm": [
+    90,
+    56,
+    1.0
+  ],
+  "board_bbox_mm": [
+    -67.5,
+    44.8,
+    247.0,
+    22.5,
+    45.8,
+    303.0
+  ],
+  "SMT_count": 42,
+  "relocated_or_new_count": 5,
+  "updated": {
+    "D9": {
+      "pcb_xy_rotation_deg": [
+        93.1,
+        106.9,
+        180
+      ],
+      "bbox_mm": [
+        -51.4,
+        45.8,
+        282.6,
+        -47.4,
+        47.05,
+        285.2
+      ]
+    },
+    "D10": {
+      "pcb_xy_rotation_deg": [
+        98.22,
+        108.9,
+        -90
+      ],
+      "bbox_mm": [
+        -45.755,
+        45.8,
+        283.575,
+        -42.805,
+        48.2,
+        288.225
+      ]
+    },
+    "C1": {
+      "pcb_xy_rotation_deg": [
+        92.15,
+        111.42,
+        -90
+      ],
+      "bbox_mm": [
+        -51.7,
+        45.8,
+        286.67,
+        -49.0,
+        47.95,
+        290.17
+      ]
+    },
+    "C2": {
+      "pcb_xy_rotation_deg": [
+        95.25,
+        111.1,
+        -90
+      ],
+      "bbox_mm": [
+        -47.975,
+        45.8,
+        287.01,
+        -46.525,
+        47.3,
+        289.19
+      ]
+    },
+    "R18": {
+      "pcb_xy_rotation_deg": [
+        122.85,
+        78.1,
+        180
+      ],
+      "bbox_mm": [
+        -20.875,
+        45.8,
+        254.625,
+        -18.425,
+        46.43,
+        255.575
+      ]
+    }
+  },
+  "near_other_smt": [
+    {
+      "gap_mm": 0.705,
+      "reference": "R18",
+      "object": "R5"
+    },
+    {
+      "gap_mm": 0.77,
+      "reference": "C2",
+      "object": "D10"
+    },
+    {
+      "gap_mm": 0.77,
+      "reference": "D10",
+      "object": "C2"
+    },
+    {
+      "gap_mm": 1.025,
+      "reference": "C1",
+      "object": "C2"
+    },
+    {
+      "gap_mm": 1.025,
+      "reference": "C2",
+      "object": "C1"
+    },
+    {
+      "gap_mm": 1.47,
+      "reference": "C1",
+      "object": "D9"
+    },
+    {
+      "gap_mm": 1.47,
+      "reference": "D9",
+      "object": "C1"
+    }
+  ],
+  "other_items": [
+    {
+      "gap_mm": 1.11803,
+      "reference": "D9",
+      "object": "J6 XT30UPB-M body"
+    },
+    {
+      "gap_mm": 1.87409,
+      "reference": "R18",
+      "object": "J1 underside socket body 13.5"
+    },
+    {
+      "gap_mm": 2.0,
+      "reference": "R18",
+      "object": "Active Cooler"
+    },
+    {
+      "gap_mm": 2.005,
+      "reference": "R18",
+      "object": "J1 solder envelope"
+    },
+    {
+      "gap_mm": 2.23831,
+      "reference": "D10",
+      "object": "Active Cooler"
+    },
+    {
+      "gap_mm": 2.535,
+      "reference": "R18",
+      "object": "J1 tails 3.0 mm"
+    },
+    {
+      "gap_mm": 3.31096,
+      "reference": "D9",
+      "object": "J6.2 1.60 pin"
+    },
+    {
+      "gap_mm": 8.03092,
+      "reference": "R18",
+      "object": "Edge rail lower"
+    }
+  ],
+  "source_cad_filenames": "D models and revised KiCad top-side positions",
+  "check": "Exported STEP read back. Leaf count, name, bounding box, volume, and all new components checked. Phoenix tails match 0.80 mm nominal. All other unchanged parts retained. New and moved parts tested against existing parts, solder envelopes and board seating plane.",
+  "model_limitations": "Nominal mechanical envelopes only. Electrical pins, solder and vias simplified. Locations in R1B coordinates. No tolerance, stress or thermal simulation.",
+  "board_separation_mm": 16.0,
+  "cooler_to_FR4_mm": 1.0,
+  "gpio_to_socket_gap_mm": 0.0,
+  "socket_body_mm": 13.5,
+  "seating_chains": 4,
+  "IMU_to_nearest_MOSFET_mm": 29.99994,
+  "R18_to_J1_solder_envelope_mm": 2.005,
+  "mechanical_note": "The direct model includes the Pi 5 and Active Cooler, rail hardware, clipped local R02 screw seats and mating terminal envelopes. The clipped sections are not separate parts.",
+  "model": "Mag4-E-Pi5.step",
+  "sha256": "3a00d014053c32ca42be80a41ad0fb3a6a8201cea2a490be4730f704e130ebe6",
+  "source_step_sha256": "ab5745c3249ff9df2a7a26adf369f5ee49ee726b6b1aa6fc163902e0e8bf214f",
+  "original_geometry_report_step_sha256": "fb1e9059836b8095698293d4128037d936b7cd727240dce25f23850cb93f69e8",
+  "revision_note": "Original Rev E geometry report. Only U1–U5 part labels in the STEP were updated. Mechanical envelope and locations remain identical."
+}

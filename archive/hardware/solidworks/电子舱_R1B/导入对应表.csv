@@ -1,0 +1,58 @@
+﻿分组,件号,SolidWorks 相对路径,实例数,单件实体数,固定版 STEP 对应项
+A03,MF-022,电子舱_R1B/A03/MF-022_M6_一体加高15_带安装孔.SLDPRT,1,1,MF-022 / 15 mm integral rim
+A03,L02,电子舱_R1B/A03/L02_左叉_导轨后挡与CAN座孔.SLDPRT,1,1,L02
+A03,R02,电子舱_R1B/A03/R02_右叉_导轨后挡与主控定位孔.SLDPRT,1,1,R02
+A03,M2B,电子舱_R1B/A03/M2B_护笼_AUX圆角让位.SLDPRT,1,1,M2B
+A03,LB1L,电子舱_R1B/A03/LB1L_滚轮低头M4x16.SLDPRT,1,1,Roller LB1 M4x16 low head
+A03,MF-023,电子舱_R1B/A03/MF-023_M7_薄型电池托盘.SLDPRT,1,1,M7 / thin slide trial
+A03,M7G,电子舱_R1B/A03/M7G_电池前挡板_开放线槽.SLDPRT,1,1,Battery front gate
+A03,M7S,电子舱_R1B/A03/M7S_挡板沉头M3x8.SLDPRT,4,1,Battery gate M3x8 -57 225 | Battery gate M3x8 -57 262 | Battery gate M3x8 +57 225 | Battery gate M3x8 +57 262
+A03,M7K,电子舱_R1B/A03/M7K_挡板常驻螺纹条.SLDPRT,2,1,Battery tapped strip -57 | Battery tapped strip +57
+A03,M7T,电子舱_R1B/A03/M7T_螺纹条沉头M3x5.SLDPRT,2,1,Battery keeper M3x5 -57 | Battery keeper M3x5 +57
+A03,M6FS,电子舱_R1B/A03/M6FS_叉板连接M3x12.SLDPRT,4,1,Fork M3x12 1 | Fork M3x12 2 | Fork M3x12 3 | Fork M3x12 4
+A03,M6FB,电子舱_R1B/A03/M6FB_叉板M3螺套.SLDPRT,4,1,Fork M3 threaded bush 1 | Fork M3 threaded bush 2 | Fork M3 threaded bush 3 | Fork M3 threaded bush 4
+A03,M6DB,电子舱_R1B/A03/M6DB_四面磁座M4螺套组_16件.SLDPRT,1,16,Dock M4 threaded bush 01 | Dock M4 threaded bush 02 | Dock M4 threaded bush 03 | Dock M4 threaded bush 04 | Dock M4 threaded bush 05 | Dock M4 threaded bush 06 | Dock M4 threaded bush 07 | Dock M4 threaded bush 08 | Dock M4 threaded bush 09 | Dock M4 threaded bush 10 | Dock M4 threaded bush 11 | Dock M4 threaded bush 12 | Dock M4 threaded bush 13 | Dock M4 threaded bush 14 | Dock M4 threaded bush 15 | Dock M4 threaded bush 16
+A05,M2D,电子舱_R1B/A05/M2D_MKS铝转接板_六柱止转耳.SLDPRT,1,1,Drive M2D keyed adapter
+A05,M2E,电子舱_R1B/A05/M2E_MKS_ODrive_Mini_六孔与端子.SLDPRT,1,9,M2E:66.0 | M2E:66.2 | M2E:66.3 | M2E:66.4 | M2E:66.5 | M2E:66.6 | Drive MKS power 2P reference | Drive MKS phase 3P reference | Drive MKS AUX reference
+A05,M2S,电子舱_R1B/A05/M2S_驱动板螺钉M3x5.SLDPRT,6,1,Drive PCB 1 M3x5 envelope | Drive PCB 2 M3x5 envelope | Drive PCB 3 M3x5 envelope | Drive PCB 4 M3x5 envelope | Drive PCB 5 M3x5 envelope | Drive PCB 6 M3x5 envelope
+A05,M2W,电子舱_R1B/A05/M2W_驱动板绝缘垫组_12件.SLDPRT,1,12,Drive PCB 1 back insulator | Drive PCB 1 face insulator | Drive PCB 2 back insulator | Drive PCB 2 face insulator | Drive PCB 3 back insulator | Drive PCB 3 face insulator | Drive PCB 4 back insulator | Drive PCB 4 face insulator | Drive PCB 5 back insulator | Drive PCB 5 face insulator | Drive PCB 6 back insulator | Drive PCB 6 face insulator
+A05,M2R,电子舱_R1B/A05/M2R_MAD后端紧固件量规.SLDPRT,4,1,Drive MAD rear 1 gauge | Drive MAD rear 2 gauge | Drive MAD rear 3 gauge | Drive MAD rear 4 gauge
+A05,M2O,电子舱_R1B/A05/M2O_MAD输出紧固件量规.SLDPRT,4,1,Drive MAD output 1 gauge | Drive MAD output 2 gauge | Drive MAD output 3 gauge | Drive MAD output 4 gauge
+A05,M2P,电子舱_R1B/A05/M2P_MF034面垫_0.05.SLDPRT,1,1,Drive MF034 face shim
+A06,MF-040,电子舱_R1B/A06/MF-040_实测电池_38x38.5x77.4.SLDPRT,1,1,38 x 77.4 x 38.5 mm
+A06,M7P,电子舱_R1B/A06/M7P_托盘软垫.SLDPRT,1,1,Pad
+A06,M7B,电子舱_R1B/A06/M7B_托盘绑带.SLDPRT,2,1,Band -28 | Band +16
+A06,M7L,电子舱_R1B/A06/M7L_主线与七根平衡线根部.SLDPRT,1,9,Main A | Main B | Balance 1 | Balance 2 | Balance 3 | Balance 4 | Balance 5 | Balance 6 | Balance 7
+A06,MF-042,电子舱_R1B/A06/MF-042_树莓派5与主动散热器.SLDPRT,1,5,Pi 5 PCB | Active Cooler | GPIO | USB and RJ45 | Pi edge ports
+A06,PIST,电子舱_R1B/A06/PIST_板间支柱与绝缘紧固件.SLDPRT,1,16,B40 / P1 M2.5 spacer L16 | B41 / W1 insulation L2 | B42 / P1 CSK M2.5 x 8 | B43 / P1 M2.5 x 6 Pi underside | B44 / P2 M2.5 spacer L16 | B45 / W2 insulation L2 | B46 / P2 CSK M2.5 x 8 | B47 / P2 M2.5 x 6 Pi underside | B48 / P3 M2.5 spacer L16 | B49 / W3 insulation L2 | B50 / P3 CSK M2.5 x 8 | B51 / P3 M2.5 x 6 Pi underside | B52 / P4 M2.5 spacer L16 | B53 / W4 insulation L2 | B54 / P4 CSK M2.5 x 8 | B55 / P4 M2.5 x 6 Pi underside
+A06,PIAD,电子舱_R1B/A06/PIAD_左右转接片与四孔紧固件.SLDPRT,1,14,B56 / A  rear   1.2 mm SS / CSK on alternate faces | B57 / B  front  1.2 mm SS / CSK on alternate faces | B58 / F1 CSK M2 x 12 | B59 / F1 washer OD5 x 0.50 | B60 / F1 M2 locknut AF4 | B61 / F2 CSK M2 x 12 | B62 / F2 washer OD5 x 0.50 | B63 / F2 M2 locknut AF4 | B64 / F3 CSK M2 x 12 | B65 / F3 washer OD5 x 0.50 | B66 / F3 M2 locknut AF4 | B67 / F4 CSK M2 x 12 | B68 / F4 washer OD5 x 0.50 | B69 / F4 M2 locknut AF4
+A06,MF-046,电子舱_R1B/A06/MF-046_MAG4_RevB_光耦电磁铁控制板.SLDPRT,1,142,B0 / MAG4 B / FR4 1.00 mm / 2L | B1 / J1 underside socket body 13.5 | B2 / J1 tails 3.0 mm | B3 / J1 solder envelope | B4 / U1 VOS618A-8T | B5 / Q1 IRLML0060TRPBF | B6 / D1 PMEG6010CEH-Q | B7 / D5 BZT52C12S | B8 / R1 1k | B9 / R5 10k | B10 / R9 15k | B11 / R13 10k | B12 / U2 VOS618A-8T | B13 / Q2 IRLML0060TRPBF | B14 / D2 PMEG6010CEH-Q | B15 / D6 BZT52C12S | B16 / R2 1k | B17 / R6 10k | B18 / R10 15k | B19 / R14 10k | B20 / U3 VOS618A-8T | B21 / Q3 IRLML0060TRPBF | B22 / D3 PMEG6010CEH-Q | B23 / D7 BZT52C12S | B24 / R3 1k | B25 / R7 10k | B26 / R11 15k | B27 / R15 10k | B28 / U4 VOS618A-8T | B29 / Q4 IRLML0060TRPBF | B30 / D4 PMEG6010CEH-Q | B31 / D8 BZT52C12S | B32 / R4 1k | B33 / R8 10k | B34 / R12 15k | B35 / R16 10k | B36 / D9 PMEG6030EP | B37 / D10 SMAJ26A | B38 / C1 4.7u / 50V X7R | B39 / C2 100n / 100V X7R | B94 / J6.1 insulated wire OD2.6 | B95 / J6.2 insulated wire OD2.6 | B96 / J2 1844210 MC 1.5-2-G-3.5 | B97 / J3 1844210 MC 1.5-2-G-3.5 | B98 / J4 1844210 MC 1.5-2-G-3.5 | B99 / J5 1844210 MC 1.5-2-G-3.5 | B100 / J6 XT30UPB-M body | B101 / J6.1 1.60 pin | B102 / J6.2 1.60 pin | B103 / J2.1 slotted screw | B104 / J2.2 slotted screw | B105 / J2 removable 1840366 plug keepout | B106 / J3.1 slotted screw | B107 / J3.2 slotted screw | B108 / J3 removable 1840366 plug keepout | B109 / J4.1 slotted screw | B110 / J4.2 slotted screw | B111 / J4 removable 1840366 plug keepout | B112 / J5.1 slotted screw | B113 / J5.2 slotted screw | B114 / J5 removable 1840366 plug keepout | B115 / J6 XT30U-F clearance body
+A06,PDB,电子舱_R1B/A06/PDB_mjpower-ss_r2_六路分电板.SLDPRT,1,1,mjpower-ss r2
+A06,PDC,电子舱_R1B/A06/PDC_分电板四耳背板.SLDPRT,1,1,PDB tapped carrier
+A06,PDF,电子舱_R1B/A06/PDF_分电板绝缘膜.SLDPRT,1,1,PDB dielectric 0.2
+A06,PDS,电子舱_R1B/A06/PDS_背板沉头M2x5.SLDPRT,4,1,PDB carrier M2x5 CSK 1 | PDB carrier M2x5 CSK 2 | PDB carrier M2x5 CSK 3 | PDB carrier M2x5 CSK 4
+A06,PDW,电子舱_R1B/A06/PDW_分电板绝缘垫圈.SLDPRT,4,1,PDB insulating washer 1 | PDB insulating washer 2 | PDB insulating washer 3 | PDB insulating washer 4
+A06,PDBS,电子舱_R1B/A06/PDBS_分电板螺钉M2x4.SLDPRT,4,1,PDB board M2x4 1 | PDB board M2x4 2 | PDB board M2x4 3 | PDB board M2x4 4
+A06,BUCK,电子舱_R1B/A06/BUCK_树莓派24V降压模块.SLDPRT,1,15,PD / base | PD / PCB | PD / DC input | PD / C input | PD / C output | PD / A output | PD / cooler frame | PD / fan | PD / blade 0 | PD / blade 1 | PD / blade 2 | PD / blade 3 | PD / blade 4 | PD / blade 5 | PD / blade 6
+A06,BUCL,电子舱_R1B/A06/BUCL_降压模块下夹座.SLDPRT,1,1,PD lower cradle
+A06,BUCU,电子舱_R1B/A06/BUCU_降压模块上扣件.SLDPRT,1,1,PD upper keeper
+A06,BUCS,电子舱_R1B/A06/BUCS_降压座沉头M2x5.SLDPRT,4,1,PD M2x5 lower -45 | PD M2x5 lower -7 | PD M2x5 upper -45 | PD M2x5 upper -9
+A06,BUCW,电子舱_R1B/A06/BUCW_降压座衬片组_4件.SLDPRT,1,4,PD lower liner -43 | PD lower liner -23 | PD upper liner -19 | PD upper liner -5
+A06,CAN,电子舱_R1B/A06/CAN_CANable_USB转CAN.SLDPRT,1,7,CANable / board allowance | CANable / plug allowance | CANable / USB allowance | CANable / electronics | CANable / terminal 0 | CANable / terminal 1 | CANable / terminal 2
+A06,CANL,电子舱_R1B/A06/CANL_CAN下夹座.SLDPRT,1,1,CAN cradle bottom
+A06,CANU,电子舱_R1B/A06/CANU_CAN上夹座.SLDPRT,1,1,CAN cradle top
+A06,CANS,电子舱_R1B/A06/CANS_CAN座沉头M2.5x12.SLDPRT,4,1,CAN M2.5x12 bottom -12.5 | CAN M2.5x12 bottom 19 | CAN M2.5x12 top -12.5 | CAN M2.5x12 top 19
+A06,CANW,电子舱_R1B/A06/CANW_CAN座衬片组_8件.SLDPRT,1,8,CAN back liner bottom -12.5 | CAN face liner bottom -12.5 | CAN back liner bottom 19 | CAN face liner bottom 19 | CAN back liner top -12.5 | CAN face liner top -12.5 | CAN back liner top 19 | CAN face liner top 19
+A06,MF-045,电子舱_R1B/A06/MF-045_独立IMU预留.SLDPRT,1,1,IMU reserve
+A06,IMUC,电子舱_R1B/A06/IMUC_IMU下挂托座.SLDPRT,1,1,IMU pocket
+A06,IMUP,电子舱_R1B/A06/IMUP_IMU隔离垫.SLDPRT,1,1,IMU isolating pad
+A06,IMUS,电子舱_R1B/A06/IMUS_IMU沉头M2.5x10.SLDPRT,2,1,IMU M2.5x10 -14.5 | IMU M2.5x10 14.5
+A06,AXP,电子舱_R1B/A06/AXP_线束绑扎板.SLDPRT,1,1,Aux tie shelf
+A06,AXS,电子舱_R1B/A06/AXS_绑扎板M3x8.SLDPRT,2,1,Aux M3x8 -52.5 | Aux M3x8 52.5
+A06,AXB,电子舱_R1B/A06/AXB_绑扎板M3螺套.SLDPRT,2,1,Aux M3 threaded bush -52.5 | Aux M3 threaded bush 52.5
+A06,WHM,电子舱_R1B/A06/WHM_四路电磁铁线束_走线参考.SLDPRT,1,31,J2.1.seat | J2.1.link | J2.1.cabin | J2.1.tail | J2.2.seat | J2.2.link | J2.2.cabin | J2.2.tail | J3.1.cabin | J3.1.tail | J3.2.cabin | J3.2.tail | J4.1.seat | J4.1.link | J4.1.cabin | J4.1.tail | J4.2.seat | J4.2.link | J4.2.cabin | J4.2.tail | J5.1.seat | J5.1.link | J5.1.cabin | J5.1.tail | J5.2.seat | J5.2.link | J5.2.cabin | J5.2.tail | rear.out | rear.in | rear.loop
+A06,WHP,电子舱_R1B/A06/WHP_两电机与J6及降压支路_走线参考.SLDPRT,1,8,DD9015 feed | MKS feed | J6 feed | J6 wire -1 | J6 wire 1 | Buck feed | Buck wire -1 | Buck wire 1
+A06,WHB,电子舱_R1B/A06/WHB_电池固定段与USB线_走线参考.SLDPRT,1,4,CANable USB | Pi power | Battery A | Battery B
+A06,FAN,电子舱_R1B/A06/FAN_进风净空_参考.SLDPRT,1,1,Fan keepout
+A06,CON,电子舱_R1B/A06/CON_接口插头_预留包络.SLDPRT,1,12,CANable USB-C | CAN terminal | Pi USB-A outer | Pi USB-C | XT90 | JST | XT30 DD9015 feed | XT30 MKS feed | XT30 J6 feed | XT30 Buck feed | DC input | PD USB-C
+A07,E32,电子舱_R1B/A07/E32_顶板螺钉M4x32.SLDPRT,4,1,M4x32 bolt 1 | M4x32 bolt 2 | M4x32 bolt 3 | M4x32 bolt 4

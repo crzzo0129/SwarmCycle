@@ -1,0 +1,7 @@
+{
+  "file": "R1B-inboard.step",
+  "parts": 205,
+  "max_extent_error_mm": 4.6e-06,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "0f53e2d0266acd839da1abeee84483415a2f1cfa7eaba1e188a59cbe5f2a0b5c"
+}

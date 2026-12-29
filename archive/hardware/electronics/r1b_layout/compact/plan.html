@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1B 电子舱 · 俯视布置</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --ink:#193447; --muted:#536b79; --rule:#cbd7db; --accent:#076b64;
+  --deck:#f0f4f6; --edge:#849eaa; --rim:#dbe5e9; --grid:#d6e1e5;
+  --paper:#fff; --slot:#fff5d9; --slot-edge:#b5751b; --slot-text:#70410d;
+  --void:#daf3ed; --void-edge:#118275; --void-type:#075c56; --ghost:#d3dfe4;
+  --gold:#f5be5a; --violet:#704b97;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --ink:#e1edf3; --muted:#abc0cb; --rule:#405760; --accent:#13786f;
+    --deck:#1f313c; --edge:#8099a5; --rim:#354c5a; --grid:#304651;
+    --paper:#14232c; --slot:#543a16; --slot-edge:#e5b059; --slot-text:#ffe0a1;
+    --void:#143f3d; --void-edge:#66d9c4; --void-type:#acf2e3; --ghost:#354d5b;
+    --violet:#b398e4;
+  }
+}
+* {box-sizing:border-box}
+body {margin:0; background:transparent; font:14px/1.55 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif); color:var(--foreground,var(--ink))}
+main {max-width:728px; margin:auto; padding:2px 1px}
+header,nav,.caption,.key {display:flex; align-items:center}
+header {justify-content:space-between; gap:6px; margin:0 2px 10px}
+strong {font-size:15px; font-weight:650}
+header span {font-size:12px; color:var(--muted-foreground,var(--muted)); white-space:nowrap}
+nav {gap:3px; border:1px solid var(--border,var(--rule)); border-radius:11px; padding:3px}
+button {flex:1; margin:0; border:none; background:transparent; color:inherit; border-radius:8px; min-height:35px; padding:5px 0; font:inherit; font-weight:550; cursor:pointer}
+button:hover {background:var(--rim)}
+button[aria-pressed="true"] {background:var(--accent); color:white}
+button:focus-visible {outline:2px solid var(--void-edge); outline-offset:2px}
+svg {display:block; width:100%; max-width:580px; margin:6px auto 4px; overflow:visible}
+svg text {font:600 17px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle; dominant-baseline:central; fill:var(--ink)}
+svg .fine {font-size:15px; font-weight:550}
+svg .dim {font:500 15px ui-monospace,Consolas,monospace; fill:var(--muted)}
+svg .white {fill:white}
+svg .dark {fill:#253441}
+svg .slot {fill:var(--slot-text); font-size:15px}
+svg .space {fill:var(--void-type)}
+svg .measure {font-size:21px; font-weight:650; fill:var(--void-type)}
+.caption {gap:8px 16px; flex-wrap:wrap; justify-content:center; padding:3px 0 10px; font-size:12px; color:var(--muted-foreground,var(--muted))}
+.key {gap:6px}
+.key::before {content:""; width:16px; height:10px; border-radius:2px; background:var(--mark); border:1px solid var(--stroke,var(--mark))}
+.key.space::before {border-style:dashed}
+p {font-size:14px; margin:0; padding:10px 2px 0; border-top:1px solid var(--border,var(--rule)); line-height:1.65}
+@media(max-width:420px){header span,.caption {font-size:11.5px} .caption {gap:6px 10px} p {font-size:13px} button {font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>R1B 电子舱俯视</strong><span>↑ +Y 右叉　+X 车头 →</span></header>
+  <nav aria-label="切换安装层">
+    <button type="button" aria-pressed="true" onclick="show(0)">新版上舱</button>
+    <button type="button" aria-pressed="false" onclick="show(1)">新版下舱</button>
+    <button type="button" aria-pressed="false" onclick="show(2)">原版上舱</button>
+  </nav>
+  <svg viewBox="0 0 532 452" role="img" aria-labelledby="diagram-title" aria-describedby="memo">
+    <title id="diagram-title">R1B 电子舱，车头向右</title>
+    <defs>
+      <pattern id="mesh" width="26.5" height="26.5" x="10" y="23" patternUnits="userSpaceOnUse">
+        <path d="M 26.5 0 H 0 V 26.5" fill="none" stroke="var(--grid)" stroke-width="1.15"/>
+      </pattern>
+      <pattern id="pin-clearance" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="8" height="8" fill="var(--slot)"/>
+        <path d="M0 0V8" stroke="var(--slot-edge)" stroke-width="2" opacity=".72"/>
+      </pattern>
+    </defs>
+    <g id="drawing"></g>
+  </svg>
+  <div class="caption" id="key"></div>
+  <p id="memo" aria-live="polite"></p>
+</main>
+<script>
+// R1B vehicle coordinates in mm. Transform only at the SVG boundary.
+const scale=2.65, X=x=>275+scale*x, Y=y=>235-scale*y
+const ink='var(--ink)', edge='var(--edge)', amber='var(--slot-edge)', gold='var(--gold)'
+const dark='#273b50', teal='#087765', blue='#245578'
+function rect(x,y,w,h,fill,r=1.5,stroke='none',attrs=''){
+  return '<rect x="'+X(x)+'" y="'+Y(y+h)+'" width="'+w*scale+'" height="'+h*scale+'" rx="'+r*scale+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5" '+attrs+'/>'
+}
+function circle(x,y,r,color,stroke='none'){
+  return '<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r*scale+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="1.5"/>'
+}
+function label(x,y,t,cls='',rot=0){
+  return '<text x="'+X(x)+'" y="'+Y(y)+'" class="'+cls+'" transform="rotate('+rot+' '+X(x)+' '+Y(y)+')">'+t+'</text>'
+}
+function line(points,stroke=edge,width=1.5){
+  return '<polyline fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>'
+}
+function arrow(x,y,x2,y2,stroke=ink){
+  const angle=Math.atan2(y2-y,x2-x), dx=3*Math.cos(angle),dy=3*Math.sin(angle)
+  return line([[x,y],[x2,y2]],stroke,2)+line([[x2-dx-dy*.65,y2-dy+dx*.65],[x2,y2],[x2-dx+dy*.65,y2-dy-dx*.65]],stroke,2)
+}
+const slots=[[-42,23,22,17],[67,-38,17,20],[-44,-66,20,12]]
+const previous=[slots[0],[57,24,14,14],[59,-38,20,21],[-78,21,17,14],[23,-66,21,12]]
+function cutout([x,y,w,h]){
+  return rect(x,y,w,h,'var(--slot)',2,amber)
+}
+function outline(){
+  let s=rect(-90,-77,180,154,'var(--rim)',11,edge)+rect(-87,-74,174,148,'var(--deck)',8)+rect(-87,-74,174,148,'url(#mesh)',8)
+  for(const side of [-1,1]){
+    for(const h of [-1,1]){
+      s+=circle(82*side,70*h,2.25,'var(--paper)',edge)+circle(52.5*side,40*h,2.75,'var(--paper)',edge)
+    }
+    s+=line([[side*90,77],[side*90,86]])+line([[side*90,83],[side*15,83]])
+    s+=line([[-90,side*77],[-99,side*77]])+line([[-96,side*77],[-96,side*17]])
+  }
+  return s+label(0,83.5,'180 mm','dim')+label(-96,0,'154 mm','dim',-90)
+}
+function upper(){
+  let s=rect(-38,-15,120,74,'var(--void)',1,'var(--void-edge)','stroke-dasharray="6 5" fill-opacity=".91"')
+  s+=slots.map(cutout).join('')
+  s+=label(-31,31.5,'供电','slot')+label(75.5,-28,'电池','slot')
+  s+=label(22,37,'预留空间','space')+label(22,23,'120 × 74 × 62 mm','measure')+label(22,9,'Z 326–388 mm','space fine')
+  // Rear wall converter, with its fan pointing towards the front door.
+  s+=rect(-82.5,-19,22,59,blue)+rect(-82.5,-18,3,57,'#5787a1',.5)
+  s+=rect(-67, -5.5,6.5,32,'#17384e',1)+label(-73.5,10.5,'降压板','white',-90)
+  for(const y of [4.5,10.5,16.5])s+=arrow(-59,y,-48,y,'var(--void-edge)')
+  s+=label(-52,-3,'风扇','fine')+label(-71.5,48,'后壁','fine')
+  // Left wall power distribution board and the XT30 insertion envelope.
+  s+=rect(-37,-57.4,16,37.9,'url(#pin-clearance)',1,amber)
+  s+=rect(-37,-69.5,70,12.1,dark)+rect(-37,-69.5,70,1.5,'#648195',.35)
+  s+=rect(-36.5,-63,7,5.6,gold,.5)+rect(-28.5,-63,7,5.6,gold,.5)
+  s+=label(-4,-63.5,'分电板','white')+rect(14,-68.2,19,10.8,gold,1)
+  s+=rect(33,-68.2,25,10.8,'url(#pin-clearance)',1,amber)+arrow(36,-62.8,55,-62.8)
+  s+=label(45,-51,'XT90','fine')+arrow(-29,-49,-29,-25)
+  s+=label(-3,-31,'6 × XT30','fine')+line([[-21,-31],[-18,-31]],amber,2)
+  s+=label(-63,-50,'动力','slot')+line([[-54,-50],[-50,-50],[-45,-60],[-41,-60]],amber)
+  return s
+}
+function lower(){
+  let s=rect(-87,-38,36,76,'var(--ghost)')+rect(-46,-21,90,38,'var(--ghost)',4,edge)
+  s+=label(-3,2,'DD9015-1')+label(-3,-8,'滚动轮电机','fine')
+  s+=rect(50.2,-48,39.8,96,'#a29ab9',2)+rect(51.5,-37,35,74,'#5c547c')
+  s+=label(72,3,'电池','white')+label(72,-8,'抽屉 →','white fine')
+  s+=rect(-57,48,114,7,'#7e99aa')+rect(-42.5,27,85,16,teal)
+  s+=rect(-67.5,44.8,90,1,'#088777',0)+rect(-79.5,33.85,11.6,11.1,'#33846e')
+  s+=rect(-57.15,22.1,6.1,22.7,gold,.7)+rect(45.5,38.25,20,8,'#d88933',.8)
+  s+=label(-11,64,'MAG4 Rev B · 右叉内侧')+label(0,35,'Pi 5 + 主动散热','white')
+  s+=label(-71,26,'凤凰端子','fine')+label(67,54,'USB','fine')
+  s+=rect(-36,-47,70,16,'#185d72')+rect(-36,-46,10,14,'#3ca183',1)
+  s+=rect(27,-43,7,8,'#c6d5dc',.6)+label(0,-39,'CANable','white')
+  s+=label(-49,-39,'CAN','fine')+arrow(36,-39,46,-39)+label(35,-54,'USB','fine')
+  s+=rect(46.5,-11,12,22,'#755396',1.4,'#d6c7ed')+label(52.5,0,'IMU','white fine',-90)
+  s+=line([[52.5,11],[52.5,14],[47,19],[41,19]],'var(--violet)',2)
+  s+=label(22,19,'悬挂预留','fine')
+  return s
+}
+function original(){
+  let s=previous.map(cutout).join('')
+  s+=rect(-83,-38,44,59,blue)+rect(-57,18,11,4,'#a9bfcb',.7)+rect(-57,-39,11,4,'#a9bfcb',.7)
+  s+=circle(-61,-3,13,'#17384e','#64889e')
+  for(let i=0;i<7;i++)s+=circle(-61+8*Math.cos(i*2*Math.PI/7),-3+8*Math.sin(i*2*Math.PI/7),2.6,'#6993a9')
+  s+=circle(-61,-3,4,'#a4c0cd')+label(-61,-26,'降压板','white')
+  s+=rect(-30,44,70,20,'#185d72')+rect(-30,45,9,18,'#3ca183')+rect(35,50,5,8,'#c6d5dc',.5)
+  s+=label(6,54,'CANable','white')+label(-43,54,'CAN','fine')+label(53,54,'USB','fine')
+  s+=rect(-11,6,22,12,'#755396')+label(0,12,'IMU','white fine')
+  s+=rect(-34,-52,70,50,dark,2.5)+rect(9,-42.4,27,21,gold)
+  s+=rect(36,-43,25,23,'url(#pin-clearance)',1,amber)+label(22.5,-31.9,'XT90','dark')
+  for(const x of [-30,-23])for(const y of [-39,-27,-15])s+=rect(x-2.5,y-5,5,10,gold,.7)
+  for(const x of [-31,33])for(const y of [-49,-5])s+=circle(x,y,1.45,'#e9eff1','#d7b975')
+  s+=label(1,-10,'mjpower-ss r2','white fine')+label(-6,-26,'分电板','white')+label(1,-45,'6 × XT30','white fine')
+  return s
+}
+const notes=[
+  '降压板固定在后壁，分电板固定在左壁，底板只留三处过线窗。绿色空间从 Z 326 mm 起，与下方 Pi 供电窗在俯视图上重叠。尺寸仅表示几何预留，尚未验证承载能力。',
+  'CANable 安装在左叉内侧，USB 端朝车头。IMU 预留位悬在电池上方，俯视轮廓局部重叠。电池抽屉沿 +X 向前抽出。',
+  '原试排将降压板、分电板、CANable 和 IMU 都放在上舱底板上，共留五处过线窗。图中比例与新版相同。'
+]
+function show(index){
+  const tabs=document.querySelectorAll('nav button')
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)))
+  const keys=index===1 ?
+    [['主控组合体',teal],['总线转换','#185d72'],['IMU 预留','#755396']] :
+    [['过线窗','var(--slot)',amber],['插头空间','repeating-linear-gradient(130deg,var(--slot) 0 3px,var(--slot-edge) 3px 4px)',amber]]
+  if(index===0)keys.push(['预留空间','var(--void)','var(--void-edge)','space'])
+  document.getElementById('diagram-title').textContent=tabs[index].textContent+'俯视图，车头朝右，右叉在图上方'
+  document.getElementById('drawing').innerHTML=outline()+[upper,lower,original][index]()
+  document.getElementById('key').innerHTML=keys.map(([name,color,stroke,cls])=>'<span class="key '+(cls||'')+'" style="--mark:'+color+';--stroke:'+(stroke||color)+'">'+name+'</span>').join('')
+  document.getElementById('memo').textContent=notes[index]
+}
+show(0)
+</script>
+</body>
+</html>

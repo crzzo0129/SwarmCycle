@@ -1,0 +1,253 @@
+{
+  "inputs": {
+    "placements": "1257b39877baacc418fbc3453c47a65522a8a47ee763f962e57ce3ca1fb9d123",
+    "index": "eafcdb2af9bb37bb23363c24dc874fefbbf52fe28a9249a58674d7a500ff5cdb",
+    "revB": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "mjpower": "d12775696c2333004b0592f7714b927261c3a2b0c69c4165f934c2f868c0c4f6",
+    "step_set": "a72659ade6634e083cdc1d3bc4f96a9695eca3f39d144aa7cc35e8e262090c21"
+  },
+  "ring15_sha256": "1ba294def1f773bbee5130dd3e113843acf9c1ddcf7132fc56f99d4cc88111f3",
+  "threshold_mm3": 1e-05,
+  "new_solids": 112,
+  "modified_hosts": [
+    "MF-022 / 15 mm integral rim",
+    "R02",
+    "L02",
+    "M2B",
+    "M2E:66.0"
+  ],
+  "installed_including_references": 547,
+  "interference_mm3": {
+    "new_pairs": [],
+    "new_vs_surroundings": [],
+    "fork_additions": [],
+    "shelf_space": [],
+    "lid_before_PDB": []
+  },
+  "battery": {
+    "tests_mm3": {
+      "nearby": [],
+      "driver": [],
+      "removal": [],
+      "tray": []
+    },
+    "rear_stops": {
+      "L02": {
+        "gap_mm": 0.25,
+        "overlap_mm3": [
+          0.9360000000000165,
+          0.9360000000000166,
+          0.7280000000000133,
+          0.7280000000000133
+        ]
+      },
+      "R02": {
+        "gap_mm": 0.25,
+        "overlap_mm3": [
+          0.7280000000000146,
+          0.7280000000000146,
+          0.9360000000000182,
+          0.9360000000000182
+        ]
+      }
+    },
+    "cover_residual_mm3": 0.0,
+    "tray_stop_gap_mm": 0.4,
+    "tray_overlap_at_half_mm_mm3": [
+      16.178470219157845,
+      14.213914540795376,
+      16.178470219158854,
+      14.213914540795592
+    ],
+    "pack_gap_mm": 1.45,
+    "web_gap_mm": 0.75,
+    "lead_20mm_extension_gap_mm": 2.6,
+    "front_link_gap_mm": 14.0
+  },
+  "centres_mm": {
+    "slot_to_round": [
+      [
+        -31.5,
+        260.35
+      ],
+      [
+        -31.5,
+        281.35
+      ],
+      [
+        19,
+        260.35
+      ],
+      [
+        19,
+        281.35
+      ]
+    ],
+    "PDB_board_XZ": [
+      [
+        16,
+        235
+      ],
+      [
+        16,
+        279
+      ],
+      [
+        80,
+        235
+      ],
+      [
+        80,
+        279
+      ]
+    ],
+    "PDB_ring_XZ": [
+      [
+        9,
+        244
+      ],
+      [
+        9,
+        269
+      ],
+      [
+        65,
+        228
+      ],
+      [
+        65,
+        286
+      ]
+    ],
+    "fork_XY": [
+      [
+        -52.5,
+        -52
+      ],
+      [
+        -52.5,
+        52
+      ],
+      [
+        52.5,
+        -52
+      ],
+      [
+        52.5,
+        52
+      ]
+    ],
+    "MKS_board_YZ": [
+      [
+        -28.3,
+        174.25
+      ],
+      [
+        -28.3,
+        201.75
+      ],
+      [
+        -28.3,
+        225.75
+      ],
+      [
+        28.3,
+        174.25
+      ],
+      [
+        28.3,
+        201.75
+      ],
+      [
+        28.3,
+        225.75
+      ]
+    ]
+  },
+  "gaps_mm": {
+    "AUX_to_cage": 0.82486,
+    "LB1_to_board": 1.4,
+    "PD_to_motor": 1.25,
+    "PD_screw_to_rear": 0.21932,
+    "MKS_feed_to_socket": 0.078,
+    "PDB_head_to_B": 0.7
+  },
+  "fastener_contacts_mm": {
+    "PDB board M2x4 1 / PDB tapped carrier": 0.0,
+    "PDB carrier M2x5 CSK 1 / PDB tapped carrier": 0.0,
+    "Fork M3x12 1 / Fork M3 threaded bush 1": 0.0,
+    "Fork M3 threaded bush 1 / L02": 0.0,
+    "PDB board M2x4 2 / PDB tapped carrier": 0.0,
+    "PDB carrier M2x5 CSK 2 / PDB tapped carrier": 0.0,
+    "Fork M3x12 2 / Fork M3 threaded bush 2": 0.0,
+    "Fork M3 threaded bush 2 / R02": 0.0,
+    "PDB board M2x4 3 / PDB tapped carrier": 0.0,
+    "PDB carrier M2x5 CSK 3 / PDB tapped carrier": 0.0,
+    "Fork M3x12 3 / Fork M3 threaded bush 3": 0.0,
+    "Fork M3 threaded bush 3 / L02": 0.0,
+    "PDB board M2x4 4 / PDB tapped carrier": 0.0,
+    "PDB carrier M2x5 CSK 4 / PDB tapped carrier": 0.0,
+    "Fork M3x12 4 / Fork M3 threaded bush 4": 0.0,
+    "Fork M3 threaded bush 4 / R02": 0.0,
+    "Dock M4 threaded bush 01 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 01 / M4-FL:16.0": 0.0,
+    "Dock M4 threaded bush 02 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 02 / M4-FL:14.0": 0.0,
+    "Dock M4 threaded bush 03 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 03 / M4-FL:17.0": 0.0,
+    "Dock M4 threaded bush 04 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 04 / M4-FL:15.0": 0.0,
+    "Dock M4 threaded bush 05 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 05 / M4-FL:126.0": 0.0,
+    "Dock M4 threaded bush 06 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 06 / M4-FL:128.0": 0.0,
+    "Dock M4 threaded bush 07 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 07 / M4-FL:127.0": 0.0,
+    "Dock M4 threaded bush 08 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 08 / M4-FL:129.0": 0.0,
+    "Dock M4 threaded bush 09 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 09 / M4-FL:111.0": 0.0,
+    "Dock M4 threaded bush 10 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 10 / M4-FL:114.0": 0.0,
+    "Dock M4 threaded bush 11 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 11 / M4-FL:108.0": 0.0,
+    "Dock M4 threaded bush 12 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 12 / M4-FL:117.0": 0.0,
+    "Dock M4 threaded bush 13 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 13 / M4-FL:100.0": 0.0,
+    "Dock M4 threaded bush 14 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 14 / M4-FL:97.0": 0.0,
+    "Dock M4 threaded bush 15 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 15 / M4-FL:103.0": 0.0,
+    "Dock M4 threaded bush 16 / MF-022 / 15 mm integral rim": 0.0,
+    "Dock M4 threaded bush 16 / M4-FL:94.0": 0.0,
+    "Aux M3x8 -52.5 / Aux M3 threaded bush -52.5": 0.0,
+    "Aux M3 threaded bush -52.5 / MF-022 / 15 mm integral rim": 0.0,
+    "Aux M3x8 52.5 / Aux M3 threaded bush 52.5": 0.0,
+    "Aux M3 threaded bush 52.5 / MF-022 / 15 mm integral rim": 0.0,
+    "Battery gate M3x8 -57 225 / Battery tapped strip -57": 0.0,
+    "Battery gate M3x8 -57 262 / Battery tapped strip -57": 0.0,
+    "Battery keeper M3x5 -57 / Battery tapped strip -57": 0.0,
+    "Battery gate M3x8 +57 225 / Battery tapped strip +57": 0.0,
+    "Battery gate M3x8 +57 262 / Battery tapped strip +57": 0.0,
+    "Battery keeper M3x5 +57 / Battery tapped strip +57": 0.0,
+    "CAN M2.5x12 bottom -12.5 / CAN cradle bottom": 0.0,
+    "CAN M2.5x12 bottom 19 / CAN cradle bottom": 0.0,
+    "CAN M2.5x12 top -12.5 / CAN cradle top": 0.0,
+    "CAN M2.5x12 top 19 / CAN cradle top": 0.0,
+    "PD M2x5 lower -45 / PD lower cradle": 0.0,
+    "PD M2x5 lower -7 / PD lower cradle": 0.0,
+    "PD M2x5 upper -45 / PD upper keeper": 0.0,
+    "PD M2x5 upper -9 / PD upper keeper": 0.0,
+    "IMU M2.5x10 -14.5 / IMU pocket": 0.0,
+    "IMU M2.5x10 14.5 / IMU pocket": 0.0,
+    "Drive PCB 1 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "Drive PCB 2 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "Drive PCB 3 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "Drive PCB 4 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "Drive PCB 5 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "Drive PCB 6 M3x5 envelope / Drive M2D keyed adapter": 0.0,
+    "M2B / Drive M2D keyed adapter": 0.0,
+    "M2B / M2A": 0.0
+  }
+}

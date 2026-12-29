@@ -1,0 +1,102 @@
+{
+  "inputs": {
+    "placements": "1257b39877baacc418fbc3453c47a65522a8a47ee763f962e57ce3ca1fb9d123",
+    "index": "eafcdb2af9bb37bb23363c24dc874fefbbf52fe28a9249a58674d7a500ff5cdb",
+    "revB": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "mjpower": "d12775696c2333004b0592f7714b927261c3a2b0c69c4165f934c2f868c0c4f6",
+    "step_set": "a72659ade6634e083cdc1d3bc4f96a9695eca3f39d144aa7cc35e8e262090c21"
+  },
+  "base_mm": [
+    -90.0,
+    -77.0,
+    308.0,
+    90.0,
+    77.0,
+    312.0
+  ],
+  "deck_mm": [
+    -90.0,
+    -77.0,
+    323.0,
+    90.0,
+    77.0,
+    327.0
+  ],
+  "frame_mm": [
+    -90.0,
+    -77.0,
+    215.0,
+    90.0,
+    77.0,
+    323.0
+  ],
+  "threshold_mm3": 1e-05,
+  "modelled_neighbours": 415,
+  "mounting_centres_mm": [
+    [
+      -82.0,
+      -70.0
+    ],
+    [
+      -82.0,
+      70.0
+    ],
+    [
+      82.0,
+      -70.0
+    ],
+    [
+      82.0,
+      70.0
+    ]
+  ],
+  "full_face_intersection_mm3": [
+    [
+      "full extrusion",
+      "Pi power",
+      112.05614
+    ]
+  ],
+  "added_volume_mm3": 31686.67981888889,
+  "full_extrusion_volume_mm3": 136775.41607725772,
+  "wall_thickness_mm": 3,
+  "boss_OD_mm": 10.5,
+  "through_hole_D_mm": 4.4,
+  "through_hole_intrusion_mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "seat_mm2": 2109.649303798043,
+  "gaps_mm": {
+    "Pi_cable_to_plate": 4.75,
+    "Pi_elbow_to_plate": 4.4,
+    "Pi_cable_to_frame": 3.25,
+    "Pi_cable_to_new_wall": 23.25
+  },
+  "interference_mm3": {
+    "new_pairs": [],
+    "fit_new_parts": [],
+    "drawer_135": [],
+    "fasteners_and_lid": []
+  },
+  "head_approach_if_boards_installed_mm3": [
+    [
+      "82.0,-70.0",
+      "mjpower-ss r2",
+      190.042568
+    ],
+    [
+      "82.0,-70.0",
+      "PDB support 80",
+      116.790647
+    ]
+  ],
+  "head_approach_before_PDB_mm3": [],
+  "MF022_roundtrip": {
+    "volume_change_mm3": -8.149072527885437e-10,
+    "one_valid_solid": true,
+    "sha256": "248560951524de92d410cdf934fff1f13c30c0d8b178676550b19a4ad08935ca"
+  }
+}

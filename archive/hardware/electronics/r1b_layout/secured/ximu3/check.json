@@ -1,0 +1,156 @@
+{
+  "changes_vs_vehicle_mm3": [],
+  "old_position_conflicts_mm3": [
+    [
+      "under front beam",
+      "J2.1.cabin",
+      74.642661
+    ],
+    [
+      "under front beam",
+      "J2.2.cabin",
+      65.415052
+    ],
+    [
+      "under front beam",
+      "R01",
+      1642.460649
+    ],
+    [
+      "under front beam",
+      "Buck feed",
+      594.692163
+    ],
+    [
+      "under front beam",
+      "CANable USB",
+      0.207019
+    ]
+  ],
+  "battery_135mm_sweep_mm3": [],
+  "usb_c_12mm_sweep_mm3": [],
+  "battery_sweep_to_usb_a_mm": 0.6,
+  "m2_to_case_mm": 0.45,
+  "m2_head_to_lid_mm": 1.8,
+  "insert_wall_mm": 0.8,
+  "case_to_original_parts_rounded_size_mm": {
+    "MF-047": 1.0,
+    "Edge rail upper": 2.5807,
+    "Pi edge ports": 3.4,
+    "MF-022 / 15 mm integral rim": 4.5,
+    "Pi 5 PCB": 5.0,
+    "P4 / nut M2.5": 6.0,
+    "USB and RJ45": 7.0,
+    "P4 / bolt M2.5x30": 7.25,
+    "B0 / MAG4 B / FR4 1.00 mm / 2L": 8.44038,
+    "R01": 9.05,
+    "R02": 9.75
+  },
+  "original_parts_near_new_mm": {
+    "XI-01 bridge": {
+      "Aux M3x8 -52.5": 0.0,
+      "Aux M3x8 52.5": 0.0,
+      "Aux M3 threaded bush -52.5": 0.0,
+      "Aux M3 threaded bush 52.5": 0.0,
+      "L02": 0.0,
+      "MF-022 / 15 mm integral rim": 0.0,
+      "MKS feed": 1.75,
+      "J6 feed": 1.9,
+      "Edge rail upper": 2.1,
+      "Buck feed": 2.2,
+      "Pi USB-C": 2.5,
+      "R02": 3.0,
+      "Fork M3x12 2": 3.25,
+      "Fork M3x12 4": 3.25,
+      "Pi edge ports": 3.4,
+      "Fork M3x12 1": 3.75,
+      "Fork M3x12 3": 3.75,
+      "Pi 5 PCB": 5.0,
+      "B0 / MAG4 B / FR4 1.00 mm / 2L": 5.0,
+      "Pi power": 5.95061
+    },
+    "x-IMU3 housing GAUGE": {
+      "MF-047": 1.5,
+      "Pi edge ports": 3.4,
+      "Edge rail upper": 3.93975,
+      "MF-022 / 15 mm integral rim": 4.5,
+      "Pi 5 PCB": 5.0
+    },
+    "USB-C head GAUGE": {
+      "MF-022 / 15 mm integral rim": 1.4
+    },
+    "USB lead GAUGE": {
+      "Pi USB-A outer": 3.4,
+      "MF-022 / 15 mm integral rim": 4.15,
+      "CANable USB": 5.87377
+    },
+    "USB-A target GAUGE": {
+      "USB and RJ45": 0.0,
+      "Pi USB-A outer": 1.0,
+      "M7 / thin slide trial": 1.0,
+      "CANable USB": 2.0,
+      "Pi 5 PCB": 3.03356,
+      "MF-022 / 15 mm integral rim": 3.55985,
+      "38 x 77.4 x 38.5 mm": 3.9,
+      "J2.2.cabin": 5.25028,
+      "J2.1.cabin": 5.7953
+    }
+  },
+  "tool_obstructions_mm3": [],
+  "lift_obstructions_mm3": [],
+  "source_sha256": "0d25707e36c96efb984b99e858dc01727eafb0df76a7e6328d92a9aa4ef61750",
+  "source_objects": 351,
+  "removed": [
+    "Aux tie shelf",
+    "IMU M2.5x10 -14.5",
+    "IMU M2.5x10 14.5",
+    "IMU insert M2.5 -14.5",
+    "IMU insert M2.5 14.5",
+    "IMU isolating pad",
+    "IMU pocket",
+    "IMU reserve"
+  ],
+  "added": 19,
+  "print_mesh": {
+    "XI-01": {
+      "size_mm": [
+        113.0,
+        101.0,
+        8.75
+      ],
+      "volume_mm3": 17818.5385,
+      "triangles": 6612,
+      "each_edge_twice": true
+    },
+    "XI-02": {
+      "size_mm": [
+        21.6,
+        8.75,
+        2.2
+      ],
+      "volume_mm3": 394.0064,
+      "triangles": 636,
+      "each_edge_twice": true
+    }
+  },
+  "exports": [
+    {
+      "file": "XI-01.step",
+      "parts": 1,
+      "max_extent_error_mm": 0.0,
+      "max_volume_error_mm3": 0.0
+    },
+    {
+      "file": "XI-02.step",
+      "parts": 1,
+      "max_extent_error_mm": 0.0,
+      "max_volume_error_mm3": 0.0
+    },
+    {
+      "file": "R1B-xIMU3.step",
+      "parts": 362,
+      "max_extent_error_mm": 1e-07,
+      "max_volume_error_mm3": 0.0
+    }
+  ]
+}

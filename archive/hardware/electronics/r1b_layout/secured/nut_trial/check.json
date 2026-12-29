@@ -1,0 +1,78 @@
+{
+  "axes": [
+    {
+      "xz_mm": [
+        -39,
+        250.5
+      ],
+      "radial_pi_hole_mm": 0.1,
+      "radial_MAG4_hole_mm": 0.1,
+      "tip_to_R01_mm": 1.2,
+      "head_to_frame_mm": 18.8,
+      "nut_to_cooler_mm": 0.5,
+      "turning_nut_to_cooler_mm": 0.11325,
+      "contacts_checked": 16
+    },
+    {
+      "xz_mm": [
+        19,
+        250.5
+      ],
+      "radial_pi_hole_mm": 0.1,
+      "radial_MAG4_hole_mm": 0.1,
+      "tip_to_R01_mm": 4.50439,
+      "head_to_frame_mm": 18.8,
+      "nut_to_cooler_mm": 0.5,
+      "turning_nut_to_cooler_mm": 0.11325,
+      "contacts_checked": 16
+    },
+    {
+      "xz_mm": [
+        -39,
+        299.5
+      ],
+      "radial_pi_hole_mm": 0.1,
+      "radial_MAG4_hole_mm": 0.1,
+      "tip_to_R01_mm": 1.2,
+      "head_to_frame_mm": 8.05776,
+      "nut_to_cooler_mm": 1.0,
+      "turning_nut_to_cooler_mm": 0.61325,
+      "contacts_checked": 16
+    },
+    {
+      "xz_mm": [
+        19,
+        299.5
+      ],
+      "radial_pi_hole_mm": 0.1,
+      "radial_MAG4_hole_mm": 0.1,
+      "tip_to_R01_mm": 1.2,
+      "head_to_frame_mm": 0.35,
+      "nut_to_cooler_mm": 1.0,
+      "turning_nut_to_cooler_mm": 0.61325,
+      "contacts_checked": 16
+    }
+  ],
+  "retained_entries": 328,
+  "replacement_entries": 45,
+  "collision_threshold_mm3": 1e-05,
+  "clashes": [],
+  "spacing_mm": {
+    "PCB_gap": 16,
+    "MAG4_to_fork": 3.2,
+    "between_inner_nuts": 11.2
+  },
+  "hardware_per_axis": {
+    "full_thread_M2_5x30": 1,
+    "hex_nut_AF5_H2": 4,
+    "washer_OD5_ID2_7_T0_4": 6
+  },
+  "scope": "Static nominal CAD geometry. Nut rotation near the cooler is checked, not wrench access, board electronics, preload, tolerances, or wire motion.",
+  "source_sha256": "9791b9f373ffa6684054f2dc519827c0855f0551dbda450604026ec88e3a5a38",
+  "roundtrip": {
+    "file": "R02-nuts-trial.step",
+    "parts": 112,
+    "max_extent_error_mm": 0.0,
+    "max_volume_error_mm3": 0.0
+  }
+}

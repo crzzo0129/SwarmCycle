@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1B 电池试排 · 正视与抽拉间隙</title><style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 var(--font-sans,"Microsoft YaHei",system-ui,sans-serif);color:var(--foreground,#203747)}
+main{max-width:850px;margin:auto;--line:var(--border,#cad8df);--sub:var(--muted-foreground,#5c7080);--blue:var(--chart-2,#107f84);--alert:var(--chart-4,#aa571c)}
+.row{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:center}
+svg{display:block;width:100%;font-size:13.5px;overflow:visible}
+.txt{fill:currentColor}.sub{fill:var(--sub)}.ext{fill:none;stroke:var(--sub);stroke-width:1}
+.dim{font-weight:650;font-size:15px;fill:currentColor}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:3px 0 6px;font-weight:650;font-size:15px}
+header span,.mini{color:var(--sub);font-size:12px;font-weight:400}
+p{margin:7px 0}strong{font-weight:650}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:12px 0;gap:8px}
+.summary div{padding-left:12px;border-left:2px solid var(--line);line-height:1.45}
+.summary div:first-child{border-color:var(--blue)}
+.summary b{display:block;font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.summary span{font-size:12px;color:var(--sub)}
+.rail{display:grid;grid-template-columns:58px 1fr 38px;align-items:center;gap:8px;margin:10px 0;font-size:13px}
+.rail b{font-variant-numeric:tabular-nums;font-size:14px}.rail i{display:block;height:10px;background:var(--line);border-radius:2px}.rail em{display:block;height:10px;border-radius:2px;background:var(--blue)}
+@media(max-width:575px){.row{grid-template-columns:1fr;gap:0}.summary b{font-size:18px}.summary div{padding-left:6px}.rail{margin:6px 0}.summary{margin-top:10px}svg{max-width:420px;margin:auto}}
+</style></head><body><main>
+<header>正视图 · 从车头看向车尾<span>R1B　/　单位 mm</span></header>
+<div class="row">
+<svg viewBox="0 0 400 242" role="img" aria-label="电池长边横放，向右移四毫米，左端主线和平衡线朝车头转弯">
+<path class="ext" d="M89 49V18m248 31V18M89 28H337M85 32l8-8m240 8 8-8"/>
+<text class="dim" x="213" y="21" text-anchor="middle">77.4</text>
+<path d="M61 184h278v11H61zM48 186h13v9H48zM339 186h13v9h-13z" fill="#548391"/>
+<path d="M89 181h248v3H89z" fill="#8fadb9"/>
+<rect x="89" y="58" width="248" height="123" rx="3" fill="#d6e7ed" stroke="#6991a3"/>
+<path d="M81 173h6v11h-6zM338 173h3v11h-3z" fill="#558792"/>
+<path d="M110 54h39v139h-39zM251 54h39v139h-39z" fill="#175965"/>
+<path d="M115 58v131m28-131v131m114-131v131m28-131v131" stroke="#7fbbc1" stroke-dasharray="3 4" fill="none"/>
+<path d="M200 37V214" stroke="#70939d" stroke-dasharray="5 4"/>
+<path d="M213 58V181" stroke="#487487" stroke-dasharray="2 3"/>
+<rect x="154" y="94" width="92" height="47" rx="5" fill="#eaf4f7"/>
+<g text-anchor="middle" fill="#174453"><text x="200" y="113" font-size="14" font-weight="600">电池本体</text><text x="200" y="132" font-size="13">向右偏 4</text></g>
+<path class="ext" d="M346 58h27m-27 123h27m-10-123v123m-4-119 8-8m-8 131 8-8"/>
+<text class="dim" x="384" y="119" text-anchor="middle" transform="rotate(-90 384 119)">38.5</text>
+<g fill="#9059b1" stroke="#9059b1"><path d="M78 68v36" stroke-width="4" stroke-dasharray="4 2"/><path d="M78 68h11M78 74h11M78 80h11M78 86h11M78 92h11M78 98h11M78 104h11" stroke-width="3"/></g>
+<path d="M89 114H68" stroke="#263d50" stroke-width="13"/><circle cx="68" cy="114" r="6.6" fill="#263d50" stroke="#647686"/>
+<path d="M89 136H68" stroke="#d66333" stroke-width="13"/><circle cx="68" cy="136" r="6.6" fill="#d66333"/>
+<path class="ext" d="M57 82h14m-20 44h9m67 75v9h143v-9"/>
+<g class="txt"><text x="5" y="86">平衡线</text><text x="12" y="131">主线</text><text text-anchor="middle" x="200" y="230">两道 12 宽绑带</text></g>
+</svg>
+<section>
+<strong>原抽屉的前后净深不够</strong>
+<div class="rail"><span>净深</span><i style="width:89.5%"></i><b>35.8</b></div>
+<div class="rail"><span>横放</span><i style="width:95%"><em></em></i><b>38.0</b></div>
+<div class="rail"><span>翻转</span><i style="width:96.25%"><em></em></i><b>38.5</b></div>
+<p>选用 38 mm 朝前后，撤去原前挡板，改用底部开槽的薄托盘。绑带前缘与顶板前缘齐平。</p>
+<p class="mini">图中线根为试排位置。主线和平衡线均在电池左端向前转出。</p>
+</section></div>
+<div class="summary">
+<div><b>135 mm</b><span>模拟抽出行程</span></div>
+<div><b>0.40 mm</b><span>托盘到环框</span></div>
+<div><b>0.72 mm</b><span>主线扫掠区到固定电池线</span></div>
+</div>
+<p class="mini">沿 +X 抽出，按左右和上下各 ±0.25 mm 复核。未建模插头、护套、检修余线和锁止件。线根半径只用于几何试排。</p>
+</main></body></html>

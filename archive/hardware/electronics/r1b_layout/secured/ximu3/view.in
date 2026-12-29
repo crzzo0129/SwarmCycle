@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1B｜x-IMU3 安装与拆卸</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:#1a3444;background:#f3f6f8}
+main{width:min(1140px,94%);margin:24px auto}header,nav,.tools,.key{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header{justify-content:space-between;margin-bottom:16px}h1{font-size:24px;letter-spacing:-.5px;margin:0}small{color:#546b79}
+a{color:#006f75;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit;cursor:pointer;accent-color:#007571}
+button{background:white;border:1px solid #c9d6dd;border-radius:7px;color:inherit;padding:6px 13px}button[aria-pressed="true"]{background:#154e5d;color:white;border-color:#154e5d}
+button:hover{border-color:#098880}section{border:1px solid #d4dfe6;border-radius:13px;background:white;overflow:hidden}
+nav,.tools{padding:14px 18px}.tools{border-top:1px solid #dce4ea}.tools label{display:inline-flex;align-items:center;gap:6px}
+#stage{position:relative;height:clamp(350px,47vw,570px);background:radial-gradient(ellipse,#fff,#edf2f6);touch-action:none;overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+.key{margin:14px 0;gap:18px}.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px}
+aside{color:#436174;max-width:930px}p{margin:.45em 0}#angle{margin-left:auto}
+#hint{position:absolute;left:12px;top:10px;font-size:13px;color:#445e71;pointer-events:none;background:#fffD;padding:4px 8px;border-radius:6px}
+@media(max-width:550px){main{margin:10px auto}h1{font-size:20px}nav,.tools{padding:10px;gap:6px}button{padding:5px 9px}#angle{margin-left:0}.key{font-size:13px;gap:8px}}
+</style>
+<main>
+<header><div><small>SWARMCYCLE　/　R1B 直装版　·　几何试配</small><h1>x-IMU3 带壳版安装位置</h1></div>
+<div><a href="README.md">装配说明</a>　<a href="R1B-xIMU3.step" download>下载总成 STEP</a></div></header>
+<section>
+<nav><button data-mode="0">车内位置</button><button data-mode="1">俯视定位</button><button data-mode="2">支架分解</button><button data-mode="3">USB 走线</button><button data-mode="4">顶板间隙</button><button id="angle">复位</button></nav>
+<div id="stage"><div id="hint">拖动旋转 · 滚轮缩放</div></div>
+<div class="tools"><label>分解 <input id="spread" type="range" min="0" max="100" value="0"><output id="pct">0%</output></label>
+<label><input id="frame" type="checkbox" checked>车架与主控</label><label><input id="lid" type="checkbox">顶板</label>
+<label><input id="wire" type="checkbox" checked>USB</label><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button></div>
+</section>
+<div class="key"><span style="--c:#ed942d">x-IMU3 外壳量规</span><span style="--c:#12938e">一体桥架</span><span style="--c:#234e79">压条 × 2</span><span style="--c:#e85436">USB 量规</span></div>
+<aside><p id="caption"></p><p>机体坐标以毫米计，+X 向车头，+Y 向树莓派一侧，+Z 向顶板。图中省略部分外围件与原车线束，完整检查见 <a href="check.json">几何记录</a>。分解图仅表示零件层次。</p>
+<a href="XI-01.stl" download>XI-01 桥架 × 1</a>　<a href="XI-02.stl" download>XI-02 压条 × 2</a></aside>
+</main>
+<script>@@LIB@@</script>
+<script id="model" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage'),T=window.THREE,parts=[];
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,3600);
+@@SOFTWARE@@
+const renderer=softwareRenderer(),canvas=renderer.domElement;stage.prepend(canvas);
+const states=[
+ [-57,58,0,1,0,1,0,0,307,260,226,'桥架落在两根横梁上，四颗 M3 利用原有孔位。壳体带 XYZ 标记的一面朝下，USB-C 朝车头。'],
+ [-90,90,0,1,0,1,0,0,308,205,166,'俯视图中右方为车头，上方为树莓派侧。壳体中心 X 17、Y 13，惯性芯片封装中心估计在 X 0、Y 0 附近。'],
+ [-57,28,100,0,0,0,4,0,341,162,153,'先拔线，拆四颗 M2×10 和两条压条，再向上取出传感器。螺钉穿过长槽，保留外壳自带的四颗螺钉。'],
+ [-25,32,0,0,0,1,20,5,304,177,132,'红色为假设的线头和路径。USB-C 直出车头，在环框内转向树莓派中排靠板的接口，使用薄型上出线弯头。'],
+ [-90,0,0,1,1,1,12,0,316,168,43,'沿 −Y 侧看向机体。浅灰色为顶板，壳体按图高 13.5 时上方余 1.5，按 14 高包络余 1.0。']
+];
+for(const d of JSON.parse($('model').textContent)){
+ const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(d.v,3));geom.setIndex(d.i);
+ const o=new T.Mesh(geom,new T.MeshBasicMaterial({color:d.c}));o.userData=d;parts.push(o);scene.add(o);
+}
+let mode=0,az,el,zoom=1,drag;
+function draw(){
+ const s=states[mode],p=Number($('spread').value)/100;
+ $('pct').value=Math.round(100*p)+'%';
+ const ratio=stage.clientWidth/stage.clientHeight;
+ const h=Math.max(s[10],s[9]/ratio,153*p)/2/zoom,eye=new T.Vector3(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el));
+ const centre=new T.Vector3(s[6],s[7],s[8]+(mode===2?30*(p-1):30*p));
+ cam.position.copy(eye).multiplyScalar(1300).add(centre);
+ cam.up.crossVectors(eye,new T.Vector3(-Math.sin(az),Math.cos(az),0));cam.lookAt(centre);
+ Object.assign(cam,{left:-h*ratio,right:h*ratio,top:h,bottom:-h});cam.updateProjectionMatrix();
+ for(const o of parts){
+  const g=o.userData.g;
+  o.visible=g==='vehicle'?$('frame').checked:g==='lid'?$('lid').checked:g==='usb'?$('wire').checked:true;
+  o.material.opacity=(g==='vehicle'&&mode===4)?.14:g==='lid'&&mode!==4?.32:1;
+  o.material.transparent=o.material.opacity<1;
+  o.position.z=({case:28,keeper:48,cap:65,usb:28,lid:86}[g]||0)*p;
+ }
+ renderer.render(scene,cam);
+}
+function select(i){
+ mode=i;const s=states[i];az=s[0]*Math.PI/180;el=s[1]*Math.PI/180;zoom=1;
+ $('spread').value=s[2];['frame','lid','wire'].forEach((k,j)=>$(k).checked=!!s[j+3]);
+ $('caption').textContent=s[11];document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode));
+ draw();
+}
+function resize(){renderer.setSize(Math.round(stage.clientWidth*1.45),Math.round(stage.clientHeight*1.45));draw()}
+for(const k of ['frame','lid','wire','spread'])$(k).oninput=draw;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(Number(b.dataset.mode)));
+$('angle').onclick=()=>select(mode);
+function scale(x){zoom=Math.max(.3,Math.min(6,zoom*x));draw()}
+$('plus').onclick=()=>scale(1.2);$('minus').onclick=()=>scale(1/1.2);
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+canvas.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.009;el=Math.max(-1.57,Math.min(1.57,el+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];draw()};
+canvas.onlostpointercapture=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.001))};
+renderer.setSize(10,10);select(0);resize();window.onresize=resize;
+</script></html>

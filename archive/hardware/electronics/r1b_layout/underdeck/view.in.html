@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1B 顶板下方试排 · SwarmCycle</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163346;--muted:#536d7a;--line:#d0dfe4;--accent:#086961;--paper:#fff}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1340px;margin:auto;padding:clamp(12px,3vw,40px)}
+header,nav,.tools,.layers,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.tools{justify-content:space-between}
+header{margin-bottom:20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,32px);font-weight:650;line-height:1.3;letter-spacing:.01em}
+h2{font-size:17px;font-weight:650}
+.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:700;color:var(--accent);margin:0 0 4px}
+a{color:var(--accent);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+button,input{font:inherit;color:inherit;accent-color:var(--accent);cursor:pointer}
+button{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 13px;white-space:nowrap}
+button:hover{background:#ebf4f4}
+button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:white}
+:focus-visible{outline:3px solid #1a86bc;outline-offset:2px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tools{padding:13px 16px;border-bottom:1px solid var(--line)}
+nav{gap:6px}
+.layers{gap:16px;font-size:13px}
+label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input{margin:0;width:16px;height:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 244px}
+#stage{position:relative;height:clamp(430px,47vw,680px);overflow:hidden;background:radial-gradient(ellipse,#fff,#e6eef1);isolation:isolate}
+#stage>canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#stage>canvas:active{cursor:grabbing}
+#stage>canvas:focus-visible{outline-offset:-3px}
+.zoom{display:flex;gap:5px;position:absolute;top:14px;right:14px}
+.zoom button{height:35px;min-width:35px;padding:0 9px;background:#ffffffed;font-size:13px}
+.zoom button:hover{background:#d9e9eb}
+.zoom button:not(:last-child){font-size:19px}
+#axes{position:absolute;bottom:6px;left:6px;width:112px;height:112px;pointer-events:none}
+#axes text{font:600 11px "Segoe UI","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#f6fafb;stroke-width:3;stroke-linejoin:round}
+#picked{position:absolute;bottom:13px;right:14px;max-width:calc(100% - 130px);background:#ffffffed;padding:5px 10px;border-radius:6px;font-size:12px;overflow-wrap:anywhere;pointer-events:none}
+#error{position:absolute;inset:20% 10%;text-align:center;padding:20px}
+aside{display:flex;flex-direction:column;gap:13px;padding:20px;border-left:1px solid var(--line)}
+aside p,footer,.help{color:var(--muted);font-size:13px}
+#legend{display:grid;gap:4px}
+#legend button{display:flex;align-items:center;gap:10px;text-align:left;border-color:transparent;padding:6px 7px;white-space:normal;font-size:13px}
+#legend button[aria-pressed=true]{background:#e5f3f1;color:var(--accent);border-color:#b2d9d4}
+#legend i{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px #0002}
+.help{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+footer{padding:14px 1px;gap:8px 22px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ .layout{grid-template-columns:1fr}
+ #stage{height:clamp(335px,68vw,520px)}
+ aside{border-left:0;border-top:1px solid var(--line);padding:14px;gap:8px}
+ #legend{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px}
+ .tools{padding:10px 12px;gap:10px}
+ header{margin-bottom:12px}
+ .help{padding-top:9px}
+}
+@media(max-width:520px){
+ .tools nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr) 1.45fr;gap:4px}
+ header nav{flex-wrap:nowrap;font-size:13px}
+ header a{white-space:nowrap}
+ nav button{font-size:13px;padding:7px 2px}
+ .tools{padding:10px}
+ .layers{gap:9px;font-size:12px;flex-wrap:wrap}
+ #axes{width:84px;height:84px;bottom:1px;left:1px}
+ #picked{max-width:calc(100% - 100px)}
+ .zoom{top:9px;right:9px}
+ #legend button{padding:4px 2px;gap:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><p class="eyebrow">SWARMCYCLE　/　R1B</p><h1>顶板下方试排</h1></div>
+ <nav><a href="plan.html">位置与孔位 ↗</a><a href="R1B-underdeck.step" download>下载 STEP ↓</a><a href="README.md">试装说明 ↗</a></nav>
+</header>
+<section class="panel" aria-label="电子舱三维试装">
+ <div class="tools">
+  <nav aria-label="查看方式">
+   <button data-mode="upper" aria-pressed="true">左后</button>
+   <button data-mode="whole">右后</button>
+   <button data-mode="lower">走线</button>
+   <button data-mode="top">净空</button>
+   <button data-mode="split">俯视</button>
+  </nav>
+  <div class="layers">
+   <label><input id="wire" type="checkbox">磁铁线束</label>
+   <label><input id="frame" type="checkbox">框架</label>
+   <label><input id="gauge" type="checkbox">插头与走线</label>
+   <label><input id="space" type="checkbox">可用空间</label>
+  </div>
+ </div>
+ <div class="layout">
+  <div id="stage">
+   <div class="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button></div>
+   <svg id="axes" viewBox="0 0 112 112" aria-label="车体坐标轴"></svg>
+   <output id="picked" hidden></output>
+   <p id="error" hidden>三维视图需要 WebGL。请使用支持硬件加速的浏览器打开，也可下载 STEP 查看装配。</p>
+   <noscript>请启用 JavaScript 查看三维装配。</noscript>
+  </div>
+  <aside>
+   <h2 id="caption">左后侧 · 分电板</h2>
+   <p id="note"></p>
+   <div id="legend" aria-label="选择分组以突出显示"></div>
+   <div class="help">拖动旋转，滚轮或双指缩放。点选零件查看名称，点图例突出整组，再点一次取消。</div>
+  </aside>
+ </div>
+</section>
+<footer>
+ <span>断电试装 · 单位 mm · +X 向前，+Y 向右，+Z 向上</span>
+ <span>量规仅示意局部空间。24 V 版降压模块的输入上限待核，暂勿直连 6S。</span>
+</footer>
+</main>
+<!--LIB-->
+<script>
+const data=/*MODEL*/;
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id), stage=$('stage');
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}
+ catch(e){$('error').hidden=false;return}
+ const T=THREE, scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,1,3000);
+ renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const canvas=renderer.domElement;
+ canvas.tabIndex=0;canvas.setAttribute('aria-label','电子舱模型。用方向键旋转，加减键缩放，数字 0 复位');
+ stage.prepend(canvas);
+ scene.add(new T.HemisphereLight(0xffffff,0xd4e1ea,1.34));
+ const key=new T.DirectionalLight(0xfffcf1,1.32), fill=new T.DirectionalLight(0xcfeaff,.66);
+ key.position.set(2,-4,6);fill.position.set(-2,3,1);scene.add(key,fill);
+ // Preserve the handedness of the source STEP, including the connector layout.
+ const model=new T.Group();scene.add(model);
+ const upper=['tray','space'], parts=[], center=new T.Vector3(0,0,300);
+ const groupNames={pdb:'mjpower-ss r2 分电板',pd:'树莓派降压模块',can:'CANable 预留区',imu:'IMU 预留区',
+  pi:'Pi 5 + MAG4 Rev B',tray:'顶板与护盖',space:'164 × 116 × 66 mm 净空',pack:'原电池与抽屉',wire:'四路磁铁线束',gauge:'插头和风扇预留',lead:'电源与 USB 走线',frame:'环框及叉架',arm:'左右磁座支臂',drive:'飞轮与法兰'};
+ const modes={
+  upper:['左后侧 · 分电板','XT90 朝前，六个 XT30 朝车体外侧。含插头预留向左外伸 57 mm。橙红色电池线从环框下方绕入，经过分隔筋上的 Ø14 试孔。',-2.04,.35,false,true,true],
+  whole:['右后侧 · 降压板','风扇朝右侧，板体超出顶板边缘 27 mm。蓝绿色线为 Pi 供电路径，紫色线从分电板通向降压板输入端。',2.03,.35,false,true,true],
+  lower:['线束与插头空间','隐藏顶板，观察 XT90 线从下方绕入。线径、弯曲半径和插头尺寸按试排预留。电池端只示意到接线区。',-.84,.21,true,false,true],
+  top:['上舱可用空间','绿色块底面比顶板高 12 mm，避开高 9 mm 的线罩。移去前门可向 +X 抽出。此视图省略上壳与前门。',-1.0,.42,false,false,false],
+  split:['顶板以下 · 俯视','车头朝右。两板在环框外侧，位于左右磁座支臂的后方。CANable 与 IMU 保持在原紧凑版位置。',-Math.PI/2,Math.PI/2,false,true,false]
+ };
+ for(const d of data){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(d.v,3));geo.setIndex(d.i);
+  geo.computeVertexNormals();geo.computeBoundingBox();
+  const translucent=['frame','gauge','space','arm','drive'].includes(d.g);
+  const mat=new T.MeshStandardMaterial({color:d.c,roughness:.78,metalness:.04,flatShading:true,
+   side:T.DoubleSide,transparent:translucent,depthWrite:!translucent,opacity:({frame:.20,gauge:.31,space:.25,arm:.65,drive:.4})[d.g]??1});
+  const obj=new T.Mesh(geo,mat);
+  obj.userData={group:d.g,label:d.n,normal:mat.opacity,original:new T.Color(d.c)};
+  obj.renderOrder=d.g==='gauge'?2:d.g==='frame'?1:0;
+  model.add(obj);parts.push(obj);
+ }
+ let mode='upper', az, el, selected='', width=0,height=0,scale=1,span=250;
+ const axes=[[1,0,0,'X 前','#b54933'],[0,1,0,'Y 右','#087868'],[0,0,1,'Z 上','#3066a3']];
+ const vx=new T.Vector3(),vy=new T.Vector3(),visibleBounds=new T.Box3();
+ const isUpper=obj=>upper.includes(obj.userData.group);
+ function render(fit=false){
+  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+  camera.position.set(ca*ce,sa*ce,se).multiplyScalar(1200).add(center);
+  camera.up.set(-ca*se,-sa*se,ce);camera.lookAt(center);camera.updateMatrixWorld();
+  vx.setFromMatrixColumn(camera.matrixWorld,0);vy.setFromMatrixColumn(camera.matrixWorld,1);
+  const ratio=width/height;
+  if(fit){
+   let limit=1;
+   for(const o of parts)if(o.visible){
+    const b=o.geometry.boundingBox;
+    for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){
+     const p=new T.Vector3(x+o.position.x,y,z+o.position.z).sub(center);
+     limit=Math.max(limit,Math.abs(p.dot(vx))/ratio,Math.abs(p.dot(vy)));
+    }
+   }
+   span=limit*1.21;scale=1;
+  }
+  const h=span/scale;
+  Object.assign(camera,{top:h,bottom:-h,left:-ratio*h,right:ratio*h});
+  camera.updateProjectionMatrix();renderer.render(scene,camera);
+  $('axes').innerHTML=axes.map(([x,y,z,name,color])=>{
+   const v=new T.Vector3(x,y,z),dx=v.dot(vx),dy=-v.dot(vy);
+   if(Math.hypot(dx,dy)<.19)return '';
+   return '<line x1="56" y1="56" x2="'+(56+29*dx)+'" y2="'+(56+29*dy)+'" stroke="'+color+'" stroke-width="2"/>'+
+     '<text text-anchor="middle" x="'+(56+41*dx)+'" y="'+(60+41*dy)+'" fill="'+color+'">'+name+'</text>';
+  }).join('')+'<circle cx="56" cy="56" r="3" fill="#426073"/>';
+ }
+ function highlight(group){
+  selected=group;
+  for(const o of parts){
+   const m=o.material,d=o.userData,dim=group&&d.group!==group;
+   m.color.copy(d.original);m.opacity=d.normal;
+   if(dim){m.color.lerp(new T.Color(0xb3c4cb),.65);m.opacity=Math.min(m.opacity,.13)}
+   else if(group)m.opacity=Math.max(m.opacity,.68);
+   m.transparent=m.opacity<1;m.depthWrite=!m.transparent;m.needsUpdate=true;
+  }
+  for(const b of $('legend').children)b.setAttribute('aria-pressed',String(b.dataset.g===group));
+  $('picked').hidden=true;render();
+ }
+ function arrange(){
+  const top=mode==='top',low=mode==='lower',split=mode==='split';
+  visibleBounds.makeEmpty();
+  for(const o of parts){
+   const g=o.userData.group,b=o.geometry.boundingBox;
+   let show=top?isUpper(o):!((low||split)&&g==='tray');
+   if(g==='space')show=$('space').checked;
+   if(g==='wire')show=$('wire').checked;
+   if(['arm','drive','frame'].includes(g))show=$('frame').checked;
+   if(['gauge','lead'].includes(g))show=$('gauge').checked;
+   o.visible=show;
+   if(show){
+    const box=b.clone().translate(o.position);
+    visibleBounds.union(box);
+   }
+  }
+  visibleBounds.getCenter(center);
+  $('legend').replaceChildren();
+  for(const [g,name] of Object.entries(groupNames)){
+   const o=parts.find(p=>p.visible&&p.userData.group===g);if(!o)continue;
+   const btn=document.createElement('button'),i=document.createElement('i');
+   i.style.background='#'+o.userData.original.getHexString();btn.dataset.g=g;btn.append(i,name);
+   btn.onclick=()=>highlight(selected===g?'':g);$('legend').append(btn);
+  }
+  highlight('');render(true);
+ }
+ function view(id){
+  mode=id;const [title,note,a,e,w,f,g]=modes[id];az=a;el=e;
+  $('caption').textContent=title;$('note').textContent=note;
+  $('wire').checked=w;$('frame').checked=f;$('gauge').checked=g;
+  $('space').checked=id==='top';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===id)));
+  arrange();
+ }
+ function resize(){
+  width=stage.clientWidth;height=stage.clientHeight;
+  renderer.setSize(width,height,false);render(true);
+ }
+ function zoom(factor){scale=Math.max(.35,Math.min(9,scale*factor));render()}
+ function rotate(dx,dy){
+  az-=dx*.008;el=Math.max(-Math.PI/2,Math.min(Math.PI/2,el+dy*.008));render();
+ }
+ function pick(event){
+  const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
+  ray.setFromCamera({x:(event.clientX-rect.left)*2/rect.width-1,y:1-(event.clientY-rect.top)*2/rect.height},camera);
+  const hits=ray.intersectObjects(parts.filter(o=>o.visible&&(!selected||o.userData.group===selected)),false);
+  const hit=hits.find(h=>!['drive','arm','space','frame'].includes(h.object.userData.group))||hits[0];
+  if(!hit){highlight('');return}
+  const d=hit.object.userData;
+  $('picked').textContent=groupNames[d.group]+' · '+d.label;$('picked').hidden=false;
+ }
+ const points=new Map();let moved=0;
+ const separation=()=>{const [a,b]=points.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  moved=points.size===1?0:100;
+ };
+ canvas.onpointermove=e=>{
+  const prev=points.get(e.pointerId);if(!prev)return;
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  const old=points.size===2?separation():0;
+  prev.x=e.clientX;prev.y=e.clientY;moved+=Math.hypot(dx,dy);
+  if(old)zoom(separation()/old);else if(points.size===1)rotate(dx,dy);
+ };
+ canvas.onpointerup=e=>{if(points.delete(e.pointerId)&&moved<5)pick(e)};
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>points.delete(e.pointerId);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.sign(e.deltaY)*.12))},{passive:false});
+ canvas.onkeydown=e=>{
+  const actions={ArrowLeft:()=>rotate(-12,0),ArrowRight:()=>rotate(12,0),ArrowUp:()=>rotate(0,12),
+   ArrowDown:()=>rotate(0,-12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),'0':()=>view(mode),Escape:()=>highlight('')};
+  if(actions[e.key]){e.preventDefault();actions[e.key]()}
+ };
+ $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);$('reset').onclick=()=>view(mode);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>view(b.dataset.mode));
+ for(const id of ['wire','frame','gauge','space'])$(id).onchange=arrange;
+ width=stage.clientWidth;height=stage.clientHeight;renderer.setSize(width,height,false);
+ view('upper');new ResizeObserver(resize).observe(stage);
+})();
+</script>
+</body>
+</html>

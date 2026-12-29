@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle R1B · 电子舱紧固件试排</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e2b38;--sub:#536576;--line:#dce3e9;--hot:#bd400e}
+body{margin:0;color:var(--ink);background:#f5f7f9;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+main,nav{width:min(1100px,92%);margin:auto}nav,.tabs,.label,footer{display:flex;align-items:center;gap:14px}
+nav{min-height:61px;flex-wrap:wrap}nav b{font-size:19px;letter-spacing:-.6px}nav a:first-child{margin-right:auto;color:var(--ink)}
+nav i{display:inline-block;vertical-align:-3px;width:21px;height:21px;margin-right:9px;border:4px solid var(--ink);border-right-color:#ec561d;border-radius:50%}
+a{color:#255c8c;text-decoration:none}a:hover{color:var(--hot);text-decoration:underline}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.8px}h2{font-size:20px;margin:26px 0 12px}
+.label{margin:27px 0 5px}small{font-size:12px;color:var(--sub)}
+.tag{font-size:12px;line-height:1.7;border-radius:5px;color:var(--hot);background:#ffebde;padding:2px 9px;font-weight:600}
+p{color:var(--sub)}.tabs{margin:23px 0 12px;gap:8px}.tabs a{color:var(--sub);padding:7px 15px;border-radius:8px;font-weight:600}
+.tabs a[aria-current=true]{background:var(--ink);color:white}.tabs small{margin-left:auto}
+article,.table{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article{display:grid;grid-template-columns:1.65fr 1fr}
+article[hidden]{display:none}
+figure{min-width:0;display:flex;flex-direction:column;justify-content:center;background-color:#fbfcfd;background-image:linear-gradient(#dfe5ec55 1px,transparent 1px),linear-gradient(90deg,#dfe5ec55 1px,transparent 1px);background-size:24px 24px;border-right:1px solid var(--line);padding:24px 14px}
+figcaption{color:#405267;font-size:13px;text-align:center;margin:18px 6px 0}
+svg{display:block;width:100%;height:auto}svg text{fill:#28374a;font:15px "Segoe UI","Microsoft YaHei",sans-serif;text-anchor:middle}
+.dim{font:600 15px Consolas,monospace}.plate{fill:#c4e6df;stroke:#268576}.board{fill:#f8ab6c;stroke:#c76020}
+.washer{fill:#cce1ff;stroke:#477ab8}.bolt{fill:#79899b;stroke:#35485d}.nut{fill:#eac368;stroke:#9d731b}.leader{fill:none;stroke:#50637b;stroke-width:1.15}
+.detail{padding:22px 23px}h3{font-size:17px;margin-bottom:6px}.detail p{font-size:13px}.detail dl{margin:14px 0 8px}
+.detail dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e9eef3;padding:7px 0;font-size:13px}
+dt{color:var(--sub)}dd{font-weight:600;text-align:right}.detail .current{color:#805522}
+table{border-spacing:0;width:100%;font-size:13px;text-align:left}th,td{padding:13px 18px;vertical-align:top}
+th{color:#506278;background:#edf2f6}td{border-top:1px solid #e6ecf1}td:first-child{font-weight:600;width:22%}td:nth-child(2){width:28%}
+td small{display:block;font:12px/1.7 Consolas,monospace}footer{justify-content:space-between;flex-wrap:wrap;margin:22px 0 35px;color:var(--sub);font-size:13px}
+@media(max-width:800px){article{grid-template-columns:1fr}figure{border:0;border-bottom:1px solid var(--line)}.detail{padding:16px}figure{padding:18px 8px}.tabs a{padding:7px 11px}.tabs{gap:3px}}
+@media(max-width:570px){nav{font-size:12px;gap:9px}nav b{font-size:16px}nav i{display:none}.label{margin-top:19px}.tabs small{font-size:11px}.tabs a{font-size:13px;padding:6px 9px}svg text,svg .dim{font-size:20px}
+thead{display:none}tr,td{display:block}td:first-child,td:nth-child(2){width:auto}td{padding:2px 14px;border:none}td:first-child{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:15px}td:last-child{padding-bottom:14px}td:nth-child(2){color:var(--sub)}td:nth-child(2):before{content:'原方案 · '}td:last-child:before{content:'试排 · ';color:var(--hot)}}
+@media print{article[hidden]{display:grid}article{break-inside:avoid;margin-bottom:10px}nav,.tabs,footer{display:none}body{background:white}tr{break-inside:avoid}}
+</style>
+<header><nav><a href="../../../../../index.html"><i></i><b>SwarmCycle</b></a><a href="../../../../../index.html">返回工程导览</a><a href="assembly.html#trial">无套管 3D ↗</a></nav></header>
+<main>
+<div class="label"><span class="tag">试排方案 · 未并入总装</span><small>R1B　/　A03 · A06</small></div>
+<h1>电子舱紧固件</h1>
+<p>保留现有板位和换电路径。下图用于核对安装顺序与空间，当前总装和打印清单仍沿用原方案。</p>
+<div class="tabs" aria-label="选择剖面"><a href="#pi" aria-current="true">主控 · 无套管</a><a href="#gate">电池挡板</a><small>轴向剖面 · mm</small></div>
+<article id="pi-view">
+<figure>
+<svg viewBox="0 0 640 236" role="img" aria-label="从右叉向左穿全牙螺钉。四枚螺母分列两块板的内外两侧，板间不装套管">
+<path class="leader" d="M64 68V34H44M108 53V26H138M402 53V26M505 52V24H555"/>
+<text x="44" y="25">螺母</text><text x="139" y="20">树莓派</text><text x="402" y="20">MAG4</text><text x="555" y="19">右叉 R02</text>
+<path class="plate" d="M465 52H567V65.8H519.4V85.35H465Z M465 168H567V154.2H519.4V134.65H465Z"/>
+<path class="board" d="M91 53h30.6v34H91ZM91 133h30.6v34H91ZM393.6 53h17v34h-17ZM393.6 133h17v34h-17Z"/>
+<path class="washer" transform="translate(84.2 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="washer" transform="translate(121.6 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="washer" transform="translate(386.8 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="washer" transform="translate(410.6 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="washer" transform="translate(451.4 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="washer" transform="translate(458.2 0)" d="M0 68h6.8v21H0ZM0 131h6.8v21H0Z"/>
+<path class="bolt" d="M9.4 89H519.4V71.75H561.9V98H545V122H561.9V148.25H519.4V131H9.4Z"/>
+<path class="nut" transform="translate(50.2 0)" d="M0 74l5-6h24l5 6v15H0ZM0 146l5 6h24l5-6v-15H0Z"/>
+<path class="nut" transform="translate(128.4 0)" d="M0 74l5-6h24l5 6v15H0ZM0 146l5 6h24l5-6v-15H0Z"/>
+<path class="nut" transform="translate(352.8 0)" d="M0 74l5-6h24l5 6v15H0ZM0 146l5 6h24l5-6v-15H0Z"/>
+<path class="nut" transform="translate(417.4 0)" d="M0 74l5-6h24l5 6v15H0ZM0 146l5 6h24l5-6v-15H0Z"/>
+<path class="leader" d="M144 64V44H195M370 64V44H320M121.6 154v31M393.6 154v31M437.8 154v24h19M550 150v28h24M122 175H393m-264-4-7 4 7 4m257-8 7 4-7 4M9.4 133V211M519.4 150V211M10 204H519m-502-4-7 4 7 4m495-8 7 4-7 4"/>
+<text x="257" y="48">内侧限位螺母</text><text class="dim" x="257" y="165">16</text><text class="dim" x="478" y="184">3.2</text><text x="602" y="184">钉头</text><text class="dim" x="265" y="227">M2.5 × 30</text>
+</svg>
+<figcaption>黄色为螺母，蓝色为平垫。两枚内侧螺母之间留空 11.2 mm，板间净距 16 mm。</figcaption>
+</figure>
+<div class="detail">
+<h3>四根全牙螺钉穿装 · 无套管</h3>
+<p>在单独的右叉上穿入螺钉，先装 MAG4，再调平内侧螺母。让 Pi 的 GPIO 自然插合，最后锁紧背面螺母。</p>
+<dl>
+<div><dt>原板孔</dt><dd>4 × Ø2.7，孔距 58 × 49</dd></div>
+<div><dt>右叉平底沉孔</dt><dd>通孔 Ø2.9，沉孔 Ø5.2 深 2.8</dd></div>
+<div><dt>板间净距 / 板到右叉</dt><dd>16 / 3.2</dd></div>
+<div><dt>每根螺钉配件</dt><dd>4 枚 M2.5 螺母、6 片平垫</dd></div>
+</dl>
+<p class="current">平垫外径 5、内径 2.7、厚 0.4，螺母对边 5、厚 2。螺母平边朝散热器可留 0.50，转动时最小约 0.11。装前核对实物和工具空间。</p>
+</div></article>
+<article id="gate-view">
+<figure>
+<svg viewBox="0 0 640 236" role="img" aria-label="环框孔位向内加厚至六毫米，在正面装入热熔铜螺母。M3 螺钉从右侧穿过三毫米厚的挡板">
+<path class="plate" d="M132 37H216V24H300V47H188V55H146V165H188V173H300V196H216V183H132Z"/>
+<path class="board" d="M300 24H384V62.4H300ZM300 157.6H384V196H300Z"/>
+<path class="bolt" d="M160 68H384V33H468V75H427V145H468V187H384V152H160Z"/>
+<path class="nut" d="M188 47H300V68H188ZM188 152H300V173H188Z"/>
+<path class="leader" d="M132 55H97M188 57H176V15H200M342 24V19M468 55H498M468 137H498M132 184V224M300 198V224M384 198V224M132 219H384m-244-4-8 4 8 4m152-8 8 4-8 4m16-8-8 4 8 4m68-8 8 4-8 4"/>
+<text x="60" y="60">加厚座</text><text x="246" y="19">铜螺母</text><text x="342" y="17">挡板</text><text x="551" y="60">圆柱头</text><text x="555" y="142" class="dim">M3 × 8</text>
+<text x="216" y="211" class="dim">6</text><text x="342" y="211" class="dim">3</text>
+</svg>
+<figcaption>从环框正面装入铜螺母。换电时拆四颗螺钉，铜螺母留在环框内。</figcaption>
+</figure>
+<div class="detail">
+<h3>四个热熔螺母座替代螺纹条</h3>
+<p>取消 M7K 螺纹条、M7T 定位螺钉和原定位槽。MF-022 向内加厚，M7G 取消锥形沉头孔。</p>
+<dl>
+<div><dt>环框一体凸台</dt><dd>4 × Ø10，总厚 6</dd></div>
+<div><dt>挡板通孔 / 板厚</dt><dd>Ø3.4 / 3</dd></div>
+<div><dt>紧固件</dt><dd>4 × M3×8，配 M3 热熔螺母</dd></div>
+<div><dt>托盘抽拉最小余隙</dt><dd>4.48</dd></div>
+</dl>
+<p class="current">现有环框槽底仅约 2.5 mm，不能直接装入该方案的嵌件。底孔、深度及抗拔力须按选用的铜螺母和打印材料试样确认。</p>
+</div></article>
+<h2>圆柱头螺钉换型检查</h2>
+<div class="table"><table>
+<thead><tr><th>安装位置</th><th>原方案</th><th>试排结果与待改位置</th></tr></thead>
+<tbody>
+<tr><td>CANable <small>L02 · CANS</small></td><td>4 颗 M2.5×12 沉头</td><td>上排直接换头会撞环框。试排 M2.5×10，平底沉孔 Ø5.2、深 2.7，名义余隙仅 0.25。夹座需核对防转螺母槽。</td></tr>
+<tr><td>降压模块 <small>BUCS</small></td><td>4 颗 M2×5 沉头</td><td>上方一颗距后磁座约 0.30。将孔下移 1 后可增至约 1.30，需要同步调整夹座并补强环框开窗边。</td></tr>
+<tr><td>分电板 <small>PDS · PDBS</small></td><td>背板 M2×5，板上 M2×4</td><td>板上普通圆柱头距电池主线 B 约 0.20，需调整线束。背板四耳须重做平面承压位置。</td></tr>
+<tr><td>滚轮 <small>LB1L</small></td><td>M4×16 低头</td><td>标准圆柱头会侵入分电板约 0.60。先保留低头，调整支承后再复核。</td></tr>
+<tr><td>IMU 托座 <small>IMUS</small></td><td>2 颗 M2.5×10 沉头</td><td>可试排圆柱头和防转螺母。托座仍为预留件，按实物复核线头空间与旋入长度。</td></tr>
+<tr><td>顶板、环框、绑扎板及 MKS <small>E32 · M6FS · AXS · M2S</small></td><td>已有圆柱头包络</td><td>保留现有头型，顶板沿用螺母。MKS 驱动板的六颗螺钉与 MAD 电机端面的量规分开核对。</td></tr>
+</tbody></table></div>
+<footer><span>依据 <a href="R1B-secured.step">电子舱 STEP</a> 做名义尺寸试排，未验证实物公差和紧固强度。</span>
+<a href="../../../../../index.html#print">查看当前打印目录 →</a></footer>
+</main>
+<script>
+function showSection(){
+ const active=location.hash==='#gate'?'gate':'pi';
+ for(const name of ['pi','gate']){
+  document.getElementById(name+'-view').hidden=active!==name;
+  document.querySelector('a[href="#'+name+'"]').setAttribute('aria-current',String(active===name));
+ }
+}
+window.addEventListener('hashchange',showSection);
+showSection();
+</script>
+</html>
+

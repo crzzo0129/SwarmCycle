@@ -1,0 +1,7 @@
+{
+  "file": "M7-retention.step",
+  "parts": 26,
+  "max_extent_error_mm": 0.003654,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "e08e0d1e8923fb912b48014ce0604ef29876e75f25951a41918523370847bc37"
+}

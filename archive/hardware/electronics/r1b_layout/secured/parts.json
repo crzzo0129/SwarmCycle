@@ -1,0 +1,114 @@
+{
+  "MF-022-secured": {
+    "assembly_name": "MF-022 / 15 mm integral rim",
+    "volume_change_mm3": 5.238689482212067e-10,
+    "sha256": "0648e01542a85371acd0cd4c1ad4a90e8cef83baf8a7af4f7d3ee9672ec07c00"
+  },
+  "L02-secured": {
+    "assembly_name": "L02",
+    "volume_change_mm3": -4.3655745685100555e-10,
+    "sha256": "fdfd728e919a81c22785e0c1e003c1ad933eaf2d3d176ec81f063c1b0dcc8ee5"
+  },
+  "R02-secured": {
+    "assembly_name": "R02",
+    "volume_change_mm3": -3.2014213502407074e-10,
+    "sha256": "4a6486c08b9bdcecdcb0e1853cf710235473c4c82ce88345200a6fee1207a666"
+  },
+  "M7-slide": {
+    "assembly_name": "M7 / thin slide trial",
+    "volume_change_mm3": 0.0,
+    "sha256": "6f37473f488cecd05016b3678fc08572b5d84a200fbc8eb9a429f61d961e3957",
+    "mesh": {
+      "triangles": 264,
+      "each_edge_twice": true
+    }
+  },
+  "M7-gate": {
+    "assembly_name": "Battery front gate",
+    "volume_change_mm3": -2.9103830456733704e-11,
+    "sha256": "6f1e0a50132d52a46dbd70cb164c7d2294769a350f5716674ce7664a3e731c5c",
+    "mesh": {
+      "triangles": 8088,
+      "each_edge_twice": true
+    }
+  },
+  "M7-strip-L": {
+    "assembly_name": "Battery tapped strip -57",
+    "volume_change_mm3": -2.3874235921539366e-11,
+    "sha256": "a78fca4da64d03404093e793f71d264bb804aafc6ae56fab9acf6de7c3db8a2d"
+  },
+  "M7-strip-R": {
+    "assembly_name": "Battery tapped strip +57",
+    "volume_change_mm3": -2.3874235921539366e-11,
+    "sha256": "bb6d5f7f1c319a691d5f61460da1fdba72517379bb0fe682f08ee062e1e003ea"
+  },
+  "PDB-carrier": {
+    "assembly_name": "PDB tapped carrier",
+    "volume_change_mm3": 0.0,
+    "sha256": "df797cb4edd52e193d37a76559de1245bcee0ec59313c0daaf4510543277e96d"
+  },
+  "PDB-film": {
+    "assembly_name": "PDB dielectric 0.2",
+    "volume_change_mm3": 0.0,
+    "sha256": "612109d6e52b3b0ec516eda4116f3e9ec753d513c94a9742c18fe591442b7b2e"
+  },
+  "PD-lower": {
+    "assembly_name": "PD lower cradle",
+    "volume_change_mm3": -2.7284841053187847e-12,
+    "sha256": "55a39eaed6fb8a43387d9e8478a66155104830c2f5efeb3a1e6619412ac839e0"
+  },
+  "PD-upper": {
+    "assembly_name": "PD upper keeper",
+    "volume_change_mm3": -4.547473508864641e-13,
+    "sha256": "796b90840315f364072ca1d7eae232eaca309e342206678c09aa07c282575175"
+  },
+  "CAN-upper": {
+    "assembly_name": "CAN cradle top",
+    "volume_change_mm3": 4.547473508864641e-13,
+    "sha256": "9d5cd78b21ad72cb81567bf9ee90ba25e86427ef0fe8d6f8d57a495037d99ae6"
+  },
+  "CAN-lower": {
+    "assembly_name": "CAN cradle bottom",
+    "volume_change_mm3": -5.002220859751105e-12,
+    "sha256": "36f8d0fcb67186d2bede39c10ad12ff6e1273a2a6669f918ede213142f3548ce"
+  },
+  "IMU-pocket": {
+    "assembly_name": "IMU pocket",
+    "volume_change_mm3": -9.094947017729282e-13,
+    "sha256": "899a2bba7e7d2a7c882aabbac70092662afd574c0df69fdef1b8289ba172ff19"
+  },
+  "IMU-pad": {
+    "assembly_name": "IMU isolating pad",
+    "volume_change_mm3": 0.0,
+    "sha256": "e5c3addf4293012ba200a72d1549fd92e3d6ce77a9e88074e1a76e3208cf7813"
+  },
+  "M2B-secured": {
+    "assembly_name": "M2B",
+    "volume_change_mm3": 0.0,
+    "sha256": "4c98ab14a11762a2cbd39e8cd37bc0b42b06e3d97f25d038d454752b1bb1abf8"
+  },
+  "M2D-adapter": {
+    "assembly_name": "Drive M2D keyed adapter",
+    "volume_change_mm3": 1.8189894035458565e-12,
+    "sha256": "efab123cba25de8ce3311bb9d2bdbeba0301807d084c66ccef0a05500e157f4d"
+  },
+  "MF-034-shim": {
+    "assembly_name": "Drive MF034 face shim",
+    "volume_change_mm3": 0.0,
+    "sha256": "9ce2de2885aaf0658aed53a32df9c825b0310bb26f46e1df37ef11d435e21a8c"
+  },
+  "Aux-shelf": {
+    "assembly_name": "Aux tie shelf",
+    "volume_change_mm3": 0.0,
+    "sha256": "ec779db0797a2ba70b3c9ac8a525b57396732c27bd89d67427969251ec0d125d",
+    "mesh": {
+      "triangles": 2220,
+      "each_edge_twice": true
+    }
+  },
+  "MF-047": {
+    "assembly_name": "MF-047",
+    "volume_change_mm3": 0.0,
+    "sha256": "47f3dc78d018dcc6b6a1947f1ede91c538c04e6337927f3a2671e2378b7a2f0a"
+  }
+}

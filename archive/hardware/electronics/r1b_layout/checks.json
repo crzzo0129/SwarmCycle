@@ -1,0 +1,300 @@
+{
+  "inputs": {
+    "placements": "1257b39877baacc418fbc3453c47a65522a8a47ee763f962e57ce3ca1fb9d123",
+    "index": "eafcdb2af9bb37bb23363c24dc874fefbbf52fe28a9249a58674d7a500ff5cdb",
+    "revB": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "mjpower": "d12775696c2333004b0592f7714b927261c3a2b0c69c4165f934c2f868c0c4f6",
+    "step_set": "a72659ade6634e083cdc1d3bc4f96a9695eca3f39d144aa7cc35e8e262090c21"
+  },
+  "delta_J2_mm": {
+    "J2.1.cabin": -0.0108,
+    "J2.2.cabin": -0.0308
+  },
+  "limits_mm": {
+    "Pi USB-C": [
+      -39.3,
+      26.5,
+      304.6,
+      -23.3,
+      36.5,
+      318.6
+    ],
+    "Pi USB-A outer": [
+      45.5,
+      38.25,
+      266.4,
+      65.5,
+      46.25,
+      281.4
+    ],
+    "USB elbow": [
+      59,
+      27,
+      272,
+      67,
+      38.25,
+      280
+    ],
+    "USB rise": [
+      59,
+      27,
+      280,
+      67,
+      35,
+      327
+    ],
+    "Battery rise": [
+      62,
+      -36,
+      271,
+      76,
+      -20,
+      332
+    ],
+    "CAN drop": [
+      -75,
+      24,
+      285,
+      -64,
+      32,
+      329
+    ],
+    "Power drop": [
+      26,
+      -64,
+      286,
+      41,
+      -56,
+      333
+    ],
+    "PD 24V variant": [
+      -83,
+      -38,
+      317,
+      -39,
+      21,
+      339
+    ],
+    "DC input": [
+      -59,
+      -68,
+      318,
+      -44,
+      -38,
+      332
+    ],
+    "PD USB-C": [
+      -57,
+      21,
+      318,
+      -44,
+      43,
+      331
+    ],
+    "CANable allowance": [
+      -30,
+      44,
+      317,
+      40,
+      64,
+      333
+    ],
+    "CANable USB-C": [
+      40,
+      47,
+      319,
+      61,
+      61,
+      330
+    ],
+    "CAN terminal": [
+      -54,
+      45,
+      318,
+      -30,
+      63,
+      332
+    ],
+    "IMU reserve": [
+      -11,
+      6,
+      312,
+      11,
+      18,
+      321
+    ],
+    "XT90 mate": [
+      36,
+      -43,
+      318,
+      61,
+      -20,
+      331
+    ],
+    "XT30 bank clearance": [
+      -34,
+      -46,
+      327.9,
+      -18,
+      -8,
+      367
+    ],
+    "JST switch lead": [
+      13,
+      -2,
+      318,
+      27,
+      15,
+      329
+    ],
+    "Switch access": [
+      16,
+      -21,
+      328.7,
+      32,
+      -10,
+      362
+    ]
+  },
+  "windows_xywh": {
+    "Pi USB-C": [
+      -42,
+      23,
+      22,
+      17
+    ],
+    "USB rise": [
+      57,
+      24,
+      14,
+      14
+    ],
+    "Battery rise": [
+      59,
+      -38,
+      20,
+      21
+    ],
+    "CAN drop": [
+      -78,
+      21,
+      17,
+      14
+    ],
+    "Power drop": [
+      23,
+      -66,
+      21,
+      12
+    ]
+  },
+  "supports_xy": [
+    [
+      -31,
+      -49
+    ],
+    [
+      -31,
+      -5
+    ],
+    [
+      33,
+      -49
+    ],
+    [
+      33,
+      -5
+    ]
+  ],
+  "threshold_mm3": 1e-05,
+  "affected_pairs_mm3": {
+    "new_to_vehicle": [],
+    "board_to_others": [],
+    "between_changes": [],
+    "drawer_135mm": [],
+    "duct": [],
+    "plug_to_frame": []
+  },
+  "prior_overlaps_mm3": [
+    [
+      "old USB",
+      "battery",
+      19.6
+    ],
+    [
+      "J2.1.cabin",
+      "MF-041",
+      50.176091
+    ],
+    [
+      "J2.2.cabin",
+      "MF-041",
+      50.176091
+    ],
+    [
+      "J3.1.cabin",
+      "MF-045",
+      4.197356
+    ],
+    [
+      "J3.2.cabin",
+      "MF-045",
+      21.601885
+    ],
+    [
+      "J5.1.cabin",
+      "MF-046",
+      13.004716
+    ],
+    [
+      "J5.2.cabin",
+      "MF-046",
+      30.442541
+    ],
+    [
+      "Pi USB-C",
+      "MF-047",
+      640.0
+    ],
+    [
+      "USB rise",
+      "MF-047",
+      256.0
+    ],
+    [
+      "Battery rise",
+      "MF-047",
+      896.0
+    ],
+    [
+      "CAN drop",
+      "MF-047",
+      352.0
+    ],
+    [
+      "Power drop",
+      "MF-047",
+      480.0
+    ]
+  ],
+  "clearance_mm": {
+    "usb_to_battery": 1.25,
+    "usb_rise_to_frame": 3.0,
+    "front_before": 0.30011,
+    "front_after": 1.73136,
+    "front_to_mount": 1.47733,
+    "xt90_to_door": 26.75,
+    "xt30_to_ceiling": 27.0,
+    "pd_to_shell": 4.5,
+    "board_to_ring": 1.0,
+    "washer_to_ring": 0.65,
+    "xt30_mated_to_mount": 1.52069,
+    "xt30_withdrawal_to_mount": 1.05,
+    "terminal_to_frame": 1.7,
+    "fan_to_header": 0.46
+  },
+  "not_installed": {
+    "wider_M7_strap_to_USB_mm": 0.4
+  },
+  "R02_fan_projection_open": 0.39189
+}

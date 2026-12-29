@@ -1,0 +1,47 @@
+[
+  {
+    "offset_mm": -2.0,
+    "battery_lead_gap_mm": 1.67826,
+    "hits": []
+  },
+  {
+    "offset_mm": -1.5,
+    "battery_lead_gap_mm": 1.8928,
+    "hits": []
+  },
+  {
+    "offset_mm": -1.0,
+    "battery_lead_gap_mm": 2.11108,
+    "hits": []
+  },
+  {
+    "offset_mm": -0.5,
+    "battery_lead_gap_mm": 2.33306,
+    "hits": []
+  },
+  {
+    "offset_mm": 0.0,
+    "battery_lead_gap_mm": 2.5587,
+    "hits": []
+  },
+  {
+    "offset_mm": 0.5,
+    "battery_lead_gap_mm": 2.78794,
+    "hits": []
+  },
+  {
+    "offset_mm": 1.0,
+    "battery_lead_gap_mm": 3.02074,
+    "hits": []
+  },
+  {
+    "offset_mm": 1.5,
+    "battery_lead_gap_mm": 3.25706,
+    "hits": []
+  },
+  {
+    "offset_mm": 2.0,
+    "battery_lead_gap_mm": 3.49685,
+    "hits": []
+  }
+]

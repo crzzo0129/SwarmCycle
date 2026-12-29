@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1B 电子舱 · 顶板下方试排</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --ink:#193447; --muted:#536b79; --rule:#cbd7db; --accent:#076b64;
+  --deck:#f0f4f6; --edge:#849eaa; --rim:#dbe5e9; --grid:#d6e1e5;
+  --paper:#fff; --slot:#fff5d9; --slot-edge:#b5751b; --slot-text:#70410d;
+  --void:#daf3ed; --void-edge:#118275; --void-type:#075c56; --ghost:#d3dfe4;
+  --gold:#f5be5a; --violet:#704b97;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --ink:#e1edf3; --muted:#abc0cb; --rule:#405760; --accent:#13786f;
+    --deck:#1f313c; --edge:#8099a5; --rim:#354c5a; --grid:#304651;
+    --paper:#14232c; --slot:#543a16; --slot-edge:#e5b059; --slot-text:#ffe0a1;
+    --void:#143f3d; --void-edge:#66d9c4; --void-type:#acf2e3; --ghost:#354d5b;
+    --violet:#b398e4;
+  }
+}
+* {box-sizing:border-box}
+body {margin:0; background:transparent; font:14px/1.55 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif); color:var(--foreground,var(--ink))}
+main {max-width:728px; margin:auto; padding:2px 1px}
+header,nav,.caption,.key {display:flex; align-items:center}
+header {justify-content:space-between; gap:6px; margin:0 2px 10px}
+strong {font-size:15px; font-weight:650}
+header span {font-size:12px; color:var(--muted-foreground,var(--muted)); white-space:nowrap}
+nav {gap:3px; border:1px solid var(--border,var(--rule)); border-radius:11px; padding:3px}
+button {flex:1; margin:0; border:none; background:transparent; color:inherit; border-radius:8px; min-height:35px; padding:5px 0; font:inherit; font-weight:550; cursor:pointer}
+button:hover {background:var(--rim)}
+button[aria-pressed="true"] {background:var(--accent); color:white}
+button:focus-visible {outline:2px solid var(--void-edge); outline-offset:2px}
+svg {display:block; width:100%; max-width:698px; margin:6px auto 4px; overflow:visible}
+svg text {font:600 17px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle; dominant-baseline:central; fill:var(--ink)}
+svg .fine {font-size:15px; font-weight:550}
+svg .dim {font:500 15px ui-monospace,Consolas,monospace; fill:var(--muted)}
+svg .tiny {font-size:13px} svg .white {fill:white}
+svg .dark {fill:#253441}
+svg .slot {fill:var(--slot-text); font-size:15px}
+svg .space {fill:var(--void-type)}
+svg .measure {font-size:21px; font-weight:650; fill:var(--void-type)}
+.caption {gap:8px 16px; flex-wrap:wrap; justify-content:center; padding:3px 0 10px; font-size:12px; color:var(--muted-foreground,var(--muted))}
+.key {gap:6px}
+.key::before {content:""; width:16px; height:10px; border-radius:2px; background:var(--mark); border:1px solid var(--stroke,var(--mark))}
+.key.space::before {border-style:dashed}
+p {font-size:14px; margin:0; padding:10px 2px 0; border-top:1px solid var(--border,var(--rule)); line-height:1.65}
+@media(max-width:420px){header span,.caption {font-size:11.5px} .caption {gap:6px 10px} p {font-size:13px} button {font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>R1B　顶板下方试排</strong><span id="axis">从车尾看　·　mm</span></header>
+<nav aria-label="切换视图">
+ <button type="button" onclick="show(0)" aria-pressed="true">高度与外伸</button>
+ <button type="button" onclick="show(1)">俯视位置</button>
+ <button type="button" onclick="show(2)">电池过线孔</button>
+</nav>
+<svg viewBox="0 0 680 382" role="img" aria-labelledby="title">
+<title id="title">安装位置</title>
+<defs>
+ <pattern id="hatch" width="8" height="8" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+  <rect width="8" height="8" fill="var(--slot)"/>
+  <path d="M0 0V8" stroke="var(--slot-edge)" stroke-width="2" opacity=".6"/>
+ </pattern>
+</defs>
+<g id="drawing"></g>
+</svg>
+<p id="memo" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const dark='#2b455b', amber='#cc8824',blue='#256486',slate='#688698',mint='var(--void-edge)',edge='var(--edge)'
+const rect=(x,y,w,h,c='var(--deck)',b=edge,r=3,a='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="1.5" '+a+'/>'
+const line=(path,stroke=edge,dash='',w=1.5)=>'<path d="'+path+'" fill="none" stroke="'+stroke+'" stroke-dasharray="'+dash+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+const text=(x,y,t,c='fine',a='middle')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" style="text-anchor:'+a+'">'+t+'</text>'
+const circle=(x,y,r,f,b=edge)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+b+'" stroke-width="1.5"/>'
+function rear(){
+ // Same scale in Y and Z. z=308 is the lower face at screen row 139.
+ let s=rect(160,45,360,86,'var(--deck)',edge,8)+rect(160,131,360,8,slate,slate,1)
+ s+=text(340,78,'上舱不再安装电路板','')+text(340,105,'顶板下表面　Z = 308')
+ s+=rect(384,113,90,18,dark,dark,2)+line('M474 120 H549 V101 H570')+text(576,100,'9 mm 线罩','fine','start')
+ s+=line('M18 139 H662',mint,'7 5',2)+rect(186,139,7,156,slate,slate,0)+rect(487,139,7,156,slate,slate,0)
+ s+=rect(193,139,294,156,'var(--deck)',edge,1)+text(340,209,'原承力环框','')+text(340,237,'两块板贴在外侧')
+ s+=rect(72,189,78,76,'url(#hatch)','var(--slot-edge)',2)+rect(147.8,177,24.2,100,amber,amber)+rect(172,175,14,104,slate,slate)
+ s+=rect(494,187,10,80,slate,slate)+rect(504,183,44,88,blue,blue)+rect(548,193,42,68,'var(--void)',mint,1,'stroke-dasharray="5 4"')
+ s+=line('M160 177 V154 H90',amber)+text(83,155,'分电板','fine','end')+text(107,223,'XT30','slot')+text(107,244,'插接区','slot')
+ s+=line('M524 183 V154 H586',blue)+text(595,155,'降压板','fine','start')+text(601,223,'风扇','fine','start')+text(601,243,'留空','fine','start')
+ s+=line('M72 267 V321 M186 298 V321 M72 314 H186 M494 298 V321 M548 274 V321 M494 314 H548')+text(129,337,'含插头外伸 57')+text(521,337,'板体外伸 27')
+ s+=text(340,327,'环框外宽 154')+text(340,364,'← 车辆左侧　　　　　　　　　　　　车辆右侧 →')
+ return s
+}
+function plan(){
+ // +X to the right, +Y upwards. 1.18 px/mm.
+ const x=t=>340+t*1.18,y=t=>194-t*1.18
+ const box=(a,b,w,h,c,l,r)=>rect(x(a),y(b+h),w*1.18,h*1.18,c,l,r)
+ let s=box(-90,-77,180,154,'var(--deck)',edge,10)
+ s+=box(-21,77,42,62.5,'var(--rim)',edge)+box(-21,-139.5,42,62.5,'var(--rim)',edge)
+ s+=box(-83.5,82,59,22,blue,blue)+box(-71,104,34,21,'var(--void)',mint)
+ s+=box(-105.5,83,22,13,'url(#hatch)',amber)+box(-24.5,83,30,14,'url(#hatch)',amber)
+ s+=box(-93,-96.1,70,12.1,amber,amber)+box(-93,-134,16,39.1,'url(#hatch)',amber)+box(-23,-98,25,13,'url(#hatch)',amber)
+ s+=box(-42.5,27,85,17,'#097965','#097965')+box(-36,-47,70,16,dark,dark)
+ s+=box(50,-48,40,96,'#70668a','#70668a')+box(46.5,-11,12,22,'#9f6abe','#d6bdf2')
+ s+=text(340,151,'Pi + Rev B','white tiny')+text(339,240,'CANable','white tiny')+text(421,193,'电池','white fine')
+ s+=text(327,195,'下舱','')+line('M450 194 H546 L538 188 M546 194 L538 200')+text(554,194,'车头 +X','fine','start')
+ s+=line('M248 84 H201 L175 57 H146',blue)+text(138,56,'降压板','fine','end')
+ s+=line('M242 300 H181 L158 278 H132',amber)+text(124,277,'分电板','fine','end')
+ s+=line('M230 336 H143',amber)+text(135,336,'六个 XT30','fine','end')
+ s+=line('M395 194 L466 149 H536')+text(546,148,'IMU 预留','fine','start')
+ s+=line('M340 50 H487')+text(495,50,'右磁座支臂','fine','start')
+ s+=line('M340 327 H487')+text(495,327,'左磁座支臂','fine','start')
+ s+=text(340,18,'+Y 右叉')+text(340,370,'−Y 左叉')
+ return s
+}
+function detail(){
+ let s=rect(198,73,284,222,'var(--deck)',edge,4)
+ s+=line('M168 73 H512 M168 295 H512',edge,'7 5')
+ s+=circle(340,187,70,'var(--slot)',amber)+circle(340,187,50,'#b64f33','#b64f33')
+ s+=line('M252 187 H428 M340 97 V277',edge,'9 4 2 4')+text(340,187,'Ø10','white')
+ s+=line('M390 138 L443 97 H529',amber)+text(538,97,'Ø14 试孔','fine','start')
+ s+=line('M289 236 L252 274 H161',amber)+text(153,274,'电池线束','fine','end')
+ s+=text(340,39,'MF-022 前侧分隔筋　·　局部放大','')+text(340,324,'孔心 X = 76，Z = 278　·　沿 Y 贯穿 3 mm')
+ s+=text(340,355,'筋板轮廓为示意，孔与线束按相同比例绘制。','fine')
+ return s
+}
+function show(i){
+ const titles=['从车尾看　·　mm','向下看　·　车头朝右','沿 +Y 看　·　mm']
+ const notes=['分电板与降压板最高处分别为 Z 289 和 286。插头与开关预留最高到 Z 306，距顶板标高差 2 mm。斜纹为插接空间，风扇留空区不计入板体宽度。','两块板都在顶板下方，超出顶板的水平投影。上图隐藏了顶板和飞轮。分电板靠左后方，XT90 朝车头，降压板靠右后方，风扇向外。','未开孔时，电池线和原分隔筋相交。开孔试样中，线束到环框最近 1.5 mm。需复核筋板强度、护边厚度和弯曲半径后再决定孔位。']
+ $('axis').textContent=titles[i];$('title').textContent=titles[i]
+ $('drawing').innerHTML=[rear,plan,detail][i]();$('memo').textContent=notes[i]
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+show(0)
+</script>
+</body>
+</html>

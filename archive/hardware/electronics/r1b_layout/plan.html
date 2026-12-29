@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font-sans,system-ui);color:var(--foreground,#163346)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}button{border:1px solid var(--border,#b9c7cf);background:transparent;color:inherit;border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#fff;background:#166660;border-color:#166660}small{margin-left:auto;font-size:13px}svg{display:block;width:100%;max-width:538px;margin:auto}svg text{font:600 16px system-ui,"Microsoft YaHei";text-anchor:middle;dominant-baseline:middle;fill:#122d40}text.w{fill:white}text.t{font-size:13px}text.h{font-size:14px;fill:var(--foreground,#163346)}#memo{max-width:580px;margin:auto;line-height:1.65;font-size:14px}main{max-width:720px;margin:auto} [hidden]{display:none}
+</style><main><nav><button aria-pressed="true" onclick="show(0)">上舱</button><button aria-pressed="false" onclick="show(1)">下层</button><button aria-pressed="false" onclick="show(2)">底板开窗</button><small>俯视 · 车头朝右 →</small></nav>
+<svg viewBox="0 0 516 430" role="img" aria-label="SwarmCycle R1B 电子舱比例布置图，车头向右"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="6" height="6" fill="#ffefdd"/><path d="M0 0V6" stroke="#ca8139" stroke-width="2"/></pattern></defs>
+<g id="drawing"></g></svg><div id="memo"></div></main>
+<script>
+const X=x=>258+x*2.5,Y=y=>215-y*2.5
+const rect=(x,y,w,h,c,r=1.9,edge="none")=>'<rect x="'+X(x)+'" y="'+Y(y+h)+'" width="'+w*2.5+'" height="'+h*2.5+'" fill="'+c+'" rx="'+r*2.5+'" stroke="'+edge+'" stroke-width="1.3"/>'
+const dot=(x,y,r,c,stroke="none")=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r*2.5+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="1.4"/>'
+const txt=(x,y,t,c='')=>'<text x="'+X(x)+'" y="'+Y(y)+'" class="'+c+'">'+t+'</text>'
+const pair=(x,y,t,u,c='')=>txt(x,y+4,t,c)+txt(x,y-4,u,'t '+c)
+const windows=[[-42,23,22,17,'Pi 电源'],[57,24,14,14,'USB'],[59,-38,20,21,'电池'],[-78,21,17,14,'CAN'],[23,-66,21,12,'动力']]
+const notes=['分电板的 XT90 对着前门，六个 XT30 向上插。降压板风扇朝上，CANable 的 USB 口朝前。紫色区域预留给独立 IMU。','Pi 5 和 Rev B 竖装在右叉内侧。凤凰端子向后，USB 线从电池旁向内转，再上行。图中仅示意安装位置，未展开完整线束。','底板保留原孔系，新增五个圆角过线窗。窗口按线身和局部弯头核算，需在安装前确认整只插头能否穿过。']
+function show(m){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+ let s=rect(-90,-77,180,154,'#e9eff1',12,'#9fb3be')
+ for(const a of [-1,1])for(const h of [-1,1])s+=dot(82*a,70*h,2.25,'white','#9eb4be')+dot(52.5*a,40*h,2.75,'white','#9eb4be')
+ if(m!==1)for(const [x,y,w,h,t]of windows)s+=rect(x,y,w,h,'white',2,'#78909d')+(m===2?txt(x+w/2,y+h/2,t,'t'):'')
+ if(m===0){
+ s+=rect(-83,-38,44,59,'#255775')+rect(-57,18,11,4,'#95adbf',.7)+rect(-57,-39,11,4,'#95adbf',.7)+dot(-61,-3,13,'#17384e','#64889e')
+ for(let i=0;i<7;i++)s+=dot(-61+8*Math.cos(i*.898),-3+8*Math.sin(i*.898),2.6,'#6993a9')
+ s+=dot(-61,-3,4,'#a4c0cd')+txt(-61,-24,'降压板','w')+txt(-61,-32,'59 × 44','w t')
+ s+=rect(-30,44,70,20,'#177968')+rect(-30,45,9,18,'#89cab5')+rect(35,50,6,8,'#abbfc7',.5)+txt(6,54,'CANable','w')+txt(-41,54,'CAN','t')+txt(52,54,'USB','t')
+ s+=rect(-11,6,22,12,'#745895')+txt(0,12,'IMU','w t')
+ s+=rect(-34,-52,70,50,'#283644',2.5)+rect(9,-42.4,27,21,'#f4bb46')+rect(36,-43,25,23,'url(#hatch)',1,'#bf792d')+txt(22.5,-31.9,'XT90')
+ for(const x of [-30,-23])for(const y of [-39,-27,-15])s+=rect(x-2.5,y-5,5,10,'#f4bb46',.7)
+ for(const x of [-31,33])for(const y of [-49,-5])s+=dot(x,y,1.45,'#e9eff1','#d7b975')
+ s+=txt(1,-9.5,'mjpower-ss r2','w t')+txt(-6,-25,'分电板','w')+txt(-6,-33,'70 × 50','w t')+txt(1,-46,'6 × XT30 ↑','w t')+txt(62,-10,'电池上行','t')
+ }else if(m===1){
+ s+=rect(-86,-38,35,76,'#cad6dd')+rect(50.2,-48,39.8,96,'#c4bcd7')+rect(51.5,-37,35,74,'#625986')+pair(69,0,'电池','抽屉 →','w')
+ s+=rect(-46,-21,90,38,'#c7d7df')+pair(-1,-2,'DD9015-1','滚动轮电机')
+ s+=rect(-57,48,114,7,'#829cab')+rect(-42.5,27,85,16,'#24775f')+rect(-67.5,44.8,90,1.2,'#0b6d68',0)+rect(-79.5,33.85,12,11.1,'#298874')+rect(-57.2,22,6,22,'#df9d28',.8)+rect(45.5,38.25,20,8,'#d28238',.8)+txt(0,35,'Pi 5 + 散热器','w')+txt(-24,63,'MAG4 Rev B · 右叉内侧')+txt(-69,26,'凤凰','t')+txt(66,54,'USB','t')+txt(-1,-48,'+Y 朝图上方，+X 朝右','t')
+ }else{
+ s+=pair(0,-13,'MF-047 试排','180 × 154 × 4 mm')
+ for(const x of [-31,33])for(const y of [-49,-5])s+=dot(x,y,2.8,'#f1b64f','#b58330')
+ s+=txt(0,-40,'金色为分电板支柱位置','t')+txt(0,59,'窗口 R2 · 待实物核对','t')
+ }
+ document.getElementById('drawing').innerHTML=s;document.getElementById('memo').textContent=notes[m]
+}show(0)
+</script></html>

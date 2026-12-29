@@ -1,0 +1,7 @@
+{
+  "file": "R1B-secured.step",
+  "parts": 359,
+  "max_extent_error_mm": 1e-07,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "9791b9f373ffa6684054f2dc519827c0855f0551dbda450604026ec88e3a5a38"
+}

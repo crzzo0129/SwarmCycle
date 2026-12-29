@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环框加高版 · 安装孔复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 var(--font-sans,"Microsoft YaHei",system-ui,sans-serif);color:var(--foreground,#233b4b)}
+main{max-width:880px;margin:auto;--line:var(--border,#cbd9df);--sub:var(--muted-foreground,#586d79);--teal:var(--chart-2,#138577)}
+nav{display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--line);padding:2px 0 9px}
+button{font:inherit;font-size:13px;color:inherit;border:1px solid var(--line);padding:5px 10px;border-radius:var(--radius,7px);cursor:pointer;background:none}
+button[aria-pressed=true]{background:var(--primary,#1d6370);border-color:transparent;color:var(--primary-foreground,#fff);font-weight:600}
+.layout{display:grid;grid-template-columns:1.06fr 1fr;gap:18px;align-items:center;padding:10px 0 9px}
+figure{margin:0}svg{display:block;width:100%;height:auto;font-size:13px;fill:currentColor}
+svg .sub{fill:var(--sub)}svg .hole{fill:#fff;stroke:#183b52;stroke-width:1.5}
+svg .rail{fill:#78a6b7;fill-opacity:.75;stroke:#4b8193;stroke-width:1}
+svg .label{font-size:15px;font-weight:600}
+svg .flag{fill:#bd4533}svg .ok{fill:#137768}svg .id{fill:#fff;font-weight:bold;font-size:12px;text-anchor:middle}
+article{min-width:0}
+h2{font-size:16px;margin:1px 0 6px}
+p{margin:5px 0}
+dl{margin:0;display:grid;gap:5px}
+dt{font-weight:650}dd{margin:0;color:var(--sub);font-size:13px}
+aside{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--sub);align-items:center}
+i{display:inline-block;vertical-align:middle;margin-right:5px;width:12px;height:10px;border-radius:2px}
+footer{border-top:1px solid var(--line);padding-top:8px;font-size:12px;color:var(--sub)}
+@media(max-width:560px){.layout{grid-template-columns:1fr;gap:6px}figure{max-width:380px;margin:0 auto;width:100%}button{font-size:12px;padding:4px 7px}nav{gap:4px}dl{gap:3px}}
+</style></head><body>
+<main><nav id="nav" aria-label="选择安装位置"></nav>
+<div class="layout" aria-live="polite"><figure id="fig"></figure><article id="note"></article></div>
+<footer>环框加高 15 mm · 单位 mm · 蓝色表示支座，斜线表示背后缺少支承。图中标注用于复核，不可用作钻孔模板。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function box(x,y,w,h,cls='rail',r=0){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+cls+'"/>'}
+function text(x,y,s,cls='sub',align='middle'){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+align+'">'+s+'</text>'}
+function line(d){return '<path d="'+d+'" fill="none" stroke="currentColor" stroke-opacity=".57" stroke-width="1.1"/>'}
+function hole(x,y,r=5){return '<circle class="hole" cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
+function tag(x,y,s,cls='flag'){return '<circle class="'+cls+'" cx="'+x+'" cy="'+y+'" r="10"/>'+text(x,y+4,s,'id')}
+function field(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#548798" fill-opacity=".09" stroke="#6d97a6" stroke-width="1.6"/>'}
+function hatch(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#hatch)"/>'}
+function pdb(){
+ return field(40,24,280,200)+box(40,24,24,200)+box(296,24,24,200)+hatch(40,196,24,28)+hatch(308.25,24,11.75,32)+
+ line('M52 17V8H308V17M52 12H308M29 36H20V212H29')+
+ text(180,104,'64 × 44 孔距','label')+text(180,130,'板上 4 × Ø2.5')+text(180,150,'托条配孔 0 / 4')+
+ [[52,212,'A',1],[308,36,'B',-1],[52,36,'C',1],[308,212,'D',-1]].map(([x,y,s,t])=>hole(x,y)+line('M'+(x+6*t)+' '+y+'h'+(17*t))+tag(x+32*t,y,s,s==='A'||s==='B'?'flag':'warn')).join('')+
+ text(180,247,'沿 +Y 看左侧壁　　车头 +X →');
+}
+function buck(){
+ return field(33,20,295,220)+box(48,30,265,20)+box(48,210,265,20)+hatch(148,33.25,165,13)+
+ text(181,77,'上托条 · 跨散热槽','label')+text(181,99,'126.2 / 212 mm²')+
+ text(181,139,'59 × 44 · 底座投影')+text(181,184,'下托条 · 212 / 212 mm²','label')+text(181,260,'沿 +X 看后壁　　+Y →')
+}
+function can(){
+ return field(37,73,286,92)+box(64.5,64,23,110)+box(258,64,23,110)+
+ '<rect x="9" y="78" width="92" height="83" rx="3" fill="none" stroke="#bb884f" stroke-dasharray="5 3" stroke-width="2"/>'+
+ text(55,53,'接线端子')+text(172,116,'CANable','label')+text(172,139,'夹口净高 20')+
+ text(75,196,'−24 至 −19')+text(270,196,'18 至 23')+text(180,229,'沿 +Y 看左叉　　车头 +X →')
+}
+function imu(){
+ return field(117,17,126,231)+box(143.25,17,73.5,231)+hatch(117,17,26.25,231)+hatch(216.75,17,26.25,231)+
+ text(180,116,'7 宽梁','id')+text(180,143,'X 49–56','id')+
+ line('M68 88H128M232 88H292')+text(65,79,'悬出 2.5')+text(295,79,'悬出 2.5')+text(180,266,'俯视　　车头 +X →')
+}
+function pi(){
+ let s=field(18,35,297,184.8);
+ for(let z of [260.35,281.35])s+=box(76,35+(303-z-1.35)*3.3,234,8.91,'rail',4)
+ for(let z of [250.5,299.5])for(let x of [-39,19])s+=hole(18+(x+67.5)*3.3,35+(303-z)*3.3,5);
+ for(let z of [260.35,281.35])for(let x of [-31.5,19])s+=tag(18+(x+67.5)*3.3,35+(303-z)*3.3,'F','ok');
+ return s+text(166,21,'白圈 · Pi 与 Rev B 四孔')+text(185,139,'58 × 49 孔距','label')+text(180,244,'F · 转接片夹持点　　+X →')
+}
+function lid(){
+ let s=box(49.5,21,261,223.3,'rail',17.4)
+ for(let x of [-82,82])for(let y of [-70,70])s+=hole(180+x*1.45,132.65-y*1.45,5);
+ for(let x of [-52.5,52.5])for(let y of [-40,40])s+=tag(180+x*1.45,132.65-y*1.45,'–','warn')
+ return s+text(180,125,'四角 164 × 140','label')+text(180,148,'内侧 105 × 80','label')+text(180,264,'俯视　　车头 +X →')
+}
+const pages=[
+['分电板',pdb,'四个板孔，尚未配到环框',[
+['A　(16, 235) · 下方悬空','托条背后没有侧壁，需由独立背板或加长托架承接。'],
+['B　(80, 279) · 顶板螺钉附近','Ø5 探片约 53% 落在框壁上，需避开竖向装入孔。'],
+['C、D　(16, 279) 和 (80, 235)','这两处背后有材料，托条和框壁尚未配孔。坐标为 (X, Z)。']]],
+['降压板',buck,'两条实心托条，均未配孔',[
+['上托条仅约 60% 贴合','托条与槽重叠处为 Y −29 至 4，Z 276 至 278.6。上排螺钉需避让格栅。'],
+['需要实测','24 V 实物底座的孔距、孔径、边距及背面凸起。商品图给出的外形尺寸不能确定孔心。']]],
+['CANable',can,'两座能贴合左叉，仍缺固定',[
+['鞍座背面各贴合 120 mm²','两处都没有与 L02 对应的孔。20 mm 夹口与板宽占位相等，未给装入公差。'],
+['端子侧空间紧','按示意模型，端子背面到座内壁仅 1 mm。先量板边半槽与端子，再定卡扣或压条。']]],
+['IMU',imu,'保留安装位置，孔系待定',[
+['12 × 22 垫片，厚 2','横梁只支承中间 7 × 22 的区域。预留高度 9，未建传感器安装孔。'],
+['需要实测','核对实际 IMU 型号、出线、孔位以及坐标轴方向，再确定刚性安装面。']]],
+['Pi + Rev B',pi,'两组孔位对齐，注意装配顺序',[
+['板间固定','四个 Ø2.7 通孔与 16 mm 支柱同轴。'],
+['右叉固定','四颗 M2 穿两条横槽，单边 0.35。环框装好后挡住直通工具，建议先在右叉预装。散热器卡脚另核。']]],
+['顶板',lid,'四角有固定，内侧四孔空置',[
+['白圈 · 四颗 M4×32','环框孔 Ø4.4，顶板孔 Ø4.5。左前螺钉先于分电板和托条装入。'],
+['橙色 · 横梁上方','板底与横梁顶面相隔 15 mm。四处未装紧固件，不能作为叉板防脱依据。']]]
+];
+function show(i){
+ const [label,draw,title,entries]=pages[i];
+ $('fig').innerHTML='<svg viewBox="0 0 360 275" role="img" aria-label="'+label+'安装示意"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffded4"/><path d="M0 6L6 0" stroke="#bd4533" stroke-width="2"/></pattern></defs><style>.warn{fill:#af6d15}</style>'+draw()+'</svg>';
+ $('note').innerHTML='<h2>'+title+'</h2><dl>'+entries.map(([h,v])=>'<div><dt>'+h+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+pages.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);$('nav').appendChild(b)});show(0);
+</script></body></html>

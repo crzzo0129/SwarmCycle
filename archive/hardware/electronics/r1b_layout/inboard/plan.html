@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1B 电子舱 · 环框内置版</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --ink:#193447; --muted:#536b79; --rule:#cbd7db; --accent:#076b64;
+  --deck:#f0f4f6; --edge:#849eaa; --rim:#dbe5e9; --grid:#d6e1e5;
+  --paper:#fff; --slot:#fff5d9; --slot-edge:#b5751b; --slot-text:#70410d;
+  --void:#daf3ed; --void-edge:#118275; --void-type:#075c56; --ghost:#d3dfe4;
+  --gold:#f5be5a; --violet:#704b97;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --ink:#e1edf3; --muted:#abc0cb; --rule:#405760; --accent:#13786f;
+    --deck:#1f313c; --edge:#8099a5; --rim:#354c5a; --grid:#304651;
+    --paper:#14232c; --slot:#543a16; --slot-edge:#e5b059; --slot-text:#ffe0a1;
+    --void:#143f3d; --void-edge:#66d9c4; --void-type:#acf2e3; --ghost:#354d5b;
+    --violet:#b398e4;
+  }
+}
+* {box-sizing:border-box}
+body {margin:0; background:transparent; font:14px/1.55 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif); color:var(--foreground,var(--ink))}
+main {max-width:728px; margin:auto; padding:2px 1px}
+header,nav,.caption,.key {display:flex; align-items:center}
+header {justify-content:space-between; gap:6px; margin:0 2px 10px}
+strong {font-size:15px; font-weight:650}
+header span {font-size:12px; color:var(--muted-foreground,var(--muted)); white-space:nowrap}
+nav {gap:3px; border:1px solid var(--border,var(--rule)); border-radius:11px; padding:3px}
+button {flex:1; margin:0; border:none; background:transparent; color:inherit; border-radius:8px; min-height:35px; padding:5px 0; font:inherit; font-weight:550; cursor:pointer}
+button:hover {background:var(--rim)}
+button[aria-pressed="true"] {background:var(--accent); color:white}
+button:focus-visible {outline:2px solid var(--void-edge); outline-offset:2px}
+svg {display:block; width:100%; max-width:698px; margin:6px auto 4px; overflow:visible}
+svg text {font:600 17px system-ui,"Microsoft YaHei",sans-serif; text-anchor:middle; dominant-baseline:central; fill:var(--ink)}
+svg .fine {font-size:15px; font-weight:550}
+svg .dim {font:500 15px ui-monospace,Consolas,monospace; fill:var(--muted)}
+svg .tiny {font-size:13px} svg .white {fill:white}
+svg .dark {fill:#253441}
+svg .slot {fill:var(--slot-text); font-size:15px}
+svg .space {fill:var(--void-type)}
+svg .measure {font-size:21px; font-weight:650; fill:var(--void-type)}
+.caption {gap:8px 16px; flex-wrap:wrap; justify-content:center; padding:3px 0 10px; font-size:12px; color:var(--muted-foreground,var(--muted))}
+.key {gap:6px}
+.key::before {content:""; width:16px; height:10px; border-radius:2px; background:var(--mark); border:1px solid var(--stroke,var(--mark))}
+.key.space::before {border-style:dashed}
+p {font-size:14px; margin:0; padding:10px 2px 0; border-top:1px solid var(--border,var(--rule)); line-height:1.65}
+@media(max-width:420px){header span,.caption {font-size:11.5px} .caption {gap:6px 10px} p {font-size:13px} button {font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>R1B　环框内置版</strong><span id="axis">车头朝右　·　mm</span></header>
+<nav aria-label="切换视图">
+ <button type="button" onclick="show(0)" aria-pressed="true">环框内侧</button>
+ <button type="button" onclick="show(1)">四路供电</button>
+ <button type="button" onclick="show(2)">开窗与接头</button>
+</nav>
+<svg viewBox="0 0 680 400" role="img" aria-labelledby="title">
+<title id="title">安装位置</title>
+<defs>
+ <pattern id="hatch" width="8" height="8" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+  <rect width="8" height="8" fill="var(--slot)"/>
+  <path d="M0 0V8" stroke="var(--slot-edge)" stroke-width="2" opacity=".6"/>
+ </pattern>
+</defs>
+<g id="drawing"></g>
+</svg>
+<p id="memo" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const dark='#2b455b', amber='#cc8824',blue='#256486',slate='#688698',mint='var(--void-edge)',edge='var(--edge)'
+const rect=(x,y,w,h,c='var(--deck)',b=edge,r=3,a='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="1.5" '+a+'/>'
+const line=(path,stroke=edge,dash='',w=1.5)=>'<path d="'+path+'" fill="none" stroke="'+stroke+'" stroke-dasharray="'+dash+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+const text=(x,y,t,c='fine',a='middle')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" style="text-anchor:'+a+'">'+t+'</text>'
+const circle=(x,y,r,f,b=edge)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+b+'" stroke-width="1.5"/>'
+const colors=['#e76427','#b74885','#7956c5','#078875']
+function plan(){
+ const X=x=>340+x*2.2,Y=y=>199-y*2.2
+ const box=(a,b,w,h,c,l,r)=>rect(X(a),Y(b+h),w*2.2,h*2.2,c,l,r)
+ let s=box(-90,-77,180,154,'var(--rim)',edge,18)+box(-87.2,-73.5,174.4,147,'var(--deck)',edge,11)
+ s+=text(340,14,'顶板 180 × 154 mm　·　右叉在上','fine')
+ for(const y of [-55,49])s+=box(-61,y,122,6,slate,slate,1)
+ s+=box(-42.5,27,85,16,'#07765d','#07765d')+box(-67.5,44.8,90,1,'#079b88','#079b88',1)
+ s+=text(340,122,'Pi 5 + MAG4 Rev B','white')
+ s+=box(-44.5,-23,89,38,'var(--rim)',edge,20)+text(333,200,'DD9015-1','')+text(333,224,'滚动轮电机')
+ s+=box(50.2,-48,39.8,96,'#908ca7','#908ca7')+box(51.5,-37,35,74,'#605b7e','#605b7e')+text(498,197,'电池','white')+text(498,221,'抽屉 →','white tiny')
+ s+=box(46.5,-11,12,22,'#8152a9','#ebdbe8')+line('M455 188 L565 111 H596')+text(605,111,'IMU','fine','start')
+ s+=box(-36,-47,70,16,dark,dark)+box(-36,-46,10,14,'#178678','#178678')+text(346,285,'CANable','white')
+ s+=box(-84,-52,22,59,blue,blue)+box(-62,-40,14,34,'var(--void)',mint)
+ s+=box(-83,-68,14,16,'url(#hatch)',amber)+box(-83,7,13,12,'url(#hatch)',amber)
+ s+=line('M178 239 H105 V227 H87',blue, '',2)+text(78,211,'降压板','')+text(78,253,'风扇朝前 →')
+ s+=box(13,-71.5,70,12.1,'#a76519','#a76519')+box(-12,-70.5,25,13,'url(#hatch)',amber)
+ s+=text(441,343,'分电板','white')+text(341,346,'XT90','slot')
+ for(const x of [69,76])s+=box(x,-60.6,6,20.1,'url(#hatch)',amber,1)
+ s+=line('M515 312 H599 V295',amber,'',2)+text(598,274,'4 × XT30','')+text(598,333,'向内出线')
+ s+=line('M550 197 H636 L626 191 M636 197 L626 203',mint,'',2)+text(592,174,'+X 车头')
+ s+=text(340,388,'−Y 左侧　·　分电板在左前，降压板在左后')
+ return s
+}
+function power(){
+ let s=rect(25,139,110,89,'var(--deck)',edge,9)+text(80,168,'6S 电池','')+text(80,197,'主保护')
+ s+=line('M135 184 H202',amber,'',4)+text(168,163,'XT90','slot')
+ s+=rect(202,38,126,294,dark,dark,12)+text(265,118,'mjpower-ss','white')+text(265,150,'六路分电','white')+text(265,224,'使用 4 路','white fine')+text(265,251,'空置 2 路','white fine')
+ const entries=[['① DD9015-1','滚动轮内置驱动'],['② MKS ODrive Mini','飞轮驱动 · 2P 电源端'],['③ MAG4 Rev B','支路保险和断电开关 → J6'],['④ 降压板','输入待核　→　Pi 5 供电']]
+ for(const [i,[name,desc]] of entries.entries()){
+   const y=64+i*81, k=colors[i]
+   s+=line('M328 '+y+' H426',k,'',4)+text(377,y-15,'XT30')+circle(328,y,6,k,k)
+   s+=rect(426,y-32,240,65,'var(--deck)',k,8)+text(546,y-10,name,'')+text(546,y+14,desc)
+ }
+ s+=text(340,370,'CANable 负责通信，两路电机电源各自从分电板引出。')
+ return s
+}
+function detail(){
+ let s='<g transform="translate(35 -8) scale(.88)">'+text(340,33,'从舱内看左前分隔筋　·　车头在左','')
+ s+=rect(192,61,296,365,'var(--rim)',edge,8)
+ s+=rect(260,86,112,175,'var(--slot)',amber,2)+rect(263.5,327.5,126,84,'var(--slot)',amber,2)
+ for(const [i,x,y] of [[0,340.5,215.5],[1,291.5,215.5],[2,340.5,131.5],[3,291.5,131.5]]){
+   s+=rect(x-20,y-37,40,74,colors[i],colors[i],4)+text(x,y,'①②③④'[i],'white')
+ }
+ s+=line('M261 112 H157',amber)+text(89,91,'16 × 25','')+text(89,117,'四只短弯头')
+ s+=line('M263 367 H160',amber)+text(94,345,'18 × 12','')+text(94,375,'两根电池线')
+ s+=circle(302,369,15,'#d94d3f','#d94d3f')+circle(358,369,15,dark,dark)
+ s+=text(580,108,'① 滚动轮驱动')+text(580,142,'② 飞轮驱动')+text(580,176,'③ 光耦控制板')+text(580,210,'④ 降压板')
+ s+=text(588,370,'尺寸单位 mm')+'</g>'
+ return s
+}
+function show(i){
+ const titles=['车头朝右 · 俯视','电源分支 · 断电试排','沿 −Y 看 · 接口对应']
+ const notes=['两块板、插头与风扇预留均在原顶板轮廓内。图中隐藏了顶板及线束，斜纹表示插头。顶板上保留高 9 mm 的 Pi 电源线罩。','四条线分开走。控制板正极经支路保险和独立开关接 J6.2，负极接 J6.1。两台电机的插头朝向待实测。降压板的输入上限未确认，暂勿直连 6S。','仅在独立试样上开窗。原环框分隔筋厚 3 mm，需另核强度、护边和线束应力释放。编号为本次线路分配，剩余两口没有留出插拔空间。']
+ $('axis').textContent=titles[i];$('title').textContent=titles[i];$('memo').textContent=notes[i]
+ $('drawing').innerHTML=[plan,power,detail][i]()
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+show(0)
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "file": "R1B-compact.step",
+  "parts": 188,
+  "max_extent_error_mm": 4.6e-06,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "a47a3e7cfdcd746a2f95835dfc3b9b8428ded4bd43c699b2e3e328ad2ca3e45f"
+}

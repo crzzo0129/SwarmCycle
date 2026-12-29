@@ -1,0 +1,17 @@
+{
+  "file": "R1B-measured.step",
+  "parts": 217,
+  "max_extent_error_mm": 4.6e-06,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "a853c597e9edc5f3d91129340338adae8239abf6b87508622e70caee8a3fe872",
+  "mesh": {
+    "carrier": {
+      "triangles": 264,
+      "each_edge_twice": true
+    },
+    "dummy": {
+      "triangles": 28,
+      "each_edge_twice": true
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "inputs": {
+    "placements": "1257b39877baacc418fbc3453c47a65522a8a47ee763f962e57ce3ca1fb9d123",
+    "index": "eafcdb2af9bb37bb23363c24dc874fefbbf52fe28a9249a58674d7a500ff5cdb",
+    "revB": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "mjpower": "d12775696c2333004b0592f7714b927261c3a2b0c69c4165f934c2f868c0c4f6",
+    "step_set": "a72659ade6634e083cdc1d3bc4f96a9695eca3f39d144aa7cc35e8e262090c21"
+  },
+  "threshold_mm3": 1e-05,
+  "checks_mm3": {
+    "new_pairs": [],
+    "volume_closed": [],
+    "volume_open_135mm": [],
+    "drawer_135mm": [],
+    "flange_disk": [],
+    "new_vs_Pi_RevB_wires": [],
+    "new_vs_vehicle": [],
+    "RevB_plug_travel": [],
+    "intake": [],
+    "Pi_RevB_wires_vs_vehicle": [],
+    "Pi_RevB_vs_wires": [],
+    "Pi_vs_RevB": []
+  },
+  "limits_mm": {
+    "CANable USB-C": [
+      34,
+      -39.5,
+      280,
+      55,
+      -28.5,
+      294
+    ],
+    "CAN terminal": [
+      -55,
+      -45,
+      278,
+      -36,
+      -33,
+      296
+    ],
+    "IMU reserve": [
+      46.5,
+      -11,
+      291,
+      58.5,
+      11,
+      300
+    ],
+    "Battery rise": [
+      69,
+      -36,
+      271,
+      82,
+      -21,
+      330
+    ],
+    "Power drop": [
+      -42,
+      -64,
+      283,
+      -26,
+      -56,
+      334
+    ],
+    "Pi USB-A outer": [
+      45.5,
+      38.25,
+      266.4,
+      65.5,
+      46.25,
+      281.4
+    ],
+    "Pi USB-C": [
+      -39.3,
+      26.5,
+      304.6,
+      -23.3,
+      36.5,
+      318.6
+    ]
+  },
+  "windows_xywh_mm": {
+    "Pi USB-C": [
+      -42,
+      23,
+      22,
+      17
+    ],
+    "Battery": [
+      67,
+      -38,
+      17,
+      20
+    ],
+    "Power": [
+      -44,
+      -66,
+      20,
+      12
+    ]
+  },
+  "free_space_mm": [
+    -38,
+    -15,
+    326,
+    82,
+    59,
+    388
+  ],
+  "support_contacts_mm": {
+    "PDB spacer -34 335": [
+      0.0,
+      0.0
+    ],
+    "PDB spacer -34 379": [
+      0.0,
+      0.0
+    ],
+    "PDB spacer 30 335": [
+      0.0,
+      0.0
+    ],
+    "PDB spacer 30 379": [
+      0.0,
+      0.0
+    ],
+    "PD insulating rail 326": [
+      0.0,
+      0.0
+    ],
+    "PD insulating rail 362": [
+      0.0,
+      0.0
+    ],
+    "IMU shoe": [
+      0.0,
+      0.0
+    ],
+    "CAN saddle -24": [
+      0.0,
+      0.0
+    ],
+    "CAN saddle 18": [
+      0.0,
+      0.0
+    ]
+  },
+  "cable_end_gaps_mm": {
+    "USB data": [
+      0.0,
+      0.0
+    ],
+    "Battery elbow": [
+      0.0,
+      0.0
+    ],
+    "Pi power": [
+      0.0,
+      0.0
+    ]
+  },
+  "gaps_mm": {
+    "CAN_to_D37_disk": 2.0,
+    "CAN_to_fork": 2.0,
+    "CAN_USB_to_ring": 1.0,
+    "CAN_plug_to_ring": 1.0,
+    "USB_to_battery": 1.25,
+    "USB_to_power_leads": 2.5,
+    "PDB_to_wall": 5.0,
+    "PD_to_wall": 5.0,
+    "power_gauge_to_shell": 7.5,
+    "Pi_power_to_floor": 1.25,
+    "bay_to_door_opening": 4.0,
+    "bay_to_fan_keepout": 1.5
+  },
+  "paths": {
+    "USB data": [
+      [
+        [
+          55,
+          -34,
+          287
+        ],
+        [
+          64,
+          -34,
+          287
+        ],
+        [
+          64,
+          -15,
+          276
+        ],
+        [
+          64,
+          38.25,
+          276
+        ]
+      ],
+      [
+        8,
+        10
+      ],
+      2.5
+    ],
+    "Battery elbow": [
+      [
+        [
+          58,
+          -62,
+          361.5
+        ],
+        [
+          76,
+          -62,
+          361.5
+        ],
+        [
+          76,
+          -29,
+          361.5
+        ],
+        [
+          76,
+          -29,
+          330
+        ]
+      ],
+      [
+        14,
+        14
+      ],
+      5
+    ],
+    "Pi power": [
+      [
+        [
+          -75,
+          62,
+          335.5
+        ],
+        [
+          -75,
+          70,
+          335.5
+        ],
+        [
+          -50,
+          70,
+          335.5
+        ],
+        [
+          -50,
+          31.5,
+          315.5
+        ],
+        [
+          -39.3,
+          31.5,
+          315.5
+        ]
+      ],
+      [
+        7,
+        9,
+        8
+      ],
+      2.25
+    ]
+  }
+}

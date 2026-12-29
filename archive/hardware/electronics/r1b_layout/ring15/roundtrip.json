@@ -1,0 +1,7 @@
+{
+  "file": "R1B-ring-15.step",
+  "parts": 224,
+  "max_extent_error_mm": 4.6e-06,
+  "max_volume_error_mm3": 0.0,
+  "sha256": "1ba294def1f773bbee5130dd3e113843acf9c1ddcf7132fc56f99d4cc88111f3"
+}

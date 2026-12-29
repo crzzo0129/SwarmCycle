@@ -1,0 +1,926 @@
+{
+  "nominal_or_input_dimensions": {
+    "diameter": 152.0,
+    "width": 46.0,
+    "projection": 5.9,
+    "loaded_radius": null,
+    "rollout_per_rev": null,
+    "seat_minus": 23.0,
+    "seat_plus_B": 20.0,
+    "wheel_g": 830.0,
+    "crown_radius": 50.0,
+    "shoulder_radius": 7.0
+  },
+  "vertical_reference_mm": {
+    "source_ground_z": 2.5,
+    "free_ground_z": 14.0,
+    "ground_z_used": 14.0,
+    "height_change": -11.5,
+    "axle_height": 76.0,
+    "dock_height": 281.0,
+    "deck_height": 386.0,
+    "bridge_height": 411.0,
+    "fork_bottom_height": 54.0
+  },
+  "ideal_kinematics_no_slip": {
+    "effective_radius_mm": 76.0,
+    "distance_per_motor_rev_mm": 159.17402778188284,
+    "at_600_motor_rpm_m_per_s": 1.5917402778188285,
+    "scale_vs_original": 0.8685714285714285,
+    "odometry_overestimate_if_radius_unchanged_pct": 15.131578947368428,
+    "ideal_force_per_wheel_torque_N_per_Nm": 13.157894736842104
+  },
+  "belt": {
+    "pitch_mm": 3,
+    "driver_teeth": 20,
+    "driven_teeth": 60,
+    "ratio": 3.0,
+    "centre_distance_mm": 168.41593192302358,
+    "pitch_length_mm": 459.0,
+    "belt_teeth": 153,
+    "belt_centre_y_mm": -34.5,
+    "belt_width_mm": 9,
+    "nominal_flange_to_belt_edge_mm": 0.09999999999999964,
+    "driver_wrap_deg": 166.9771487030825,
+    "driver_contact_teeth_geometric": 9.27650826128236
+  },
+  "stock_plane_sensitivity_mm": [
+    {
+      "symmetric_pulley_total_width": 11,
+      "20T_inboard_gap_to_adapter": 0.0,
+      "60T_outboard_gap_to_bearing_excluding_shim": 1.0,
+      "60T_gap_after_1mm_shim": 0.0,
+      "60T_gap_to_tire": 6.0
+    },
+    {
+      "symmetric_pulley_total_width": 12,
+      "20T_inboard_gap_to_adapter": -0.5,
+      "60T_outboard_gap_to_bearing_excluding_shim": 0.5,
+      "60T_gap_after_1mm_shim": -0.5,
+      "60T_gap_to_tire": 5.5
+    },
+    {
+      "symmetric_pulley_total_width": 13,
+      "20T_inboard_gap_to_adapter": -1.0,
+      "60T_outboard_gap_to_bearing_excluding_shim": 0.0,
+      "60T_gap_after_1mm_shim": -1.0,
+      "60T_gap_to_tire": 5.0
+    },
+    {
+      "symmetric_pulley_total_width": 15,
+      "20T_inboard_gap_to_adapter": -2.0,
+      "60T_outboard_gap_to_bearing_excluding_shim": -1.0,
+      "60T_gap_after_1mm_shim": -2.0,
+      "60T_gap_to_tire": 4.0
+    }
+  ],
+  "reverse_mount_hub_to_60T_gap_mm": 0.09999999999999964,
+  "tire": {
+    "diameter_mm": 152.0,
+    "width_mm": 46.0,
+    "crown_radius_mm": 50.0,
+    "shoulder_radius_mm": 7.0,
+    "crown_center_r_mm": 26.0,
+    "rim_radius_mm": 53.0,
+    "join_y_r_mm": [
+      18.6046511627907,
+      72.40977219412815
+    ],
+    "join_normal_deg": 21.84475748576327,
+    "shoulder_center_y_r_mm": [
+      16.0,
+      65.9124040869502
+    ],
+    "pockets_per_side": 54,
+    "pocket_depth_mm": 20.0,
+    "pocket_pitch_radius_hole_radius_phase": [
+      [
+        59.4562020434751,
+        5.214624727422198,
+        0.0
+      ],
+      [
+        56.17843792909544,
+        1.6388820571898335,
+        10.0
+      ],
+      [
+        62.286998324075725,
+        2.0361867983267627,
+        10.0
+      ]
+    ],
+    "meridian_y_r_mm": [
+      [
+        0,
+        76.0
+      ],
+      [
+        5,
+        75.74937185533099
+      ],
+      [
+        10,
+        74.98979485566356
+      ],
+      [
+        15,
+        73.69696007084728
+      ],
+      [
+        18.6046511627907,
+        72.40977219412815
+      ],
+      [
+        20,
+        71.65696673348823
+      ],
+      [
+        23.0,
+        65.9124040869502
+      ]
+    ],
+    "notes": "Unloaded fit estimate. Crown, shoulders, side cavities and bead are not measured.",
+    "step": "tire_crowned.step",
+    "volume_mm3": 309422.9768053527,
+    "bounds_mm": [
+      -76.0,
+      -23.0,
+      14.0,
+      76.0,
+      23.0,
+      166.0
+    ],
+    "max_dimension_error_mm": 0.0,
+    "max_point_error_mm": 2.2520548654934613e-05,
+    "max_height_error_mm": 6.934897101018578e-12,
+    "poses": [
+      {
+        "roll_deg": -30,
+        "zone": "shoulder",
+        "tire_y_mm": 19.5,
+        "rolling_radius_mm": 71.97458191344127,
+        "axle_height_mm": 72.08181636380414,
+        "world_y_from_axle_mm": -19.099795582924074,
+        "step_height_mm": 72.0818163638038,
+        "point_error_mm": 3.1011638646362643e-06
+      },
+      {
+        "roll_deg": -29,
+        "zone": "shoulder",
+        "tire_y_mm": 19.39366734172436,
+        "rolling_radius_mm": 72.03474203692598,
+        "axle_height_mm": 72.4052414833233,
+        "world_y_from_axle_mm": -17.96105228068711,
+        "step_height_mm": 72.40524148332292,
+        "point_error_mm": 3.2436712282852326e-06
+      },
+      {
+        "roll_deg": -28,
+        "zone": "shoulder",
+        "tire_y_mm": 19.286300939501235,
+        "rolling_radius_mm": 72.09303723696269,
+        "axle_height_mm": 72.70874353269184,
+        "world_y_from_axle_mm": -16.81683786793281,
+        "step_height_mm": 72.70874353269159,
+        "point_error_mm": 1.5533721142662613e-06
+      },
+      {
+        "roll_deg": -27,
+        "zone": "shoulder",
+        "tire_y_mm": 19.177933498176827,
+        "rolling_radius_mm": 72.14944975626878,
+        "axle_height_mm": 72.99223006224543,
+        "world_y_from_axle_mm": -15.667500883455578,
+        "step_height_mm": 72.99223006224526,
+        "point_error_mm": 2.1467654724663372e-07
+      },
+      {
+        "roll_deg": -26,
+        "zone": "shoulder",
+        "tire_y_mm": 19.068598027523542,
+        "rolling_radius_mm": 72.20396241104437,
+        "axle_height_mm": 73.25561471924097,
+        "world_y_from_axle_mm": -14.513391426434762,
+        "step_height_mm": 73.2556147192408,
+        "point_error_mm": 3.7397858417544664e-07
+      },
+      {
+        "roll_deg": -25,
+        "zone": "shoulder",
+        "tire_y_mm": 18.958327832184896,
+        "rolling_radius_mm": 72.25655859620676,
+        "axle_height_mm": 73.49881727416047,
+        "world_y_from_axle_mm": -13.354861049791072,
+        "step_height_mm": 73.49881727416029,
+        "point_error_mm": 5.015365884735339e-07
+      },
+      {
+        "roll_deg": -24,
+        "zone": "shoulder",
+        "tire_y_mm": 18.847156501530602,
+        "rolling_radius_mm": 72.30722229044841,
+        "axle_height_mm": 73.72176364514976,
+        "world_y_from_axle_mm": -12.192262653100165,
+        "step_height_mm": 73.7217636451436,
+        "point_error_mm": 1.0870111347382125e-05
+      },
+      {
+        "roll_deg": -23,
+        "zone": "shoulder",
+        "tire_y_mm": 18.735117899424917,
+        "rolling_radius_mm": 72.35593806111729,
+        "axle_height_mm": 73.92438592058451,
+        "world_y_from_axle_mm": -11.025950375096027,
+        "step_height_mm": 73.92438592058431,
+        "point_error_mm": 7.545374780585615e-07
+      },
+      {
+        "roll_deg": -22,
+        "zone": "shoulder",
+        "tire_y_mm": 18.622246153911384,
+        "rolling_radius_mm": 72.40269106891772,
+        "axle_height_mm": 74.10662237975677,
+        "world_y_from_axle_mm": -9.856279485796854,
+        "step_height_mm": 74.10662237975592,
+        "point_error_mm": 2.9513083649670315e-06
+      },
+      {
+        "roll_deg": -21.84475748576327,
+        "zone": "crown",
+        "tire_y_mm": 18.6046511627907,
+        "rolling_radius_mm": 72.40977219412815,
+        "axle_height_mm": 74.13308154094665,
+        "world_y_from_axle_mm": -9.674418604651162,
+        "step_height_mm": 74.1330815409466,
+        "point_error_mm": 3.36782080719532e-13
+      },
+      {
+        "roll_deg": -21,
+        "zone": "crown",
+        "tire_y_mm": 17.918397477265014,
+        "rolling_radius_mm": 72.67902132486009,
+        "axle_height_mm": 74.27309108892725,
+        "world_y_from_axle_mm": -9.317566688177806,
+        "step_height_mm": 74.27309108892726,
+        "point_error_mm": 2.084634092441429e-07
+      },
+      {
+        "roll_deg": -20,
+        "zone": "crown",
+        "tire_y_mm": 17.101007166283434,
+        "rolling_radius_mm": 72.98463103929542,
+        "axle_height_mm": 74.43200814043362,
+        "world_y_from_axle_mm": -8.892523726467388,
+        "step_height_mm": 74.43200814043362,
+        "point_error_mm": 6.763973600159252e-07
+      },
+      {
+        "roll_deg": -19,
+        "zone": "crown",
+        "tire_y_mm": 16.278407722857835,
+        "rolling_radius_mm": 73.27592877996585,
+        "axle_height_mm": 74.58348296558225,
+        "world_y_from_axle_mm": -8.464772015886076,
+        "step_height_mm": 74.58348296558225,
+        "point_error_mm": 2.9631065874365415e-07
+      },
+      {
+        "roll_deg": -18,
+        "zone": "crown",
+        "tire_y_mm": 15.450849718747369,
+        "rolling_radius_mm": 73.55282581475768,
+        "axle_height_mm": 74.727469423674,
+        "world_y_from_axle_mm": -8.034441853748634,
+        "step_height_mm": 74.727469423674,
+        "point_error_mm": 3.5208372713745993e-07
+      },
+      {
+        "roll_deg": -17,
+        "zone": "crown",
+        "tire_y_mm": 14.618585236136838,
+        "rolling_radius_mm": 73.81523779815177,
+        "axle_height_mm": 74.86392365503892,
+        "world_y_from_axle_mm": -7.601664322791157,
+        "step_height_mm": 74.86392365503895,
+        "point_error_mm": 2.8376243364540446e-07
+      },
+      {
+        "roll_deg": -16,
+        "zone": "crown",
+        "tire_y_mm": 13.781867790849958,
+        "rolling_radius_mm": 74.06308479691594,
+        "axle_height_mm": 74.99280409439629,
+        "world_y_from_axle_mm": -7.1665712512419795,
+        "step_height_mm": 74.99280409439632,
+        "point_error_mm": 2.0964006294885076e-07
+      },
+      {
+        "roll_deg": -15,
+        "zone": "crown",
+        "tire_y_mm": 12.940952255126037,
+        "rolling_radius_mm": 74.29629131445341,
+        "axle_height_mm": 75.11407148351579,
+        "world_y_from_axle_mm": -6.7292951726655375,
+        "step_height_mm": 75.11407148351579,
+        "point_error_mm": 1.8132250877636677e-07
+      },
+      {
+        "roll_deg": -14,
+        "zone": "crown",
+        "tire_y_mm": 12.096094779983387,
+        "rolling_radius_mm": 74.51478631379982,
+        "axle_height_mm": 75.22768888317592,
+        "world_y_from_axle_mm": -6.28996928559136,
+        "step_height_mm": 75.22768888317593,
+        "point_error_mm": 3.5014085985086824e-07
+      },
+      {
+        "roll_deg": -13,
+        "zone": "crown",
+        "tire_y_mm": 11.24755271719325,
+        "rolling_radius_mm": 74.71850323926176,
+        "axle_height_mm": 75.33362168441613,
+        "world_y_from_axle_mm": -5.848727412940491,
+        "step_height_mm": 75.33362168441613,
+        "point_error_mm": 5.947578156249503e-07
+      },
+      {
+        "roll_deg": -12,
+        "zone": "crown",
+        "tire_y_mm": 10.395584540887967,
+        "rolling_radius_mm": 74.90738003669028,
+        "axle_height_mm": 75.43183761907896,
+        "world_y_from_axle_mm": -5.405703961261743,
+        "step_height_mm": 75.43183761907896,
+        "point_error_mm": 3.488858185145572e-07
+      },
+      {
+        "roll_deg": -11,
+        "zone": "crown",
+        "tire_y_mm": 9.54044976882724,
+        "rolling_radius_mm": 75.0813591723832,
+        "axle_height_mm": 75.52230676963927,
+        "world_y_from_axle_mm": -4.961033879790165,
+        "step_height_mm": 75.52230676963927,
+        "point_error_mm": 4.304456029005113e-07
+      },
+      {
+        "roll_deg": -10,
+        "zone": "crown",
+        "tire_y_mm": 8.682408883346517,
+        "rolling_radius_mm": 75.2403876506104,
+        "axle_height_mm": 75.60500157831741,
+        "world_y_from_axle_mm": -4.514852619340189,
+        "step_height_mm": 75.60500157831743,
+        "point_error_mm": 6.092374030325959e-08
+      },
+      {
+        "roll_deg": -9,
+        "zone": "crown",
+        "tire_y_mm": 7.821723252011544,
+        "rolling_radius_mm": 75.38441702975689,
+        "axle_height_mm": 75.67989685547359,
+        "world_y_from_axle_mm": -4.0672960910460025,
+        "step_height_mm": 75.6798968554736,
+        "point_error_mm": 2.2228674209535937e-07
+      },
+      {
+        "roll_deg": -8,
+        "zone": "crown",
+        "tire_y_mm": 6.958655048003272,
+        "rolling_radius_mm": 75.51340343707852,
+        "axle_height_mm": 75.74696978728083,
+        "world_y_from_axle_mm": -3.618500624961702,
+        "step_height_mm": 75.74696978728085,
+        "point_error_mm": 5.32900164010104e-08
+      },
+      {
+        "roll_deg": -7,
+        "zone": "crown",
+        "tire_y_mm": 6.093467170257374,
+        "rolling_radius_mm": 75.6273075820661,
+        "axle_height_mm": 75.80619994267437,
+        "world_y_from_axle_mm": -3.168602928533833,
+        "step_height_mm": 75.8061999426744,
+        "point_error_mm": 3.9223393859788017e-07
+      },
+      {
+        "roll_deg": -6,
+        "zone": "crown",
+        "tire_y_mm": 5.226423163382673,
+        "rolling_radius_mm": 75.72609476841367,
+        "axle_height_mm": 75.8575692795751,
+        "world_y_from_axle_mm": -2.717740044958992,
+        "step_height_mm": 75.85756927957512,
+        "point_error_mm": 3.392610745797225e-07
+      },
+      {
+        "roll_deg": -5,
+        "zone": "crown",
+        "tire_y_mm": 4.357787137382909,
+        "rolling_radius_mm": 75.80973490458729,
+        "axle_height_mm": 75.90106215038539,
+        "world_y_from_axle_mm": -2.2660493114391125,
+        "step_height_mm": 75.9010621503854,
+        "point_error_mm": 5.697324881593152e-07
+      },
+      {
+        "roll_deg": -4,
+        "zone": "crown",
+        "tire_y_mm": 3.487823687206265,
+        "rolling_radius_mm": 75.87820251299121,
+        "axle_height_mm": 75.93666530675542,
+        "world_y_from_axle_mm": -1.813668317347258,
+        "step_height_mm": 75.93666530675375,
+        "point_error_mm": 1.3043659456515129e-05
+      },
+      {
+        "roll_deg": -3,
+        "zone": "crown",
+        "tire_y_mm": 2.6167978121471918,
+        "rolling_radius_mm": 75.9314767377287,
+        "axle_height_mm": 75.96436790361892,
+        "world_y_from_axle_mm": -1.3607348623165403,
+        "step_height_mm": 75.96436790361567,
+        "point_error_mm": 1.6428938300035782e-05
+      },
+      {
+        "roll_deg": -2,
+        "zone": "crown",
+        "tire_y_mm": 1.7449748351250485,
+        "rolling_radius_mm": 75.96954135095478,
+        "axle_height_mm": 75.98416150249649,
+        "world_y_from_axle_mm": -0.9073869142650253,
+        "step_height_mm": 75.98416150249328,
+        "point_error_mm": 1.598771813536826e-05
+      },
+      {
+        "roll_deg": -1,
+        "zone": "crown",
+        "tire_y_mm": 0.8726203218641756,
+        "rolling_radius_mm": 75.99238475781956,
+        "axle_height_mm": 75.99604007406617,
+        "world_y_from_axle_mm": -0.4537625673693714,
+        "step_height_mm": 75.99604007405924,
+        "point_error_mm": 2.2520548654934613e-05
+      },
+      {
+        "roll_deg": 0,
+        "zone": "crown",
+        "tire_y_mm": 0.0,
+        "rolling_radius_mm": 76.0,
+        "axle_height_mm": 76.0,
+        "world_y_from_axle_mm": 0.0,
+        "step_height_mm": 76.0,
+        "point_error_mm": 3.126871296081309e-07
+      },
+      {
+        "roll_deg": 1,
+        "zone": "crown",
+        "tire_y_mm": -0.8726203218641756,
+        "rolling_radius_mm": 75.99238475781956,
+        "axle_height_mm": 75.99604007406617,
+        "world_y_from_axle_mm": 0.4537625673693714,
+        "step_height_mm": 75.99604007405927,
+        "point_error_mm": 2.2514309905399304e-05
+      },
+      {
+        "roll_deg": 2,
+        "zone": "crown",
+        "tire_y_mm": -1.7449748351250485,
+        "rolling_radius_mm": 75.96954135095478,
+        "axle_height_mm": 75.98416150249649,
+        "world_y_from_axle_mm": 0.9073869142650253,
+        "step_height_mm": 75.9841615024933,
+        "point_error_mm": 1.5990554435099978e-05
+      },
+      {
+        "roll_deg": 3,
+        "zone": "crown",
+        "tire_y_mm": -2.6167978121471918,
+        "rolling_radius_mm": 75.9314767377287,
+        "axle_height_mm": 75.96436790361892,
+        "world_y_from_axle_mm": 1.3607348623165403,
+        "step_height_mm": 75.96436790361568,
+        "point_error_mm": 1.6428767053923558e-05
+      },
+      {
+        "roll_deg": 4,
+        "zone": "crown",
+        "tire_y_mm": -3.487823687206265,
+        "rolling_radius_mm": 75.87820251299121,
+        "axle_height_mm": 75.93666530675542,
+        "world_y_from_axle_mm": 1.813668317347258,
+        "step_height_mm": 75.93666530675374,
+        "point_error_mm": 1.3043804018468982e-05
+      },
+      {
+        "roll_deg": 5,
+        "zone": "crown",
+        "tire_y_mm": -4.357787137382909,
+        "rolling_radius_mm": 75.80973490458729,
+        "axle_height_mm": 75.90106215038539,
+        "world_y_from_axle_mm": 2.2660493114391125,
+        "step_height_mm": 75.9010621503854,
+        "point_error_mm": 9.301350022928956e-08
+      },
+      {
+        "roll_deg": 6,
+        "zone": "crown",
+        "tire_y_mm": -5.226423163382673,
+        "rolling_radius_mm": 75.72609476841367,
+        "axle_height_mm": 75.8575692795751,
+        "world_y_from_axle_mm": 2.717740044958992,
+        "step_height_mm": 75.85756927957513,
+        "point_error_mm": 7.044226471843134e-07
+      },
+      {
+        "roll_deg": 7,
+        "zone": "crown",
+        "tire_y_mm": -6.093467170257374,
+        "rolling_radius_mm": 75.6273075820661,
+        "axle_height_mm": 75.80619994267437,
+        "world_y_from_axle_mm": 3.168602928533833,
+        "step_height_mm": 75.8061999426744,
+        "point_error_mm": 8.167993160441906e-08
+      },
+      {
+        "roll_deg": 8,
+        "zone": "crown",
+        "tire_y_mm": -6.958655048003272,
+        "rolling_radius_mm": 75.51340343707852,
+        "axle_height_mm": 75.74696978728083,
+        "world_y_from_axle_mm": 3.618500624961702,
+        "step_height_mm": 75.74696978728085,
+        "point_error_mm": 1.2513045263305597e-07
+      },
+      {
+        "roll_deg": 9,
+        "zone": "crown",
+        "tire_y_mm": -7.821723252011544,
+        "rolling_radius_mm": 75.38441702975689,
+        "axle_height_mm": 75.67989685547359,
+        "world_y_from_axle_mm": 4.0672960910460025,
+        "step_height_mm": 75.6798968554736,
+        "point_error_mm": 3.709020242379365e-08
+      },
+      {
+        "roll_deg": 10,
+        "zone": "crown",
+        "tire_y_mm": -8.682408883346517,
+        "rolling_radius_mm": 75.2403876506104,
+        "axle_height_mm": 75.60500157831741,
+        "world_y_from_axle_mm": 4.514852619340189,
+        "step_height_mm": 75.60500157831741,
+        "point_error_mm": 9.234315055713451e-08
+      },
+      {
+        "roll_deg": 11,
+        "zone": "crown",
+        "tire_y_mm": -9.54044976882724,
+        "rolling_radius_mm": 75.0813591723832,
+        "axle_height_mm": 75.52230676963927,
+        "world_y_from_axle_mm": 4.961033879790165,
+        "step_height_mm": 75.52230676963927,
+        "point_error_mm": 3.163461989362556e-08
+      },
+      {
+        "roll_deg": 12,
+        "zone": "crown",
+        "tire_y_mm": -10.395584540887967,
+        "rolling_radius_mm": 74.90738003669028,
+        "axle_height_mm": 75.43183761907896,
+        "world_y_from_axle_mm": 5.405703961261743,
+        "step_height_mm": 75.43183761907898,
+        "point_error_mm": 1.728553610521959e-07
+      },
+      {
+        "roll_deg": 13,
+        "zone": "crown",
+        "tire_y_mm": -11.24755271719325,
+        "rolling_radius_mm": 74.71850323926176,
+        "axle_height_mm": 75.33362168441613,
+        "world_y_from_axle_mm": 5.848727412940491,
+        "step_height_mm": 75.33362168441614,
+        "point_error_mm": 6.026595737784513e-07
+      },
+      {
+        "roll_deg": 14,
+        "zone": "crown",
+        "tire_y_mm": -12.096094779983387,
+        "rolling_radius_mm": 74.51478631379982,
+        "axle_height_mm": 75.22768888317592,
+        "world_y_from_axle_mm": 6.28996928559136,
+        "step_height_mm": 75.22768888317593,
+        "point_error_mm": 2.6602728301697983e-07
+      },
+      {
+        "roll_deg": 15,
+        "zone": "crown",
+        "tire_y_mm": -12.940952255126037,
+        "rolling_radius_mm": 74.29629131445341,
+        "axle_height_mm": 75.11407148351579,
+        "world_y_from_axle_mm": 6.7292951726655375,
+        "step_height_mm": 75.11407148351579,
+        "point_error_mm": 2.0783733606498906e-07
+      },
+      {
+        "roll_deg": 16,
+        "zone": "crown",
+        "tire_y_mm": -13.781867790849958,
+        "rolling_radius_mm": 74.06308479691594,
+        "axle_height_mm": 74.99280409439629,
+        "world_y_from_axle_mm": 7.1665712512419795,
+        "step_height_mm": 74.99280409439632,
+        "point_error_mm": 2.3941196828726253e-07
+      },
+      {
+        "roll_deg": 17,
+        "zone": "crown",
+        "tire_y_mm": -14.618585236136838,
+        "rolling_radius_mm": 73.81523779815177,
+        "axle_height_mm": 74.86392365503892,
+        "world_y_from_axle_mm": 7.601664322791157,
+        "step_height_mm": 74.86392365503895,
+        "point_error_mm": 3.636934143484357e-07
+      },
+      {
+        "roll_deg": 18,
+        "zone": "crown",
+        "tire_y_mm": -15.450849718747369,
+        "rolling_radius_mm": 73.55282581475768,
+        "axle_height_mm": 74.727469423674,
+        "world_y_from_axle_mm": 8.034441853748634,
+        "step_height_mm": 74.727469423674,
+        "point_error_mm": 2.803058929695138e-07
+      },
+      {
+        "roll_deg": 19,
+        "zone": "crown",
+        "tire_y_mm": -16.278407722857835,
+        "rolling_radius_mm": 73.27592877996585,
+        "axle_height_mm": 74.58348296558225,
+        "world_y_from_axle_mm": 8.464772015886076,
+        "step_height_mm": 74.58348296558226,
+        "point_error_mm": 2.599557995259823e-07
+      },
+      {
+        "roll_deg": 20,
+        "zone": "crown",
+        "tire_y_mm": -17.101007166283434,
+        "rolling_radius_mm": 72.98463103929542,
+        "axle_height_mm": 74.43200814043362,
+        "world_y_from_axle_mm": 8.892523726467388,
+        "step_height_mm": 74.43200814043365,
+        "point_error_mm": 2.1458114095355093e-07
+      },
+      {
+        "roll_deg": 21,
+        "zone": "crown",
+        "tire_y_mm": -17.918397477265014,
+        "rolling_radius_mm": 72.67902132486009,
+        "axle_height_mm": 74.27309108892725,
+        "world_y_from_axle_mm": 9.317566688177806,
+        "step_height_mm": 74.27309108892726,
+        "point_error_mm": 2.0846746379880876e-07
+      },
+      {
+        "roll_deg": 21.84475748576327,
+        "zone": "crown",
+        "tire_y_mm": -18.6046511627907,
+        "rolling_radius_mm": 72.40977219412815,
+        "axle_height_mm": 74.13308154094665,
+        "world_y_from_axle_mm": 9.674418604651162,
+        "step_height_mm": 74.13308154094624,
+        "point_error_mm": 7.253648706033473e-13
+      },
+      {
+        "roll_deg": 22,
+        "zone": "shoulder",
+        "tire_y_mm": -18.622246153911384,
+        "rolling_radius_mm": 72.40269106891772,
+        "axle_height_mm": 74.10662237975677,
+        "world_y_from_axle_mm": 9.856279485796854,
+        "step_height_mm": 74.10662237975592,
+        "point_error_mm": 2.9513061420342024e-06
+      },
+      {
+        "roll_deg": 23,
+        "zone": "shoulder",
+        "tire_y_mm": -18.735117899424917,
+        "rolling_radius_mm": 72.35593806111729,
+        "axle_height_mm": 73.92438592058451,
+        "world_y_from_axle_mm": 11.025950375096027,
+        "step_height_mm": 73.92438592058431,
+        "point_error_mm": 4.672473039481931e-07
+      },
+      {
+        "roll_deg": 24,
+        "zone": "shoulder",
+        "tire_y_mm": -18.847156501530602,
+        "rolling_radius_mm": 72.30722229044841,
+        "axle_height_mm": 73.72176364514976,
+        "world_y_from_axle_mm": 12.192262653100165,
+        "step_height_mm": 73.7217636451436,
+        "point_error_mm": 1.086830020152487e-05
+      },
+      {
+        "roll_deg": 25,
+        "zone": "shoulder",
+        "tire_y_mm": -18.958327832184896,
+        "rolling_radius_mm": 72.25655859620676,
+        "axle_height_mm": 73.49881727416047,
+        "world_y_from_axle_mm": 13.354861049791072,
+        "step_height_mm": 73.49881727416029,
+        "point_error_mm": 5.015443605739909e-07
+      },
+      {
+        "roll_deg": 26,
+        "zone": "shoulder",
+        "tire_y_mm": -19.068598027523542,
+        "rolling_radius_mm": 72.20396241104437,
+        "axle_height_mm": 73.25561471924097,
+        "world_y_from_axle_mm": 14.513391426434762,
+        "step_height_mm": 73.25561471924078,
+        "point_error_mm": 3.739800869775411e-07
+      },
+      {
+        "roll_deg": 27,
+        "zone": "shoulder",
+        "tire_y_mm": -19.177933498176827,
+        "rolling_radius_mm": 72.14944975626878,
+        "axle_height_mm": 72.99223006224543,
+        "world_y_from_axle_mm": 15.667500883455578,
+        "step_height_mm": 72.99223006224526,
+        "point_error_mm": 2.1478086024365712e-07
+      },
+      {
+        "roll_deg": 28,
+        "zone": "shoulder",
+        "tire_y_mm": -19.286300939501235,
+        "rolling_radius_mm": 72.09303723696269,
+        "axle_height_mm": 72.70874353269184,
+        "world_y_from_axle_mm": 16.81683786793281,
+        "step_height_mm": 72.70874353269159,
+        "point_error_mm": 1.080649907970773e-06
+      },
+      {
+        "roll_deg": 29,
+        "zone": "shoulder",
+        "tire_y_mm": -19.39366734172436,
+        "rolling_radius_mm": 72.03474203692598,
+        "axle_height_mm": 72.4052414833233,
+        "world_y_from_axle_mm": 17.96105228068711,
+        "step_height_mm": 72.40524148332291,
+        "point_error_mm": 2.7630785778172275e-06
+      },
+      {
+        "roll_deg": 30,
+        "zone": "shoulder",
+        "tire_y_mm": -19.5,
+        "rolling_radius_mm": 71.97458191344127,
+        "axle_height_mm": 72.08181636380414,
+        "world_y_from_axle_mm": 19.099795582924074,
+        "step_height_mm": 72.0818163638038,
+        "point_error_mm": 3.101290629343324e-06
+      }
+    ]
+  },
+  "A": {
+    "route": "A",
+    "status": "geometric_candidate_only",
+    "spacer_lengths_mm": [
+      1,
+      6.0,
+      12.100000000000001
+    ],
+    "stack_mm": 82.0,
+    "seat_coordinates_y_mm": [
+      -23.0,
+      28.9
+    ],
+    "between_tire_and_60T_mm": 6.0,
+    "hub_to_right_bearing_mm": 12.100000000000001,
+    "closed_tire_envelope_distances_mm": {
+      "滚动轮 60T 从动轮": 6.0,
+      "滚动轮 459 mm 节线同步带": 7.0,
+      "M1_左一体化承力叉臂总成": 18.0,
+      "M1_右一体化承力叉臂总成": 18.0,
+      "M2_后跨桥与弧形M6C12摇篮（含编码器尾舱）": 16.533621,
+      "M3_前跨桥与主动轴龙门总成": 16.033667
+    },
+    "crowned_tire_distances_mm": {
+      "滚动轮 60T 从动轮": 23.723393,
+      "滚动轮 459 mm 节线同步带": 7.0,
+      "M1_左一体化承力叉臂总成": 26.0,
+      "M1_右一体化承力叉臂总成": 26.0,
+      "M2_后跨桥与弧形M6C12摇篮（含编码器尾舱）": 19.5,
+      "M3_前跨桥与主动轴龙门总成": 19.5
+    },
+    "parts_replaced": 8,
+    "kept_original_parts": 159,
+    "new_parts": [
+      {
+        "name": "WHEELTEC Ø152×46 圆冠蜂窝轮 R50 含轮辋 · 试配",
+        "mass_budget_g": 760.4
+      },
+      {
+        "name": "原装抱紧联轴器 · 假定通孔Ø12",
+        "mass_budget_g": 69.6
+      },
+      {
+        "name": "Ø12 贯通轮轴 · 双槽试配",
+        "mass_budget_g": 113.6170183716914
+      },
+      {
+        "name": "轮毂传扭键 · 长16待核",
+        "mass_budget_g": 2.0095999999999994
+      },
+      {
+        "name": "左内圈隔套 L1 · 试配",
+        "mass_budget_g": 0.2375044046113883
+      },
+      {
+        "name": "带轮至轮毂隔套 L6 · 试配",
+        "mass_budget_g": 1.4250264276683293
+      },
+      {
+        "name": "轮毂至右内圈隔套 L12.1 · 试配",
+        "mass_budget_g": 2.8738032957977984
+      }
+    ],
+    "tested_pairs_including_bbox_rejects": 1134,
+    "overlaps_above_0.0001_mm3": [],
+    "step_readback_bounds_and_volume": "wheel_A.step",
+    "step_components": 21
+  },
+  "B": {
+    "route": "B",
+    "status": "geometric_candidate_only",
+    "spacer_lengths_mm": [
+      1,
+      6.0,
+      21.0
+    ],
+    "stack_mm": 82.0,
+    "seat_coordinates_y_mm": [
+      -23.0,
+      20.0
+    ],
+    "between_tire_and_60T_mm": 6.0,
+    "hub_to_right_bearing_mm": 21.0,
+    "closed_tire_envelope_distances_mm": {
+      "滚动轮 60T 从动轮": 6.0,
+      "滚动轮 459 mm 节线同步带": 7.0,
+      "M1_左一体化承力叉臂总成": 18.0,
+      "M1_右一体化承力叉臂总成": 18.0,
+      "M2_后跨桥与弧形M6C12摇篮（含编码器尾舱）": 16.533621,
+      "M3_前跨桥与主动轴龙门总成": 16.033667
+    },
+    "crowned_tire_distances_mm": {
+      "滚动轮 60T 从动轮": 23.723393,
+      "滚动轮 459 mm 节线同步带": 7.0,
+      "M1_左一体化承力叉臂总成": 26.0,
+      "M1_右一体化承力叉臂总成": 26.0,
+      "M2_后跨桥与弧形M6C12摇篮（含编码器尾舱）": 19.5,
+      "M3_前跨桥与主动轴龙门总成": 19.5
+    },
+    "parts_replaced": 8,
+    "kept_original_parts": 159,
+    "new_parts": [
+      {
+        "name": "WHEELTEC Ø152×46 圆冠蜂窝轮 R50 含轮辋 · 试配",
+        "mass_budget_g": 760.4
+      },
+      {
+        "name": "替换短法兰 · 假定通孔Ø12",
+        "mass_budget_g": 52.89016408396836
+      },
+      {
+        "name": "Ø12 贯通轮轴 · 双槽试配",
+        "mass_budget_g": 113.76691941634895
+      },
+      {
+        "name": "轮毂传扭键 · 长14待核",
+        "mass_budget_g": 1.7584
+      },
+      {
+        "name": "左内圈隔套 L1 · 试配",
+        "mass_budget_g": 0.2375044046113883
+      },
+      {
+        "name": "带轮至轮毂隔套 L6 · 试配",
+        "mass_budget_g": 1.4250264276683293
+      },
+      {
+        "name": "轮毂至右内圈隔套 L21 · 试配",
+        "mass_budget_g": 4.987592496839155
+      }
+    ],
+    "tested_pairs_including_bbox_rejects": 1134,
+    "overlaps_above_0.0001_mm3": [],
+    "step_readback_bounds_and_volume": "wheel_B.step",
+    "step_components": 21
+  }
+}

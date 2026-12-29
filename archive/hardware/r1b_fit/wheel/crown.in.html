@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle · 圆冠蜂窝轮</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:14px/1.55 var(--font-sans,system-ui),"Microsoft YaHei",sans-serif;color:var(--foreground,#192e41)}
+main{max-width:970px;margin:auto}section{min-width:0}.views{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,1fr);gap:18px;align-items:center}.studio{position:relative;overflow:hidden;padding:16px;isolation:isolate;background:radial-gradient(ellipse at 52% 40%,#fff 0%,#f1f4f6 43%,#dde4e9 100%);border-radius:var(--radius,13px);height:clamp(340px,51vw,430px);color:#213848}
+#canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}#canvas:active{cursor:grabbing}
+button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;border-radius:5px;background:none;padding:4px 9px;font-size:13px}
+button:focus-visible,input:focus-visible{outline:2px solid #20a39f}button[aria-pressed=true]{background:#254952;color:#fff}
+nav{display:flex;align-items:center;gap:2px;position:absolute;bottom:13px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:8px;padding:3px;background:#ffffffdb;box-shadow:0 1px 5px #13273814}
+.controls{position:absolute;display:flex;justify-content:space-between;align-items:center;top:11px;left:14px;right:11px;pointer-events:none}
+.controls button{pointer-events:auto;border:1px solid #9cadb855;font-size:12px;background:#ffffff88;padding:4px 7px}.controls button[aria-pressed=true]{color:#154647;border-color:#a4c3c2;background:#eef8f7}
+h1,h2,p{margin:0}h1{font-size:15px;letter-spacing:.01em}h2{font-size:14px;font-weight:600}
+.sub{font-size:12px;opacity:.72}#section{width:100%;max-height:226px;display:block;overflow:visible}
+.readouts{display:flex;align-items:baseline;gap:9px;justify-content:space-between;font-size:12px;flex-wrap:wrap}
+.readouts div{display:grid}b,output{font-variant-numeric:tabular-nums}b{font-size:17px;font-weight:590}b small{font-size:12px;font-weight:400}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}input[type=range]{accent-color:#13847e;flex:1;min-width:64px;margin:0}#zero{color:inherit;border:1px solid var(--border,#c5d0d6);background:transparent;padding:2px 8px}
+#degrees{min-width:36px;text-align:right;font-weight:620}form{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--border,#ccd5db)}
+.legend{display:flex;gap:13px;margin-top:6px;font-size:13px;flex-wrap:wrap}.key{display:inline-flex;align-items:center;gap:6px}.key::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--swatch)}
+#message{position:absolute;inset:26% 12% auto;display:none}footer{margin-top:10px}
+@media(max-width:570px){.views{grid-template-columns:1fr;gap:14px}.studio{height:305px}#section{max-height:182px}.readouts b{font-size:16px}.legend{margin-top:1px}.legend,.line{font-size:13px}form{margin-top:9px;padding-top:8px}}
+@media(prefers-color-scheme:dark){body{color:var(--foreground,#dce8ef)}}
+</style></head><body>
+<main><div class="views">
+<section class="studio" aria-label="三维轮胎"><canvas id="canvas" aria-label="可拖动旋转的圆冠轮胎"></canvas>
+<div class="controls"><h1 id="label"></h1><button id="pattern" type="button" aria-pressed="true">示意胎纹</button></div>
+<p id="message">当前环境没有 WebGL。可查看下方的圆冠剖面，或用 CAD 打开随附的 STEP。</p>
+<nav aria-label="轮胎视图"><button data-view="iso" aria-pressed="true">斜视</button><button data-view="front">正视</button><button data-view="side">侧视</button><button id="bare" aria-pressed="false">只看胎体</button></nav>
+</section>
+<section><div class="line"><h2>接地截面</h2><span class="sub">沿轮轴剖切 · mm</span></div>
+<div class="legend"><span class="key" style="--swatch:#19a49a" id="crownKey"></span><span class="key" style="--swatch:#e9a13b" id="shoulderKey"></span></div>
+<svg id="section" role="img" aria-label="圆冠胎面与地面的切点" viewBox="0 0 288 186">
+<defs><pattern id="sectionHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="currentColor" opacity=".16" stroke-width="1.4"/></pattern></defs>
+<path d="M12 165H276" stroke="currentColor" opacity=".5"/><path d="M12 165H276V173H12Z" fill="url(#sectionHatch)"/>
+<g id="piece"><path id="body" fill="#384653" fill-rule="evenodd"/><path id="rim" fill="#adbac4"/>
+<path id="centre" fill="none" stroke="white" opacity=".7" stroke-width=".23" stroke-dasharray="1 1"/>
+<path id="crownArc" fill="none" stroke="#19a49a" stroke-width=".85"/><path id="shoulders" fill="none" stroke="#e9a13b" stroke-width=".85"/></g>
+<circle id="dot" cy="165" r="4.4" fill="#e96841" stroke="white" stroke-width="1.6"/>
+</svg>
+<div class="readouts"><div><span class="sub">接触区域</span><b id="zone"></b></div><div><span class="sub">接触点距胎中</span><b><span id="offset"></span> <small>mm</small></b></div><div><span class="sub">轴心离地</span><b><span id="height"></span> <small>mm</small></b></div></div>
+<form class="line" onsubmit="return false"><label for="tilt">侧倾</label><input id="tilt" type="range" min="-30" max="30" value="0" step=".5"><output id="degrees" for="tilt">0°</output><button type="button" id="zero">回正</button></form>
+</section></div>
+<footer class="sub">拖动模型可旋转。圆弧和侧孔尺寸为试配估计，按刚性轮胎计算，未计受载压缩。示意胎纹只用于显示。</footer>
+</main>
+<script>/* THREE */</script>
+<script>/* MATERIAL */</script>
+<script>
+const data=/* MODEL */;
+const el=id=>document.getElementById(id), P=data.profile, [ys,rs]=P.shoulder_center_y_r_mm;
+const W=P.width_mm/2, R=P.diameter_mm/2, rc=P.crown_radius_mm, r=P.shoulder_radius_mm;
+const a0=P.join_normal_deg*Math.PI/180, root=P.rim_radius_mm;
+el('label').textContent='Ø'+P.diameter_mm+' × '+P.width_mm+' 圆冠胎';
+el('crownKey').textContent='主冠 R'+rc;el('shoulderKey').textContent='胎肩 R'+r;
+function meridian(a){
+  const inner=Math.abs(a)<=a0;
+  return [inner?rc*Math.sin(a):Math.sign(a)*ys+r*Math.sin(a),
+          inner?P.crown_center_r_mm+rc*Math.cos(a):rs+r*Math.cos(a)];
+}
+const arc=(s,e,rad)=>'M'+meridian(s).join(' ')+' A'+rad+' '+rad+' 0 0 0 '+meridian(e).join(' ');
+el('crownArc').setAttribute('d',arc(-a0,a0,rc));
+el('shoulders').setAttribute('d',arc(-Math.PI/2,-a0,r)+arc(a0,Math.PI/2,r));
+let wall='M'+(-W)+' '+root+' '+Array.from({length:161},(_,i)=>'L'+meridian((i/160-.5)*Math.PI).join(' ')).join(' ')+'L'+W+' '+root+' Z';
+for(const [radius,rad,phase] of P.pocket_pitch_radius_hole_radius_phase){
+  const s=phase?1:-1;
+  wall+='M'+(s*W)+' '+(radius-rad)+'h'+(-s*P.pocket_depth_mm)+'v'+(2*rad)+'h'+(s*P.pocket_depth_mm)+'Z';
+}
+el('body').setAttribute('d',wall);
+el('rim').setAttribute('d','M'+(1-W)+' '+root+'h'+(2*W-2)+'v-3h'+(2-2*W)+'Z');
+el('centre').setAttribute('d','M0 '+(root-3)+'V'+R);
+let scene,camera,renderer,tire,hub,group,shade,az=-.82,pitch=.19;
+function draw(){
+  if(!renderer)return;
+  const canvas=el('canvas'), width=canvas.clientWidth, height=canvas.clientHeight;
+  if(width<1||height<1)return;
+  const half=Math.max(109,96*height/width), side=width/height*half;
+  camera.left=-side;camera.right=side;camera.top=half;camera.bottom=-half;
+  const mid=new THREE.Vector3(0,0,R-4);
+  camera.position.copy(mid).add(new THREE.Vector3(Math.cos(az)*Math.cos(pitch),-Math.sin(az)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(550));
+  camera.lookAt(mid);camera.updateProjectionMatrix();
+  renderer.render(scene,camera);
+}
+function update(){
+  const deg=Number(el('tilt').value), a=deg*Math.PI/180, [y,rad]=meridian(-a);
+  const height=rad*Math.cos(a)-y*Math.sin(a), shift=y*Math.cos(a)+rad*Math.sin(a);
+  const k=4.05, cx=144-k*((root+R)/2)*Math.sin(a);
+  el('piece').setAttribute('transform','translate('+cx+' '+(165-height*k)+') scale('+k+') rotate('+(-deg)+')');
+  el('dot').setAttribute('cx',cx+shift*k);
+  el('zone').textContent=Math.abs(a)<=a0?'主冠':'胎肩';
+  el('offset').textContent=Math.abs(y).toFixed(2);
+  el('height').textContent=height.toFixed(2);
+  el('degrees').textContent=deg+'°';
+  if(group){
+    group.rotation.x=a;group.position.z=height;
+    shade.position.y=shift;
+    draw();
+  }
+}
+el('tilt').oninput=update;
+el('zero').onclick=()=>{el('tilt').value=0;update()};
+update();
+function boot(){
+  const canvas=el('canvas');
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})||canvas.getContext('webgl',{alpha:true,antialias:true});
+  if(!gl){el('message').style.display='block';return}
+  renderer=new THREE.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  camera=new THREE.OrthographicCamera(-1,1,1,-1,1,1100);camera.up.set(0,0,1);
+  scene=new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xe9f4ff,0xcbd1d9,1.54));
+  for(const [color,intensity,x,y,z] of [[0xfff6e8,2.15,220,-140,310],[0xd2e8ff,1.85,-180,210,210],[0xffffff,.73,80,240,60]]){
+    const sun=new THREE.DirectionalLight(color,intensity);
+    sun.position.set(x,y,z);scene.add(sun);
+  }
+  group=new THREE.Group();scene.add(group);
+  const object=(part,rubber)=>{
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(part.v,3));geo.setIndex(part.i);geo.computeVertexNormals();
+    const mat=rubber?wheelMaterial(geo,part,P,data.z):new THREE.MeshStandardMaterial({color:0xe4e9ed,roughness:.37,metalness:.5});
+    const obj=new THREE.Mesh(geo,mat);
+    obj.position.z=-data.z;group.add(obj);return obj;
+  };
+  tire=object(data.wheel,true);hub=object(data.coupler,false);
+  const tex=document.createElement('canvas');tex.width=tex.height=256;
+  const ctx=tex.getContext('2d'), fill=ctx.createRadialGradient(128,128,0,128,128,128);
+  for(const [stop,alpha] of [[0,.46],[.12,.31],[.37,.12],[.8,.02],[1,0]])fill.addColorStop(stop,'rgba(25,42,56,'+alpha+')');
+  ctx.fillStyle=fill;ctx.fillRect(0,0,256,256);
+  shade=new THREE.Mesh(new THREE.PlaneGeometry(197,100),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tex),transparent:true,depthWrite:false}));
+  scene.add(shade);
+  const views=[...document.querySelectorAll('[data-view]')];
+  for(const b of views)b.onclick=()=>{
+    [az,pitch]=({iso:[-.82,.19],front:[0,0],side:[-Math.PI/2,0]})[b.dataset.view];
+    for(const v of views)v.setAttribute('aria-pressed',String(v===b));draw();
+  };
+  el('bare').onclick=()=>{
+    hub.visible=!hub.visible;tire.geometry.setDrawRange(0,hub.visible?Infinity:data.wheel.tireIndices);
+    el('bare').setAttribute('aria-pressed',String(!hub.visible));
+    el('rim').style.display=hub.visible?'':'none';draw();
+  };
+  el('pattern').onclick=()=>{
+    const uniform=tire.material.userData.showTread;uniform.value=1-uniform.value;
+    el('pattern').setAttribute('aria-pressed',String(!!uniform.value));draw();
+  };
+  let drag;
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    az+=(e.clientX-drag[0])*.012; pitch=Math.min(1.48,Math.max(-1.48,pitch+(e.clientY-drag[1])*.011));
+    drag=[e.clientX,e.clientY];for(const b of views)b.setAttribute('aria-pressed','false');draw();
+  };
+  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+  const resize=()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw()};
+  new ResizeObserver(resize).observe(canvas);update();resize();
+}
+boot();
+</script></body></html>

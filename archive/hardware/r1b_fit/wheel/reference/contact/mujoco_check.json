@@ -1,0 +1,25 @@
+{
+  "mujoco": "4.1.0",
+  "poses": 363,
+  "roll_deg": [
+    -30,
+    30
+  ],
+  "roll_increment_deg": 0.5,
+  "spin_sector_fractions": [
+    0,
+    0.25,
+    0.5
+  ],
+  "worst": {
+    "roll_deg": -7.0,
+    "spin_sector_fraction": 0.5,
+    "error_mm": 0.014441112167251413
+  },
+  "mesh_sha256": {
+    "tire_crowned.step": "937b3dbdeb0746e8092de5d255f58e7e31db37e545807b4272e718a57e421d78",
+    "contact/tire_contact_m.stl": "8f8e4726d50dc124bb949e6115609a645f39d5c494f77fbbff09b8619caccecb",
+    "contact/tire_visual_m.stl": "99568e610c153a7b563f7955cfa539d348274216fd99946db093e1faaf2d23dd"
+  },
+  "scope": "Rigid support only. No physical test, deformation, friction or load model."
+}

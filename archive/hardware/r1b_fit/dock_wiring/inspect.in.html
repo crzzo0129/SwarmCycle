@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle · 电磁铁走线试配</title>
+<style>
+:root{--ink:var(--foreground,#203245);--dim:var(--muted-foreground,#606f80);--rule:var(--border,#d7dee5);--key:#147d79;--accent:#d96423}
+*{box-sizing:border-box}body{font:14px/1.55 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif);color:var(--ink);margin:0 auto;max-width:1070px}
+main{display:grid;gap:12px}header,nav,.row,footer,.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}header b{font-size:16px}header span,footer,#legend{font-size:12px;color:var(--dim)}
+a{color:var(--key);text-decoration:underline;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--rule);background:transparent;border-radius:var(--radius,8px);padding:6px 12px;line-height:1.5}
+button.active,button:hover{color:var(--key);border-color:var(--key);background:color-mix(in srgb,var(--key) 7%,transparent)}button.active{font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--key);outline-offset:3px}input{accent-color:var(--key)}input[type=range]{width:100%;flex:1;min-width:70px}
+#stage{position:relative;overflow:hidden;border-radius:var(--radius,13px);height:510px;background:radial-gradient(ellipse at 48% 45%,#fbfcfd 10%,#e9f0f3 100%);color:#243747}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#label,#legend,#tags{position:absolute;z-index:1;pointer-events:none;user-select:none}
+#label{left:15px;top:13px;color:#2d4c5c;font-weight:650;font-size:13px}
+#legend{bottom:10px;left:15px;right:15px;color:#415867;display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap}
+#legend span{display:flex;align-items:center;gap:5px}#legend i{width:9px;height:9px;border-radius:50%}
+#tags{inset:0}#tags span{position:absolute;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;padding:2px 7px;border-radius:6px;background:#ffffffed;box-shadow:0 1px 5px #15354715;border:1px solid #d3dfe5;color:#213743;transform:translate(-50%,-50%)}
+#tags span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+#reset{position:absolute;right:12px;top:10px;font-size:12px;z-index:3;color:#325467;background:#ffffffad;border-color:#cedbe0}
+.row{min-height:33px}.opts{font-size:13px;gap:6px 14px}.opts label{display:flex;align-items:center;gap:3px}
+#modebar button,.row button{font-size:13px;padding:4px 10px}
+#param{display:inline-block;font:600 14px/1.4 var(--font-mono,Consolas,monospace);min-width:4.3em;text-align:right}
+#readout{font-weight:650;line-height:1.6}#desc{font-size:13px;color:var(--dim);margin-top:4px}
+footer{border-top:1px solid var(--rule);padding-top:9px;padding-bottom:10px}#fallback{display:none}
+[hidden]{display:none!important}
+@media(max-width:600px){nav{gap:6px}button{padding:5px 8px;font-size:13px}#stage{height:391px}header b{font-size:15px}
+#tags span{font-size:11px;padding:1px 4px}#legend{gap:2px 10px;font-size:11px}#label{max-width:69%;font-size:12px}
+.row{gap:4px}.row button{padding:4px 7px;font-size:12px}#param{min-width:3.2em}#modebar button{padding:4px 8px}}
+</style></head><body><main>
+<header><b>电磁铁与连杆 · 走线试配</b><span>R1B  /  MAG4 Rev B　·　非加工图</span></header>
+<nav id="views"><button data-v="rear">后座绕轴</button><button data-v="base">原件阻挡</button><button data-v="screw">安装 M4</button><button data-v="board">接到 J3</button><button data-v="fixed">固定支臂</button></nav>
+<div id="stage"><div id="label"></div><button id="reset">重置视角</button><div id="tags"></div><div id="legend"></div>
+<div id="fallback">当前环境无法开启 WebGL，请打开<a href="section.html">可交互剖面</a>。</div></div>
+<div class="row" id="slider"><label for="control" id="caption">偏航</label><output id="param"></output><input aria-label="后摆角" id="control" type="range" min="-30" max="30" value="0" step="1"><span id="presets"></span></div>
+<div class="opts"><div id="modebar"><button data-mode="xray">透视</button> <button data-mode="slice">剖开</button> <button data-mode="solid">实体</button></div>
+<label><input id="labels" type="checkbox" checked>标注</label>
+<label id="pinOption"><input id="pin" type="checkbox" checked>销轴与衬套</label>
+<label id="mateOption"><input id="mate" type="checkbox">对接前座</label>
+<label id="tempOption"><input id="temp" type="checkbox">临时让开工具</label>
+</div>
+<div><div id="readout"></div><div id="desc"></div></div>
+<footer><span>拖动旋转 · 滚轮缩放 · 右键平移 · 双击复位</span><span><a href="section.html">平面剖检</a>　<a href="rear_trial.step">后座 STEP</a>　<a href="fixed_trial.step">固定臂 STEP</a></span></footer>
+</main>
+<script>/*THREE*/</script>
+<script>
+const DATA=/*DATA*/;
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),stage=$("stage"),range=$("control"),T=THREE, V=(...a)=>new T.Vector3(...a);
+let renderer;
+try { renderer=new T.WebGLRenderer({antialias:true,alpha:true}) }
+catch(e){$("fallback").style.display="block";$("label").hidden=$("reset").hidden=true;return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputColorSpace=T.SRGBColorSpace;stage.appendChild(renderer.domElement);
+const scene=new T.Scene(), cam=new T.OrthographicCamera(-50,50,50,-50,1,1800);
+cam.up.set(0,0,1);
+const focus=V(),up=V(0,0,1),origin=V(-128,0,295),w=DATA.wire;
+const endA=V(...w.out.at(-1)),endB=V(...w.inlet.at(-1));
+scene.add(new T.HemisphereLight(0xf6fbff,0xc4d4df,1.7));
+for(const [x,y,z,k] of [[70,-130,160,1.55],[-150,60,20,.95],[25,-40,-80,.58]]){
+ const l=new T.DirectionalLight(0xffffff,k);l.position.set(x,y,z);scene.add(l)
+}
+const obj={},outline={},base={};
+function reg(k,geometry,tint,edges=true){
+ const mat=new T.MeshStandardMaterial({color:tint,roughness:.67,metalness:.16,side:T.DoubleSide});
+ const m=new T.Mesh(geometry,mat);obj[k]=m;base[k]=tint;scene.add(m);
+ if(edges){const edge=new T.LineSegments(new T.EdgesGeometry(geometry,32),new T.LineBasicMaterial({color:0x23465b,transparent:true,opacity:.32,depthWrite:false}));m.add(edge);outline[k]=edge}
+ return m;
+}
+for(const row of DATA.parts){
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(row.v,3));g.setIndex(row.i);g.computeVertexNormals();
+ reg(row.id,g,row.color,!row.id.startsWith("W"))
+}
+const mate=reg("mate",obj.T146.geometry,"#6c87ad");
+const pivot=new T.Group();scene.add(pivot);pivot.position.copy(origin);
+const movable=["T156","ST156","157","158","159","S159","160","S160","161","S161","W01","mate"];
+for(const k of movable){let m=obj[k];pivot.add(m);m.position.copy(origin).multiplyScalar(-1)}
+mate.position.x-=320;
+function rod(k,a,b,r,color){
+ const g=new T.CylinderGeometry(r,r,b-a,32);g.rotateZ(Math.PI/2);g.translate((a+b)*.5,0,295);reg(k,g,color,false)
+}
+rod("probe",-141.94,-114,1.6,"#df4834");
+rod("openBore",-114,-87,1.6,"#2fae94");
+const sliceAlert=new T.BoxGeometry(8.2,.08,13);sliceAlert.translate(-119.9,-.05,295);
+reg("tooth",sliceAlert,"#dd6257",false);
+rod("driver",-137,-106,1.5,"#e6a52e");
+rod("fdriver",80,135.5,1.5,"#e2a231");
+const cord=reg("u",new T.BufferGeometry(),"#f16b23",false);
+const settings={
+ rear:{text:"后磁头与固定叉 · 活动线段外露",focus:[-125,0,279],wide:109,tall:103,az:-.38,el:-.26,mode:"xray"},
+ base:{text:"R1B 原件 · 直穿检查",focus:[-126,0,295],wide:101,tall:66,az:0,el:0,mode:"slice"},
+ screw:{text:"MF-057 试配 · 装衬套前",focus:[-132,0,295],wide:84,tall:70,az:.18,el:.15,mode:"slice"},
+ board:{text:"后磁铁 → M6 上框 → J3",focus:[-115,10,278],wide:131,tall:108,az:.52,el:-.36,mode:"xray"},
+ fixed:{text:"前固定臂 · 对角剖面",focus:[131,0,295],wide:116,tall:97,az:0,el:-.7854,mode:"slice"}
+};
+let view="rear",mode="xray",az=0,el=0,zoom=1,yawDeg=0,screwStep=48,tags=[],A=endA.clone(),B=endB.clone(),Ubottom;
+function show(key,opacity=1,color){
+ let id=mode==="slice" && obj["S"+key] ? "S"+key : key;
+ let m=obj[id],mat=m.material;
+ mat.color.set(color||base[id]);m.visible=true;mat.opacity=opacity;mat.transparent=opacity<1;mat.depthWrite=opacity===1;
+ mat.side=opacity<1?T.FrontSide:T.DoubleSide;
+ m.renderOrder=opacity<1?2:0;
+ if(outline[id])outline[id].material.opacity=opacity<1?.28:.36;
+ return m
+}
+function tag(pt,name,color,dx=0,dy=0){
+ let span=document.createElement("span");span.textContent=name;span.style.setProperty("--dot",color);
+ $("tags").appendChild(span);tags.push({span,pt,dx,dy})
+}
+function pose(p){return p.clone().sub(origin).applyAxisAngle(up,pivot.rotation.z).add(origin)}
+function rebuildU(){
+ A=pose(endA);
+ const radial=A.clone().sub(endB);radial.z=0;
+ const r=radial.length()*.5, z=(A.z+B.z+Math.PI*r-w.length)*.5;
+ const mid=A.clone().add(B).multiplyScalar(.5);mid.z=z;
+ Ubottom=mid.clone();Ubottom.z-=r;
+ class Wire extends T.Curve{
+  getPoint(u,target=V()){
+   let s=u*w.length,la=A.z-z;
+   if(s<=la)return target.copy(A).addScaledVector(up,-s);
+   s-=la;if(s>=Math.PI*r){target.copy(B);target.z=z+s-Math.PI*r;return target}
+   return target.copy(mid).addScaledVector(radial,.5*Math.cos(s/r)).addScaledVector(up,-r*Math.sin(s/r))
+  }
+ }
+ cord.geometry.dispose();cord.geometry=new T.TubeGeometry(new Wire(),104,w.jacket,18,false);show("u");
+ return r;
+}
+function legend(items){
+ $("legend").replaceChildren();
+ for(const [name,color] of items){
+  let span=document.createElement("span"),i=document.createElement("i");i.style.background=color;span.append(i,name);$("legend").append(span)
+ }
+}
+function updateCam(){
+ let ww=stage.clientWidth,hh=stage.clientHeight,aspect=ww/hh,set=settings[view];
+ renderer.setSize(ww,hh,false);
+ let more=$("mate").checked&&view==="rear";
+ let h=Math.max(set.tall,(set.wide+(more?79:0))/aspect)/zoom;
+ cam.left=-h*aspect/2;cam.right=h*aspect/2;cam.top=h/2;cam.bottom=-h/2;cam.updateProjectionMatrix();
+ cam.position.copy(focus).addScaledVector(V(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)),450);
+ cam.lookAt(focus);cam.updateMatrixWorld();renderer.render(scene,cam);
+ $("tags").hidden=!$("labels").checked;
+ const scale=Math.min(1,ww/600);
+ for(const {span,pt,dx,dy} of tags){
+  let p=pt.clone().project(cam);
+  span.hidden=Math.abs(p.x)>.99||Math.abs(p.y)>.99;
+  span.style.left=Math.max(44,Math.min(ww-44,(1+p.x)*ww/2+dx*scale))+"px";
+  span.style.top=Math.max(35,Math.min(hh-41,(1-p.y)*hh/2+dy*scale))+"px"
+ }
+}
+function reset(){
+ let o=settings[view];focus.set(...o.focus);az=o.az;el=o.el;zoom=1;
+ if($("mate").checked&&view==="rear")focus.x-=33;
+ updateCam()
+}
+function refresh(){
+ const see=mode==="xray", rear=view==="rear"||view==="board", bolt=view==="screw", baseView=view==="base";
+ $("tags").replaceChildren();tags=[];
+ for(let m of Object.values(obj))m.visible=false;
+ pivot.rotation.z=rear?yawDeg*Math.PI/180:0;
+ obj["158"].rotation.set(0,0,0);obj["158"].position.copy(origin).multiplyScalar(-1);
+ const pin=$("pin").checked;
+ let text="",desc="";
+ if(rear||baseView){
+  show(baseView?"155":"T155",see?.29:1);show(baseView?"156":"T156",see?.26:1);
+  show("158",1,"#a14836");show("159",see?.72:1);show("160");show("161");
+  if(!baseView||pin){show("157");show("162",1,"#c38d37");show("163")}
+  if(mode!=="slice")for(let n=164;n<=167;n++)show(String(n))
+ }
+ if(rear){
+  const r=rebuildU();show("W01");show("W03");
+  $("param").textContent=(yawDeg>0?"+":"")+yawDeg+"°";
+  if(view==="board"){
+   show("T42",see?.25:.85);
+   for(const k of ["TB97","TB108","W04","W05","B76","B77","B78","B79","B80","B81"])show(k);
+   tag(V(-73,39,261),"J3","#10694c",0,-22);tag(V(-88,0,295),"机架进线","#41809c",25,-24);
+   tag(Ubottom,"78 mm","#ed7729",0,20);
+   text="线芯继续到 J3.1 与 J3.2，路径约 235 / 240 mm";
+   desc="只显示 M6 局部、J3 插头及板座。红线标示 VMAG，蓝线标示独立的 SW_B 回线。模型没有包含剥线、压接和检修余量。";
+   legend([["线束包络","#ef8235"],["J3.1","#e05050"],["J3.2","#4263af"],["板端","#287b58"]])
+  }else{
+   if($("mate").checked)show("mate",.24);
+   tag(A,"A 随动","#e26c22",-16,14);tag(B,"B 固定","#e26c22",23,13);
+   tag(origin.clone().add(V(0,0,12)),"Ø6 销","#b88431",4,-24);
+   tag(Ubottom,"R "+r.toFixed(1),"#ed7729",0,21);
+   text="两导口间 78 mm　·　当前自由弯 R "+r.toFixed(1)+" mm";
+   desc="橙色段从磁座侧面引出，沿摆头的斜下角下行。U 形段绕过销轴下方，在固定叉底部转回中央孔。导口内径 4.6 mm，线束按 3.2 mm 试配。";
+   legend([["摆头","#287977"],["固定叉","#448dad"],["线束","#ed7729"],["后锁螺钉","#a14836"]])
+  }
+ }else if(baseView){
+  show("probe",.70);show("openBore",.8);if(mode==="slice")show("tooth",.82)
+  tag(V(-120,0,295),"实心 8.2","#bb4b43",23,-55);tag(V(-139,0,295),"M4×8","#a14836",-17,50);
+  if(pin)tag(V(-128,0,306),"Ø6 销","#b88431",-9,-22);
+  text=pin?"中央路径被限位齿、衬套、竖销和 M4 阻断":"拆去衬套和销轴后，MF-057 仍有 8.2 mm 实心段";
+  desc="绿色细杆可穿过固定叉。红色细杆表示受阻的直穿路线，剖面红色块表示 8.2 mm 实心段。画面计入了原生 A09 中缺少的背锁螺钉。";
+  legend([["原摆头","#287977"],["原固定叉","#448dad"],["叉内通路","#2fae94"],["受阻段","#df4834"]])
+ }else if(bolt){
+  show("T156",see?.26:1);show("159",see?.60:1);show("160");show("161");
+  let b=show("158",1,"#cd5437");
+  const t=screwStep/100,d=t<.2?90:Math.max(0,(.70-t)*180),rad=d*Math.PI/180;
+  const slide=Math.max(0,(t-.7)/.30)*10.4,rx=9+1.4*Math.cos(rad)-slide;
+  const dst=V(-137+rx,0,295+7.7*Math.sin(rad)+Math.max(0,.2-t)*62);
+  const offset=V(-137,0,295).applyAxisAngle(V(0,1,0),-rad);
+  b.position.copy(dst).sub(offset).sub(origin);b.rotation.y=-rad;
+  if(t>=.7 && t<1)show("driver").position.x=rx;
+  tag(dst,"M4×8","#ca5135",-5,-24);tag(V(-119,0,295),"工具孔","#b57f28",26,31);
+  $("param").textContent=d>0?Math.round(d)+"°":slide.toFixed(1)+" mm";
+  text=t<.2?"① 从上方衬套孔放入螺钉":t<.7?"② 在 Ø8 孔内转平螺钉":t<.999?"③ 通过候选工具孔推入，接近磁铁时旋紧":"④ 退出工具，再装衬套、钢销和卡簧";
+  desc="试配齿宽 6.70 mm，Ø3.6 工具孔边各余约 1.55 mm。齿强度待测。Ø3 圆杆代表工具包络，只检查几何位置，未模拟螺纹、扭矩或内六角。";
+  legend([["MF-057 试配","#287977"],["M4×8","#cd5437"],["工具量规","#e6a52e"]])
+ }else{
+  const tmp=$("temp").checked;
+  show("T146",see?.27:1);show("147",1,"#a14836");show("148",see?.7:1);show("149");show("150");
+  show(tmp?"WT":"WF");
+  if(tmp)show("fdriver");
+  tag(V(137,0,295),"M4×10","#a14836",-5,-39);
+  tag(V(108,2,293),"让位槽","#e26c22",-15,32);
+  text=tmp?"拧紧时，线束暂移至偏置 5 mm 的槽内":"紧固后让线束回中，经 Ø8 主孔进入机架";
+  desc="前座示例。先预放 M4，再引入两根未装端子的线，避免螺钉头把线堵住。左右臂沿用同一思路，两侧互为翻转件。";
+  legend([["前支臂","#448dad"],["线束","#ed7729"],["背锁螺钉","#a14836"],...(tmp?[["工具量规","#e6a52e"]]:[])])
+ }
+ $("label").textContent=settings[view].text;$("readout").textContent=text;$("desc").textContent=desc;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+ updateCam()
+}
+function change(next){
+ view=next;mode=settings[view].mode;const bolt=view==="screw";
+ document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v===view));
+ $("slider").hidden=view==="base"||view==="fixed";
+ $("pinOption").hidden=view!=="base";$("tempOption").hidden=view!=="fixed";$("mateOption").hidden=view!=="rear";
+ $("caption").textContent=bolt?"装配":"偏航";range.setAttribute("aria-label",bolt?"螺钉装配进度":"后摆角");
+ range.min=bolt?0:-30;range.max=bolt?100:30;range.value=bolt?screwStep:yawDeg;
+ $("presets").replaceChildren();
+ for(const [n,name] of (bolt?[[0,"放入"],[41,"转动"],[70,"转平"],[100,"到位"]]:[[-30,"−30°"],[0,"回正"],[30,"+30°"]])){
+  const btn=document.createElement("button");btn.textContent=name;btn.onclick=()=>{range.value=n;range.oninput()};$("presets").append(btn)
+ }
+ refresh();reset()
+}
+for(let b of document.querySelectorAll("[data-v]"))b.onclick=()=>change(b.dataset.v);
+for(let b of document.querySelectorAll("[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;refresh()};
+$("labels").onchange=updateCam;$("temp").onchange=$("pin").onchange=refresh;
+$("mate").onchange=()=>{refresh();reset()};
+range.oninput=()=>{if(view==="screw")screwStep=+range.value;else yawDeg=+range.value;refresh()};
+const cv=renderer.domElement;let drag;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey}};
+cv.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ let x=e.clientX-drag.x,y=e.clientY-drag.y;
+ if(drag.pan){
+  let factor=(cam.top-cam.bottom)/stage.clientHeight;
+  focus.addScaledVector(V().setFromMatrixColumn(cam.matrixWorld,0),-factor*x);
+  focus.addScaledVector(V().setFromMatrixColumn(cam.matrixWorld,1),factor*y)
+ }else{
+  az-=x*.009;el=Math.max(-1.55,Math.min(1.55,el+y*.009))
+ }
+ drag.x=e.clientX;drag.y=e.clientY;updateCam()
+};
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+cv.oncontextmenu=e=>e.preventDefault();
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(6,Math.max(.45,zoom*Math.exp(-e.deltaY*.001)));updateCam()},{passive:false});
+$("reset").onclick=cv.ondblclick=reset;
+window.addEventListener("resize",updateCam);
+change("rear");
+})();
+</script></body></html>

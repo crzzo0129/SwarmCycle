@@ -1,0 +1,14 @@
+{
+  "source_sha256": "2a860b17a126d0bd7e2efde46edf8262dab8b3156f4e7d3264a2189dcaad3022",
+  "units": "mm",
+  "use": "unloaded fit only",
+  "diameter": 6.0,
+  "length_under_head": 26.2,
+  "overall_length": 27.6,
+  "radial_gap_to_bushing": 0.05,
+  "triangles": 4092,
+  "files": {
+    "rear-pin-D6.stl": "d01c06610a8c4a03d3af51c495ac9dc2974ba02b020bbd2e0e12a65a1693b34b",
+    "rear-pin-D6.step": "e258328527fc3eec8210e49bedd52db2403ad9fefeebd45f1b6704cb9044aaa0"
+  }
+}

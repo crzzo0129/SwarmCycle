@@ -1,0 +1,45 @@
+{
+  "visual": {
+    "file": "tire_visual_m.stl",
+    "triangles": 46092,
+    "vertices": 23046,
+    "volume_mm3": 308992.0834009248,
+    "bounds_mm": [
+      -75.96100121736526,
+      -23.000000044703484,
+      -75.93599706888199,
+      75.96100121736526,
+      23.000000044703484,
+      75.97000151872635
+    ],
+    "closed_and_oriented": true
+  },
+  "contact": {
+    "file": "tire_contact_m.stl",
+    "triangles": 21888,
+    "vertices": 10946,
+    "volume_mm3": 792094.4656521006,
+    "bounds_mm": [
+      -75.99999755620956,
+      -23.000000044703484,
+      -75.99999755620956,
+      75.99999755620956,
+      23.000000044703484,
+      75.99999755620956
+    ],
+    "closed_and_oriented": true
+  },
+  "coordinate_system": "m, wheel centre, Y spin",
+  "sectors": 192,
+  "roll_deg": [
+    -30,
+    30
+  ],
+  "roll_increment_deg": 0.05,
+  "max_discrete_support_error_mm": 0.01501115711090506,
+  "sha256": {
+    "tire_crowned.step": "937b3dbdeb0746e8092de5d255f58e7e31db37e545807b4272e718a57e421d78",
+    "contact/tire_contact_m.stl": "8f8e4726d50dc124bb949e6115609a645f39d5c494f77fbbff09b8619caccecb",
+    "contact/tire_visual_m.stl": "99568e610c153a7b563f7955cfa539d348274216fd99946db093e1faaf2d23dd"
+  }
+}

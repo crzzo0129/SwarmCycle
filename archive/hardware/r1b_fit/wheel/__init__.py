@@ -1,0 +1,1 @@
+"""WHEELTEC fit variants."""

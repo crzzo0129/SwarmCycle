@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle R1B　首台备料核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183247;background:#f3f6f8;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#153244;color:white;padding:25px 5% 29px}main{margin:0 auto;padding:25px 5%}a{color:#176779;text-decoration:none}
+header a{color:#9ce1dc;margin-left:16px}nav{float:right}small{letter-spacing:.1em;color:#a6cfda;font-weight:600}
+h1{font-size:26px;margin:6px 0 1px}p{margin:4px 0}header p{color:#c5dce4}
+aside{display:flex;gap:25px;padding:0 0 18px;flex-wrap:wrap}aside div{flex:1 0 230px}b{color:#8d4d13;font-size:16px}
+section{background:white;border:1px solid #d5e0e5;border-radius:8px;overflow:hidden}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:13px}
+button,input{font:inherit;background:white;color:#244f5c;border:1px solid #c9d7dc;border-radius:5px;padding:5px 11px}
+button{cursor:pointer}button[aria-pressed=true]{background:#196864;color:white;border-color:#196864}
+input{margin-left:auto;width:206px}.scroll{overflow:auto;max-height:66vh}table{font-size:14px;width:100%;min-width:920px;border-collapse:separate;border-spacing:0}
+td,th{padding:10px 13px;border-bottom:1px solid #e1eaee;vertical-align:top;text-align:left}th{white-space:nowrap;position:sticky;top:0;background:#e8f0f4;color:#2a5064}
+td:first-child{font-weight:600;white-space:nowrap;color:#255775}tr:hover td{background:#f4faf9}
+td.short{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}td.warn{background:#fff5e2;color:#945214;font-weight:600}
+#count{min-width:52px;color:#526b76}footer{font-size:13px;color:#53707b;padding-top:16px}
+@media(max-width:760px){nav{float:none;margin-left:-16px}input{width:100%;margin-left:0}aside{gap:10px}.scroll{max-height:none}h1{font-size:22px}}
+</style><body>
+<header><nav><a href="index.html">三维总装</a><a href="single_unit.csv" download>下载清单</a><a href="README.md">试装说明</a></nav>
+<small>SWARMCYCLE　/　R1B　　2026.12.13</small><h1>首台备料核对</h1><p>按一台四向版统计。已发货与交易成功按订单量预留，未出现的物品需先查库存。</p></header>
+<main><aside><div><b>先验样，再补数量</b><p>磁铁有效订单 2 只，40T 带轮 1 件。先确认吸力、轴孔和带线。</p></div>
+<div><b>先断开 6S 与已购 PD 板</b><p>输入标注疑为 9–24 V，满电电池为 25.2 V。台架板与装车电源分列。</p></div>
+<div><b>暂缓定尺加工</b><p>核对蜂窝轮轴孔、联轴器和带轮总厚。候选轴径 Ø12 mm 仍待实测。</p></div></aside>
+<section><div class="controls"><button>单机清单</button><button>已有订单</button><button>验样后补</button><button>截图未见</button><button>旧项处理</button>
+<input type="search" id="query" aria-label="筛选" placeholder="搜索型号、编号或关键词"><span id="count"></span></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div></section>
+<footer>未覆盖量仅比较候选用量和截图中的有效订单。表中“待定”表示没有可靠的净用量。装配状态、到货与验收请在配套工作簿中分别核对。</footer></main>
+<script>
+const stock=/*STOCK*/;
+const sel=q=>document.querySelector(q);
+const buttons=[...document.querySelectorAll('button')];let mode=0;
+function draw(){
+ const key=sel('#query').value.trim().toLowerCase();
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ const orders=mode===1,removed=mode===4;
+ const head=orders?['序号','截图选项','数量','单位','交易状态','对应项','复核内容']:removed?['编号','原项目','处理依据','原表位置']:['编号','项目','规格或试放尺寸','基数','单位','有效订单','未覆盖','处理','核对要点'];
+ const source=orders?stock.orders:removed?stock.omitted:stock.items;
+ const rows=source.filter(r=>(mode!==2||r[6]==='核样后补')&&(mode!==3||r[8]==null)&&r.join(' ').toLowerCase().includes(key));
+ const render=(row,isHead=false)=>{const tr=document.createElement('tr');row.forEach((v,j)=>{
+ const td=document.createElement(isHead?'th':'td');td.textContent=v??'待定';tr.append(td);
+ if(!isHead&&!orders&&!removed&&[3,4,5,6,7].includes(j))td.className='short';
+ if(!isHead&&['交易关闭','核样后补','仅台架','待电气复核'].includes(v))td.classList.add('warn');
+ });return tr};
+ sel('thead').replaceChildren(render(head,true));
+ sel('tbody').replaceChildren(...rows.map(r=>render(orders||removed?r:[r[0],r[1],r[2],r[3],r[4],r[8]??'未见',r[9],r[6],r[5]])));
+ sel('#count').textContent=rows.length+' 项';sel('.scroll').scrollTop=0;
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});sel('#query').oninput=draw;draw();
+</script></body></html>

@@ -1,0 +1,38 @@
+{
+  "source_sha256": "2a860b17a126d0bd7e2efde46edf8262dab8b3156f4e7d3264a2189dcaad3022",
+  "units": "mm",
+  "use": "unloaded fit only",
+  "files": {
+    "rear-bushing.step": "f74ec46479d02146763d9a2f10a7cb7f9a4c8754c187f662de60f287ff5eb6bb",
+    "rear-bushing-ID6.10.stl": "65c00016c2a56ba4498ae0737603184e6cc518504083ceb553ac24275f1a5c1f",
+    "rear-bushing-ID6.30.stl": "5d87dfe64ff9d312f1a83e6284fce91b82dc0182c6db0bdb103ba13504f02039"
+  },
+  "options": [
+    {
+      "filename": "rear-bushing-ID6.10.stl",
+      "bore": 6.1,
+      "od": 7.9,
+      "length": 13.0,
+      "wall": 0.9,
+      "nominal_gaps": {
+        "shaft": 0.05,
+        "link": 0.05,
+        "fork": 0.3
+      },
+      "triangles": 2048
+    },
+    {
+      "filename": "rear-bushing-ID6.30.stl",
+      "bore": 6.3,
+      "od": 7.9,
+      "length": 13.0,
+      "wall": 0.8,
+      "nominal_gaps": {
+        "shaft": 0.15,
+        "link": 0.05,
+        "fork": 0.3
+      },
+      "triangles": 2048
+    }
+  ]
+}

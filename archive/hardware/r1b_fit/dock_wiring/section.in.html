@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarmCycle · 后磁头原件剖面与绕轴走线</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:var(--foreground,#1b3141);--note:var(--muted-foreground,#5d6c76);--line:var(--border,#d7e0e6);--sky:#6b9fbb;--steel:#557592;--teal:#16847b;--orange:#e77223;--red:#cb4842;--guide:#91a3af}
+body{margin:0 auto;color:var(--ink);font:14px/1.5 var(--font-sans,"Microsoft YaHei",system-ui,sans-serif);max-width:850px}
+main{display:grid;gap:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}b{font-weight:650}
+.sub{color:var(--note);font-size:12px}
+button{color:var(--ink);font:inherit;padding:5px 11px;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:var(--radius,7px)}button:hover{background:var(--secondary,#eef3f6)}
+button.on,button[aria-pressed=true]{font-weight:600;border-color:var(--teal);color:var(--teal);background:color-mix(in srgb,var(--teal) 7%,transparent)}
+svg{display:block;width:100%;overflow:visible;font-family:inherit}
+svg text{fill:var(--ink);font-size:14px;font-weight:550}svg .fine{font-weight:450;fill:var(--note);font-size:12px}
+svg .guide{stroke:var(--guide);stroke-width:1;fill:none}svg .center{stroke:var(--guide);stroke-width:.9;stroke-dasharray:5 4}
+#asIs{max-width:675px;margin:auto}
+.call{display:flex;gap:8px;align-items:baseline;font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.new{border-top:1px solid var(--line);padding-top:13px}.both{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;align-items:center}
+.plot{text-align:center;min-width:0}.plot svg{max-width:358px;margin:auto}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;font-size:12px;color:var(--note)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+label{font-weight:600}input{accent-color:var(--teal);width:100%;min-width:65px;cursor:ew-resize}
+.ctrl{display:flex;align-items:center;gap:10px}.ctrl label{white-space:nowrap}.ctrl button{font-size:13px;padding:4px 9px;white-space:nowrap}
+output,.num{font-family:var(--font-mono,Consolas,monospace);font-variant-numeric:tabular-nums}
+output{display:inline-block;width:44px;text-align:right}
+@media(max-width:520px){.both{grid-template-columns:1fr;gap:12px}.ctrl{gap:6px}.ctrl button{padding:4px 6px}.row{font-size:13px}.sub{font-size:12px}.call{font-size:12px}#asIs text{font-size:19px}#asIs .fine{font-size:17px}.plot svg{max-width:305px}}
+</style></head>
+<body><main>
+<div class="row"><b>原件剖面 · 沿磁铁中心切开</b><button id="bare" type="button" aria-pressed="false">隐藏销轴和衬套</button></div>
+<svg id="asIs" viewBox="0 0 660 289" role="img" aria-label="后磁铁在左，机架在右，红色虚线与 M4、轴销及摆臂实体重叠。">
+ <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#f5e4e1" stroke-width="2.5"/></pattern>
+ <clipPath id="crop"><rect x="0" y="12" width="660" height="260"/></clipPath></defs>
+ <g clip-path="url(#crop)" id="parts"></g>
+ <path d="M34 142H631" class="center"/>
+ <path d="M213 142H355.49" stroke="var(--red)" stroke-width="4" stroke-dasharray="6 4"/>
+ <path d="M365.3 142H602" stroke="var(--teal)" stroke-width="4" stroke-dasharray="6 4"/>
+ <path d="M213 137V147M355.49 137V147" stroke="var(--red)" stroke-width="3"/>
+ <g stroke="var(--guide)" stroke-width="1.2" fill="none"><path d="M133 50V12H62"/><path d="M232 124L233 36H267"/><path d="M376 85L403 38H451"/><path d="M464 142L537 75H604"/><path d="M332 162L372 227H462"/></g>
+ <text x="45" y="31">P34/18</text><text x="228" y="28">M4×8</text>
+ <text x="407" y="29">固定叉</text><text x="536" y="67">Ø6.4</text>
+ <text x="368" y="249" style="fill:var(--red)">8.2 mm 实心段</text>
+ <g id="pinLabel"><path class="guide" d="M289 71L307 33V23"/><text x="319" y="23" text-anchor="middle">Ø6 销</text></g>
+ <text x="95" y="283" class="fine" text-anchor="middle">车尾 · 磁铁</text>
+ <text x="604" y="283" class="fine" text-anchor="end">机架 · Ø8.5</text>
+</svg>
+<div class="call"><i class="dot" style="background:var(--red)"></i><span id="why">从机架穿入，中央孔到叉口就中断了。红线是被实体挡住的直穿路线。</span></div>
+<div class="row new"><b>试配 · 从磁座斜下方绕过铰链</b><span class="sub">假设侧出线，双线按 Ø3.2 mm 包络</span></div>
+<div class="legend"><span><i class="dot" style="background:var(--teal)"></i>摆头</span><span><i class="dot" style="background:var(--sky)"></i>固定叉</span><span><i class="dot" style="background:var(--orange)"></i>线束</span><span>A 随动端</span><span>B 固定端</span></div>
+<div class="both">
+<div class="plot"><svg viewBox="0 0 352 271" role="img" aria-label="俯视投影，A 随磁头摆动，B 固定在连杆底部">
+ <path d="M12 130H344" class="center"/>
+ <g id="top" transform="translate(168 130) scale(3.45 -3.45)">
+ <path d="M-22 -24H-12V24H-22Z M-22 -4H-12V4H-22Z" transform="translate(60 0)" fill="#8c9eab" fill-opacity=".23" fill-rule="evenodd"/>
+ <path d="M38 21H31V10H0A10 10 0 0 1 0 -10H31V-21H38Z" fill="var(--sky)" stroke="var(--sky)" stroke-width=".5" fill-opacity=".28"/>
+ <path d="M22 0H48" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round"/>
+ <g id="rot">
+  <path d="M-31.6 -19L-15.6 -22.6H-12V-8H0A9.2 9.2 0 0 1 0 8H-12V22.6H-15.6L-31.6 19Z" fill="var(--teal)" fill-opacity=".25" stroke="var(--teal)" stroke-width=".55"/>
+  <rect x="-32" y="-17" width="18" height="34" rx=".65" fill="#556c7d" opacity=".6"/>
+  <path id="lead" fill="none" stroke="var(--orange)" stroke-width="2.5"/>
+ </g>
+ <circle cx="0" cy="0" r="4.7" fill="#dba45f" stroke="#8e6027" stroke-width=".35"/>
+ <circle cx="0" cy="0" r="1.6" fill="#876035"/>
+ <line id="shadow" x2="22" y2="0" stroke="var(--orange)" stroke-dasharray="2 1.2" stroke-width="2.5"/>
+ </g>
+ <path d="M168 113L166 85H207" class="guide"/>
+ <text x="168" y="77" text-anchor="middle">销轴</text>
+ <g id="A"><circle r="10" fill="#bd5419"/><text y="5" text-anchor="middle" style="fill:white">A</text></g>
+ <g transform="translate(243.9 130)"><circle r="10" fill="#bd5419"/><text y="5" text-anchor="middle" style="fill:white">B</text></g>
+ <text x="294" y="116" text-anchor="middle" class="fine">进机架</text>
+ <text x="176" y="264" class="fine" text-anchor="middle">俯视投影 · 虚线在销轴下方</text>
+</svg></div>
+<div class="plot"><svg viewBox="0 0 320 248" role="img" aria-label="在两端所在的竖直面查看固定长度的 U 形线，半径随摆角变化">
+ <g id="lipA"><rect x="-16.8" y="-24" width="33.6" height="24" rx="2" fill="var(--teal)" fill-opacity=".65"/>
+ <text x="-27" y="-7" text-anchor="end">A</text></g>
+ <g id="lipB"><rect x="-16.8" y="-24" width="33.6" height="24" rx="2" fill="var(--sky)" fill-opacity=".7"/>
+ <text x="27" y="-7">B</text></g>
+ <path id="uline" stroke="var(--orange)" stroke-width="12.8" fill="none"/>
+ <g id="ruler"><path id="rline" class="guide"/><circle r="2.7" fill="var(--guide)"/>
+ <text id="radius" x="0" y="-14" text-anchor="middle" class="num"></text></g>
+ <text x="160" y="238" class="fine" text-anchor="middle">两导口所在竖直面 · 自由段 78 mm</text>
+</svg></div></div>
+<div class="ctrl"><label for="angle">摆角 <output id="val">0°</output></label><input type="range" id="angle" min="-30" max="30" step="1" value="0" aria-label="后摆角"><button data-a="-30">−30°</button><button data-a="0">回正</button><button data-a="30">+30°</button></div>
+<div class="sub">U 形段外露，随摆头改变弯曲半径。78 mm 是两导口间的试配长度，实物需核对线根和耐弯性。</div>
+</main><script>
+const d=/*DATA*/, W=d.wire;
+const el=id=>document.getElementById(id),attr=(id,k,v)=>el(id).setAttribute(k,v);
+const colors={42:"#acbbc5",155:"#76a3bd",156:"#4b9692",157:"#cd8f40",158:"#c64f48",159:"#485e71",160:"#859baa",161:"#f3c579",162:"#e7b866",163:"#53697b"};
+function path2(loops){return loops.map(p=>"M"+p.map(([x,h])=>(289+5.45*(128+x)).toFixed(2)+" "+(142-5.45*h).toFixed(2)).join("L")+"Z").join(" ")}
+for(const [k,loops] of Object.entries(d.cuts)){
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.id="p"+k;path.setAttribute("d",path2(loops));path.setAttribute("fill",colors[k]);
+  path.setAttribute("stroke","#314f60");path.setAttribute("stroke-width",".65");path.setAttribute("fill-rule","evenodd");el("parts").append(path)
+}
+for(const fill of ["#cc5550","url(#hatch)"]){
+ const area=document.createElementNS("http://www.w3.org/2000/svg","rect");
+ Object.entries({x:310.8,y:106.575,width:44.69,height:70.85,fill}).forEach(([k,v])=>area.setAttribute(k,v));el("parts").append(area)
+}
+let bare=false;
+el("bare").onclick=()=>{
+ bare=!bare;el("bare").textContent=bare?"装回销轴和衬套":"隐藏销轴和衬套";attr("bare","aria-pressed",bare);
+ for(const k of ["p157","p162","p163","pinLabel"]) el(k).style.display=bare?"none":"";
+ el("why").textContent=bare?"销轴和衬套已隐藏。斜纹处仍有 8.2 mm 实心材料，工具也不能从这里直达 M4。":"从机架穿入，中央孔到叉口就中断了。红线是被实体挡住的直穿路线。"
+}
+attr("lead","d","M"+W.out.map(p=>(128+p[0])+" "+p[1]).join("L"));
+const range=el("angle");
+function draw(){
+ let deg=+range.value,t=deg*Math.PI/180,x0=W.out.at(-1)[0]+128,y0=W.out.at(-1)[1],
+ x=x0*Math.cos(t)-y0*Math.sin(t),y=x0*Math.sin(t)+y0*Math.cos(t),
+ R=Math.hypot(x-22,y)/2, gap=279-W.out.at(-1)[2];
+ el("val").textContent=(deg>0?"+":"")+deg+"°";
+ attr("rot","transform","rotate("+deg+")");attr("A","transform","translate("+(168+3.45*x)+" "+(130-3.45*y)+")");
+ attr("shadow","x1",x);attr("shadow","y1",y);
+ const a=160-R*4,b=160+R*4,za=34+gap*4,zb=34,level=(za+zb+4*(W.length-Math.PI*R))/2;
+ attr("lipA","transform","translate("+a+" "+za+")");attr("lipB","transform","translate("+b+" "+zb+")");
+ attr("uline","d","M"+a+" "+(za-19)+"V"+level+" A"+4*R+" "+4*R+" 0 0 0 "+b+" "+level+"V"+(zb-19));
+ attr("ruler","transform","translate(160 "+level+")");attr("rline","d","M0 0l"+(R*2.828)+" "+(R*2.828));
+ el("radius").textContent="R "+R.toFixed(1)+" mm";
+ document.querySelectorAll("[data-a]").forEach(b=>b.classList.toggle("on",+b.dataset.a===deg))
+}
+range.oninput=draw;document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{range.value=b.dataset.a;draw()});draw();
+</script></body></html>

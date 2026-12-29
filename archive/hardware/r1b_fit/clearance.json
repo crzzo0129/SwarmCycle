@@ -1,0 +1,338 @@
+{
+  "parts": 259,
+  "invalid": [],
+  "overlap_threshold_mm3": 1e-05,
+  "static_hits_mm3": [],
+  "tire_profile": {
+    "diameter_mm": 152.0,
+    "width_mm": 46.0,
+    "crown_radius_mm": 50.0,
+    "shoulder_radius_mm": 7.0,
+    "crown_center_r_mm": 26.0,
+    "rim_radius_mm": 53.0,
+    "join_y_r_mm": [
+      18.6046511627907,
+      72.40977219412815
+    ],
+    "join_normal_deg": 21.84475748576327,
+    "shoulder_center_y_r_mm": [
+      16.0,
+      65.9124040869502
+    ],
+    "pockets_per_side": 54,
+    "pocket_depth_mm": 20.0,
+    "pocket_pitch_radius_hole_radius_phase": [
+      [
+        59.4562020434751,
+        5.214624727422198,
+        0.0
+      ],
+      [
+        56.17843792909544,
+        1.6388820571898335,
+        10.0
+      ],
+      [
+        62.286998324075725,
+        2.0361867983267627,
+        10.0
+      ]
+    ],
+    "meridian_y_r_mm": [
+      [
+        0,
+        76.0
+      ],
+      [
+        5,
+        75.74937185533099
+      ],
+      [
+        10,
+        74.98979485566356
+      ],
+      [
+        15,
+        73.69696007084728
+      ],
+      [
+        18.6046511627907,
+        72.40977219412815
+      ],
+      [
+        20,
+        71.65696673348823
+      ],
+      [
+        23.0,
+        65.9124040869502
+      ]
+    ],
+    "notes": "Unloaded fit estimate. Crown, shoulders, side cavities and bead are not measured."
+  },
+  "travel": {
+    "near_pairs": [
+      [
+        "28",
+        "25"
+      ],
+      [
+        "28",
+        "26"
+      ],
+      [
+        "28",
+        "A48"
+      ],
+      [
+        "37",
+        "24"
+      ],
+      [
+        "38",
+        "24"
+      ],
+      [
+        "39",
+        "24"
+      ],
+      [
+        "40",
+        "24"
+      ],
+      [
+        "41",
+        "24"
+      ]
+    ],
+    "samples": [
+      {
+        "dz_mm": -4.0,
+        "center_mm": 164.41593,
+        "pitch_length_mm": 451.05287,
+        "M5_Pi": 6.0,
+        "M5_MAG4": 9.09339,
+        "M5_frame": 9.19316,
+        "motor_floor": 9.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -3.5,
+        "center_mm": 164.91593,
+        "pitch_length_mm": 452.04612,
+        "M5_Pi": 6.0,
+        "M5_MAG4": 8.59741,
+        "M5_frame": 8.83883,
+        "motor_floor": 8.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -3.0,
+        "center_mm": 165.41593,
+        "pitch_length_mm": 453.03941,
+        "M5_Pi": 6.0,
+        "M5_MAG4": 8.1018,
+        "M5_frame": 8.48528,
+        "motor_floor": 8.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -2.5,
+        "center_mm": 165.91593,
+        "pitch_length_mm": 454.03274,
+        "M5_Pi": 5.74734,
+        "M5_MAG4": 7.6066,
+        "M5_frame": 8.13173,
+        "motor_floor": 7.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -2.0,
+        "center_mm": 166.41593,
+        "pitch_length_mm": 455.02611,
+        "M5_Pi": 5.51796,
+        "M5_MAG4": 7.11187,
+        "M5_frame": 7.77817,
+        "motor_floor": 7.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -1.5,
+        "center_mm": 166.91593,
+        "pitch_length_mm": 456.01953,
+        "M5_Pi": 5.32577,
+        "M5_MAG4": 6.61769,
+        "M5_frame": 7.42462,
+        "motor_floor": 6.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -1.0,
+        "center_mm": 167.41593,
+        "pitch_length_mm": 457.01298,
+        "M5_Pi": 5.17491,
+        "M5_MAG4": 6.12414,
+        "M5_frame": 7.07107,
+        "motor_floor": 6.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": -0.5,
+        "center_mm": 167.91593,
+        "pitch_length_mm": 458.00647,
+        "M5_Pi": 5.06909,
+        "M5_MAG4": 5.63134,
+        "M5_frame": 6.71751,
+        "motor_floor": 5.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 0.0,
+        "center_mm": 168.41593,
+        "pitch_length_mm": 459.0,
+        "M5_Pi": 5.0,
+        "M5_MAG4": 5.13941,
+        "M5_frame": 6.36396,
+        "motor_floor": 5.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 0.5,
+        "center_mm": 168.91593,
+        "pitch_length_mm": 459.99357,
+        "M5_Pi": 4.5,
+        "M5_MAG4": 4.64853,
+        "M5_frame": 6.01041,
+        "motor_floor": 4.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 1.0,
+        "center_mm": 169.41593,
+        "pitch_length_mm": 460.98717,
+        "M5_Pi": 4.0,
+        "M5_MAG4": 4.15891,
+        "M5_frame": 5.65685,
+        "motor_floor": 4.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 1.5,
+        "center_mm": 169.91593,
+        "pitch_length_mm": 461.98082,
+        "M5_Pi": 3.5,
+        "M5_MAG4": 3.67083,
+        "M5_frame": 5.3033,
+        "motor_floor": 3.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 2.0,
+        "center_mm": 170.41593,
+        "pitch_length_mm": 462.9745,
+        "M5_Pi": 3.0,
+        "M5_MAG4": 3.18466,
+        "M5_frame": 4.94975,
+        "motor_floor": 3.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 2.5,
+        "center_mm": 170.91593,
+        "pitch_length_mm": 463.96822,
+        "M5_Pi": 2.5,
+        "M5_MAG4": 2.70088,
+        "M5_frame": 4.59619,
+        "motor_floor": 2.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 3.0,
+        "center_mm": 171.41593,
+        "pitch_length_mm": 464.96198,
+        "M5_Pi": 2.0,
+        "M5_MAG4": 2.22015,
+        "M5_frame": 4.24264,
+        "motor_floor": 2.08407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 3.5,
+        "center_mm": 171.91593,
+        "pitch_length_mm": 465.95577,
+        "M5_Pi": 1.5,
+        "M5_MAG4": 1.74342,
+        "M5_frame": 3.88909,
+        "motor_floor": 1.58407,
+        "collisions": []
+      },
+      {
+        "dz_mm": 4.0,
+        "center_mm": 172.41593,
+        "pitch_length_mm": 466.9496,
+        "M5_Pi": 1.0,
+        "M5_MAG4": 1.272,
+        "M5_frame": 3.53553,
+        "motor_floor": 1.08407,
+        "collisions": []
+      }
+    ],
+    "original_at_035_Pi_mm3": 0.08603238430795279,
+    "original_at_075_MAG4_mm3": 0.00016871918468891424,
+    "original_at_4_frame_mm3": 8.495591538120152,
+    "original_at_4_Pi_mm3": 19.796032384307992
+  },
+  "drawer_135mm_hits": {
+    "0": [],
+    "0.3": [],
+    "0.5": [
+      [
+        "M7 tongues",
+        "24",
+        7.03
+      ],
+      [
+        "M7 tongues",
+        "25",
+        7.03
+      ],
+      [
+        "M7 tongues",
+        "42",
+        42.204
+      ]
+    ]
+  },
+  "fan_projection_open_fraction": 0.3918858765639317,
+  "duct_hits": [],
+  "original_floor_plug_mm3": 640.0,
+  "distances_mm": {
+    "C0 / 121": 2.7,
+    "C1 / 98": 2.8,
+    "C1 / T1": 1.8,
+    "C3 / 121": 2.0,
+    "C5 / 42": 0.8,
+    "A1 / P1": 0.46,
+    "A61 / 25": 0.0,
+    "P1 / A0": 1.0,
+    "43 / 28": 1.2,
+    "A0 / 28": 5.13941,
+    "E1 / 122": 11.61139,
+    "A73 / 42": 0.65
+  },
+  "upper_insertion_z_mm": [
+    358,
+    392
+  ],
+  "upper_access_hits": [],
+  "source_sha256": {
+    "SwarmCycle_R1B_magnetic_flat.step": "0f1349124c1369b5b6ee15de637cc34894c9c1516177fea2e547539b44327bd7",
+    "Mag4.step": "64958d256dab1ab7d9379698e8a625bd4e056156dfbd07908e02fbea6b342050",
+    "mass_properties.json": "8e58a1c880f20720d3bf655146e45feec3cc849ddf90d44f3cd10839e002a328"
+  },
+  "rear_trial_hits_mm3": {
+    "42": 4389.564,
+    "108": 1848.0
+  },
+  "blocked_usb_lower_mm3": 1468.9999999999995
+}

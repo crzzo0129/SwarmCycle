@@ -1,0 +1,167 @@
+{
+  "baseline_sha256": "a982e6f307e2b5c3038bbf438640b489c20c134df694b50e4282aa038ed00531",
+  "alternative_sha256": "677005a82656b55c99520d38df8a4c9fd81ef6b2da23f946197c104cc0439c14",
+  "export": {
+    "file": "reserve.step",
+    "parts": 8,
+    "max_extent_error_mm": 5e-06,
+    "max_volume_error_mm3": 0.0
+  },
+  "additional_mm": {
+    "J2.1.cabin": 20.0,
+    "J2.2.cabin": 20.0,
+    "J3.1.cabin": 20.0,
+    "J3.2.cabin": 20.0,
+    "J4.1.cabin": 20.0,
+    "J4.2.cabin": 20.0,
+    "J5.1.cabin": 20.0,
+    "J5.2.cabin": 20.0
+  },
+  "tests": [
+    {
+      "fraction": 0.0,
+      "added_mm": {
+        "J2.1": 0.0,
+        "J2.2": 0.0,
+        "J3.1": 0.0,
+        "J3.2": 0.0,
+        "J4.1": 0.0,
+        "J4.2": 0.0,
+        "J5.1": 0.0,
+        "J5.2": 0.0
+      },
+      "pair_gaps_mm": {
+        "front": 0.35638,
+        "rear": 0.4,
+        "left": 0.4,
+        "right": 0.4
+      },
+      "right_to_duct_mm": 1.03344,
+      "front_to_slide_mm": 1.65069,
+      "tension": {
+        "near_pairs": [
+          [
+            "28",
+            "J2.1.cabin"
+          ],
+          [
+            "28",
+            "J2.2.cabin"
+          ]
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          -4,
+          4
+        ],
+        "poses": 17
+      }
+    },
+    {
+      "fraction": 0.25,
+      "added_mm": {
+        "J2.1": 0.99902,
+        "J2.2": 0.99902,
+        "J3.1": 5.0,
+        "J3.2": 5.0,
+        "J4.1": 0.99261,
+        "J4.2": 0.99261,
+        "J5.1": 0.98612,
+        "J5.2": 0.98612
+      },
+      "pair_gaps_mm": {
+        "front": 0.35638,
+        "rear": 0.4,
+        "left": 0.4,
+        "right": 0.4
+      },
+      "right_to_duct_mm": 1.03344,
+      "front_to_slide_mm": 1.65069
+    },
+    {
+      "fraction": 0.5,
+      "added_mm": {
+        "J2.1": 4.16615,
+        "J2.2": 4.16615,
+        "J3.1": 10.0,
+        "J3.2": 10.0,
+        "J4.1": 4.14401,
+        "J4.2": 4.14401,
+        "J5.1": 4.12157,
+        "J5.2": 4.12157
+      },
+      "pair_gaps_mm": {
+        "front": 0.35638,
+        "rear": 0.4,
+        "left": 0.4,
+        "right": 0.4
+      },
+      "right_to_duct_mm": 1.03344,
+      "front_to_slide_mm": 1.59845
+    },
+    {
+      "fraction": 0.75,
+      "added_mm": {
+        "J2.1": 10.0813,
+        "J2.2": 10.0813,
+        "J3.1": 15.0,
+        "J3.2": 15.0,
+        "J4.1": 10.04808,
+        "J4.2": 10.04808,
+        "J5.1": 10.01427,
+        "J5.2": 10.01427
+      },
+      "pair_gaps_mm": {
+        "front": 0.35638,
+        "rear": 0.4,
+        "left": 0.4,
+        "right": 0.4
+      },
+      "right_to_duct_mm": 1.03344,
+      "front_to_slide_mm": 1.53642
+    },
+    {
+      "fraction": 1.0,
+      "added_mm": {
+        "J2.1": 20.0,
+        "J2.2": 20.0,
+        "J3.1": 20.0,
+        "J3.2": 20.0,
+        "J4.1": 20.0,
+        "J4.2": 20.0,
+        "J5.1": 20.0,
+        "J5.2": 20.0
+      },
+      "pair_gaps_mm": {
+        "front": 0.35638,
+        "rear": 0.4,
+        "left": 0.4,
+        "right": 0.4
+      },
+      "right_to_duct_mm": 1.03344,
+      "front_to_slide_mm": 1.50276,
+      "tension": {
+        "near_pairs": [
+          [
+            "28",
+            "J2.1.cabin"
+          ],
+          [
+            "28",
+            "J2.2.cabin"
+          ],
+          [
+            "23",
+            "J2.1.cabin"
+          ]
+        ],
+        "step_mm": 0.5,
+        "travel_mm": [
+          -4,
+          4
+        ],
+        "poses": 17
+      }
+    }
+  ]
+}

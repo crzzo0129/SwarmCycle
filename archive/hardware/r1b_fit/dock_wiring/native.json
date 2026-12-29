@@ -1,0 +1,350 @@
+{
+  "solidworks_revision": "33.2.0",
+  "method": "原生只读副本，保存临时 STEP 后与 R1B_fit 同坐标剖检。MF-051 只比较外包及背面盲孔。装配按顶层组件计数。",
+  "assemblies": {
+    "A09": {
+      "source": "A09_后摆动磁头总成.SLDASM",
+      "sha256": "bccba7021747f4e13d4884b343574712f47622b61311890dc53df1820de1ea61",
+      "error": 0,
+      "warning": 0,
+      "component_count": 10,
+      "counts": {
+        "MF-051": 1,
+        "MF-053": 4,
+        "MF-056": 1,
+        "MF-057": 1,
+        "MF-058": 1,
+        "MF-059": 1,
+        "MF-060": 1
+      },
+      "magnet_docks_mm": [
+        [
+          -142.0,
+          0.0,
+          295.0
+        ]
+      ]
+    },
+    "A08": {
+      "source": "A08_前左右闭口磁吸对接总成.SLDASM",
+      "sha256": "e8ffed2bfe59d54c567fb15980e7778d95fcda4e115dee681b0c9b53403fcd6b",
+      "error": 0,
+      "warning": 0,
+      "component_count": 18,
+      "counts": {
+        "MF-051": 3,
+        "MF-053": 12,
+        "MF-054": 2,
+        "MF-055": 1
+      },
+      "magnet_docks_mm": [
+        [
+          142.0,
+          0.0,
+          295.0
+        ],
+        [
+          0.0,
+          -142.0,
+          295.0
+        ],
+        [
+          0.0,
+          142.0,
+          295.0
+        ]
+      ]
+    }
+  },
+  "components": {
+    "MF-051": {
+      "source": "MF-051_P34-18_24V吸盘电磁铁.SLDPRT",
+      "sha256": "279694fb681da032a24ec205be0cbd8c213715bbd3e6e45c16713a503cd60304",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "Ø34×18电磁铁本体",
+        "背面M4安装螺纹盲孔"
+      ],
+      "bounds_mm": [
+        -160.0,
+        -17.0,
+        278.0,
+        -142.0,
+        17.0,
+        312.0
+      ],
+      "axis_s_mm": [
+        148.5,
+        160.0
+      ]
+    },
+    "MF-054": {
+      "source": "MF-054_左右闭口箱形一体式V槽磁吸支臂.SLDPRT",
+      "sha256": "27873457d6a00abff1b07b5d4a1e7eb232ead776a7909d870da82f1cb54b9e7d",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "对称安装法兰主板",
+        "根部加厚抗扭肩台",
+        "20×22闭口箱形承力主梁",
+        "后端四棱台过渡颈",
+        "42×48一体化矩形磁座主体",
+        "上公V型一体滑舌",
+        "公V滑舌两端导引削尖",
+        "中点30度防X向错动定位凸点",
+        "下母V型贯穿滑槽切除",
+        "母V槽两端双向导引喇叭口",
+        "中点30度防X向错动定位凹窝",
+        "Ø34.3电磁铁一体沉孔",
+        "轴向Ø8扳手与走线贯穿孔",
+        "背面M4中心过孔",
+        "4×M4法兰安装过孔"
+      ],
+      "bounds_mm": [
+        -21.0,
+        -163.8,
+        271.0,
+        21.0,
+        -77.0,
+        319.0
+      ],
+      "axis_s_mm": [],
+      "trial_base_id": "128",
+      "delta_volume_mm3": 0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    "MF-055": {
+      "source": "MF-055_前闭口箱形一体支臂_四面母棱台凹槽.SLDPRT",
+      "sha256": "5870802ac9e7aa395d2fb8b2fbfbcfe1a31cade1cfe68dd14e3ce0c4a85b68f8",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "对称安装法兰主板",
+        "根部加厚抗扭肩台",
+        "20×22闭口箱形承力主梁",
+        "后端四棱台过渡颈",
+        "49.6×49.6深母棱台外壳主体",
+        "15mm深四面母棱台导向凹槽切除",
+        "槽底Ø34.3电磁铁沉孔",
+        "轴向Ø8扳手与走线贯穿孔",
+        "背面M4中心过孔",
+        "4×M4法兰安装过孔"
+      ],
+      "bounds_mm": [
+        90.0,
+        -24.8,
+        270.2,
+        175.0,
+        24.8,
+        319.8
+      ],
+      "axis_s_mm": [],
+      "trial_base_id": "146",
+      "delta_volume_mm3": -0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    "MF-056": {
+      "source": "MF-056_后电磁连接闭口支臂_固定叉耳与限位.SLDPRT",
+      "sha256": "6415986097b55f59db9839847f558e1c337617eadeb0fb32d4ed5df75744506b",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "对称安装法兰主板",
+        "根部加厚抗扭肩台",
+        "后闭口承力主干",
+        "下叉耳矩形段",
+        "下叉耳圆头",
+        "上叉耳矩形段",
+        "上叉耳圆头",
+        "左侧+30度机械限位块",
+        "右侧-30度机械限位块",
+        "4×M4法兰安装过孔",
+        "Ø6.3竖直销轴孔",
+        "内部过线孔"
+      ],
+      "bounds_mm": [
+        -138.0,
+        -21.0,
+        283.0,
+        -90.0,
+        21.0,
+        307.0
+      ],
+      "axis_s_mm": [],
+      "trial_base_id": "155",
+      "delta_volume_mm3": -0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ],
+      "vertical_section_offset_z_from_295_mm": {
+        "r=4.5 mm": [
+          -12.0,
+          -6.8,
+          6.8,
+          12.0
+        ]
+      }
+    },
+    "MF-057": {
+      "source": "MF-057_后磁头闭口一体摆臂_外凸四棱台.SLDPRT",
+      "sha256": "4dd0bd9bd6f6046a6fcddde2af651cbb10971eaadc3633561edb16c06648bbdb",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "铰链主圆筒",
+        "±30度限位止挡齿",
+        "16×13闭口摆臂主梁",
+        "四棱台后承力基座",
+        "16mm深外凸四棱台抗剪定心体",
+        "Ø8耐磨衬套安装孔",
+        "轴向Ø7.5扳手与走线孔",
+        "背面M4中心过孔",
+        "台顶Ø34.3电磁铁嵌入沉孔"
+      ],
+      "bounds_mm": [
+        -159.6,
+        -22.6,
+        272.4,
+        -115.8,
+        22.6,
+        317.6
+      ],
+      "axis_s_mm": [
+        115.8,
+        124.0
+      ],
+      "trial_base_id": "156",
+      "delta_volume_mm3": 0.009685,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    "MF-058": {
+      "source": "MF-058_后磁头耐磨衬套_Ø8×Ø6×13.SLDPRT",
+      "sha256": "b3b3680408022d9f95bcf1cd4b6dd662db4177a23ad461c335fdd28eafbdf12e",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "耐磨衬套"
+      ],
+      "bounds_mm": [
+        -131.95,
+        -3.95,
+        288.5,
+        -124.05,
+        3.95,
+        301.5
+      ],
+      "axis_s_mm": [
+        124.05,
+        124.95,
+        131.05,
+        131.95
+      ],
+      "trial_base_id": "157",
+      "delta_volume_mm3": -0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ],
+      "vertical_section_offset_z_from_295_mm": {
+        "r=3.5 mm": [
+          -6.5,
+          6.5
+        ]
+      }
+    },
+    "MF-059": {
+      "source": "MF-059_后磁头Ø6竖直钢销_含卡簧槽.SLDPRT",
+      "sha256": "0004366577bcc2856d07d2e761a7d8d8df01f1ebe06eefef9c6ac5464e63b68d",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "Ø6×27主销轴",
+        "销轴扁头",
+        "E型卡簧槽_Ø4.8×1.1"
+      ],
+      "bounds_mm": [
+        -132.7,
+        -4.7,
+        280.8,
+        -123.3,
+        4.7,
+        308.4
+      ],
+      "axis_s_mm": [
+        125.0,
+        131.0
+      ],
+      "trial_base_id": "162",
+      "delta_volume_mm3": 0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ],
+      "vertical_section_offset_z_from_295_mm": {
+        "r=0 mm": [
+          -14.2,
+          13.4
+        ],
+        "r=2.7 mm": [
+          -14.2,
+          -13.6,
+          -12.5,
+          13.4
+        ],
+        "r=4 mm": [
+          12.0,
+          13.4
+        ]
+      }
+    },
+    "MF-060": {
+      "source": "MF-060_后磁头轴端E型卡簧_GB896.SLDPRT",
+      "sha256": "d616b5c620e27ab73565747e092a2f97f9c0ae1716681b3a86438b409744baf0",
+      "error": 0,
+      "warning": 0,
+      "bodies": 1,
+      "feature_names": [
+        "E型卡簧"
+      ],
+      "bounds_mm": [
+        -132.6,
+        -4.6,
+        281.45,
+        -123.4,
+        4.6,
+        282.45
+      ],
+      "axis_s_mm": [],
+      "trial_base_id": "163",
+      "delta_volume_mm3": -0.0,
+      "difference_both_ways_mm3": [
+        0.0,
+        0.0
+      ],
+      "vertical_section_offset_z_from_295_mm": {
+        "r=3.4 mm": [
+          -13.55,
+          -12.55
+        ]
+      }
+    }
+  }
+}

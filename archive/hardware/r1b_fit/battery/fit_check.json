@@ -1,0 +1,301 @@
+{
+  "source": "SwarmCycle_R1B_magnetic_flat.step",
+  "source_sha256": "0f1349124c1369b5b6ee15de637cc34894c9c1516177fea2e547539b44327bd7",
+  "ocp": "8.0.1.1",
+  "source_occurrences": 167,
+  "retained_occurrences": 164,
+  "volume_epsilon_mm3": 1e-05,
+  "parts": {
+    "M6": {
+      "solids": 1,
+      "volume_mm3": 260681.244315,
+      "bbox_mm": [
+        -90.0,
+        -77.0,
+        215.0,
+        90.0,
+        77.0,
+        308.0
+      ]
+    },
+    "M7": {
+      "solids": 1,
+      "volume_mm3": 30044.976617,
+      "bbox_mm": [
+        51.2,
+        -68.0,
+        219.6,
+        98.2,
+        68.0,
+        267.0
+      ]
+    },
+    "Tattu 6S gauge": {
+      "solids": 1,
+      "volume_mm3": 128000.0,
+      "bbox_mm": [
+        54.2,
+        -40.0,
+        225.0,
+        94.2,
+        40.0,
+        265.0
+      ]
+    },
+    "M7 pad 2 mm": {
+      "solids": 1,
+      "volume_mm3": 6400.0,
+      "bbox_mm": [
+        54.2,
+        -40.0,
+        223.0,
+        94.2,
+        40.0,
+        225.0
+      ]
+    },
+    "M7 strap 20 x 1 mm fit gauge": {
+      "solids": 1,
+      "volume_mm3": 5624.0,
+      "bbox_mm": [
+        64.2,
+        -42.3,
+        220.0,
+        84.2,
+        42.3,
+        267.0
+      ]
+    },
+    "M7_Y- M3x16 + washer + locknut": {
+      "solids": 3,
+      "volume_mm3": 275.852721,
+      "bbox_mm": [
+        81.7,
+        -63.5,
+        237.5,
+        100.7,
+        -56.5,
+        244.5
+      ]
+    },
+    "M7_Y+ M3x16 + washer + locknut": {
+      "solids": 3,
+      "volume_mm3": 275.852721,
+      "bbox_mm": [
+        81.7,
+        56.5,
+        237.5,
+        100.7,
+        63.5,
+        244.5
+      ]
+    }
+  },
+  "candidate_internal": {
+    "ocp_common_count": 13,
+    "overlap_mm3": []
+  },
+  "candidate_vs_retained": {
+    "ocp_common_count": 57,
+    "overlap_mm3": []
+  },
+  "nominal_pack_tests": {
+    "funfly_original": {
+      "lwh_mm": [
+        74,
+        35,
+        45
+      ],
+      "old_tray_overlap_mm3": 0.0,
+      "old_tray_x_total_room_mm": 0.8,
+      "new_tray_overlap_mm3": 0.0,
+      "new_tray_gap_mm": 2.0,
+      "gap_x_each_y_each_hatch_top_mm": [
+        3.5,
+        3.9,
+        -1.2
+      ]
+    },
+    "gens_tattu_us": {
+      "lwh_mm": [
+        75,
+        38,
+        38
+      ],
+      "old_tray_overlap_mm3": 4455.87,
+      "old_tray_x_total_room_mm": -2.2,
+      "new_tray_overlap_mm3": 0.0,
+      "new_tray_gap_mm": 2.0,
+      "gap_x_each_y_each_hatch_top_mm": [
+        2.0,
+        3.4,
+        5.8
+      ]
+    },
+    "grepow_cn": {
+      "lwh_mm": [
+        77,
+        38,
+        38.5
+      ],
+      "old_tray_overlap_mm3": 4741.47,
+      "old_tray_x_total_room_mm": -2.2,
+      "new_tray_overlap_mm3": 0.0,
+      "new_tray_gap_mm": 2.0,
+      "gap_x_each_y_each_hatch_top_mm": [
+        2.0,
+        2.4,
+        5.3
+      ]
+    },
+    "grepow_intl": {
+      "lwh_mm": [
+        78,
+        39,
+        39
+      ],
+      "old_tray_overlap_mm3": 6528.32,
+      "old_tray_x_total_room_mm": -3.2,
+      "new_tray_overlap_mm3": 0.0,
+      "new_tray_gap_mm": 1.5,
+      "gap_x_each_y_each_hatch_top_mm": [
+        1.5,
+        1.9,
+        4.8
+      ]
+    },
+    "us_high_limit": {
+      "lwh_mm": [
+        80.0,
+        40.0,
+        40.0
+      ],
+      "old_tray_overlap_mm3": 8406.16,
+      "old_tray_x_total_room_mm": -4.2,
+      "new_tray_overlap_mm3": 0.0,
+      "new_tray_gap_mm": 0.9,
+      "gap_x_each_y_each_hatch_top_mm": [
+        1.0,
+        0.9,
+        3.8
+      ]
+    }
+  },
+  "sweep": {
+    "0.0": {
+      "ocp_common_count": 6,
+      "overlap_mm3": []
+    },
+    "0.3": {
+      "ocp_common_count": 6,
+      "overlap_mm3": []
+    },
+    "0.5": {
+      "ocp_common_count": 6,
+      "overlap_mm3": [
+        [
+          "M7 tongues",
+          "M1_左一体化承力叉臂总成",
+          7.03
+        ],
+        [
+          "M7 tongues",
+          "M1_右一体化承力叉臂总成",
+          7.03
+        ],
+        [
+          "M7 tongues",
+          "M6",
+          42.204
+        ]
+      ]
+    },
+    "original_m6": {
+      "ocp_common_count": 2,
+      "overlap_mm3": []
+    },
+    "travel_mm": 135.0,
+    "front_arm_gap_mm": 3.2,
+    "m5_gap_mm": 1.2,
+    "extract_end_x_clearance_mm": 11.2,
+    "tool_access": {
+      "ocp_common_count": 2,
+      "overlap_mm3": []
+    }
+  },
+  "excess_outside_proxy_mm3": {
+    "M7": 0.0,
+    "Tattu 6S gauge": 0.0,
+    "M7 pad 2 mm": 0.0,
+    "M7 strap 20 x 1 mm fit gauge": 0.0
+  },
+  "lead_probe": {
+    "3.5x14_vs_moving": {
+      "ocp_common_count": 2,
+      "overlap_mm3": []
+    },
+    "3.5x14_sweep": {
+      "ocp_common_count": 2,
+      "overlap_mm3": []
+    },
+    "5x14_negative": {
+      "ocp_common_count": 2,
+      "overlap_mm3": [
+        [
+          "side -1 test",
+          "M6",
+          33.6
+        ],
+        [
+          "side +1 test",
+          "M6",
+          33.6
+        ]
+      ]
+    }
+  },
+  "stl": {
+    "M7_drawer": {
+      "triangles": 1096,
+      "each_edge_twice": true
+    },
+    "M6_nut_seats": {
+      "triangles": 13632,
+      "each_edge_twice": true
+    },
+    "M6_front_sample": {
+      "triangles": 1096,
+      "each_edge_twice": true
+    },
+    "pack_dummy_80x40x40": {
+      "triangles": 44,
+      "each_edge_twice": true
+    }
+  },
+  "trial_coupons": {
+    "M6_front_sample": {
+      "solids": 1,
+      "volume_mm3": 23601.571914,
+      "bbox_mm": [
+        61.2,
+        -70.0,
+        215.0,
+        90.0,
+        70.0,
+        274.0
+      ]
+    },
+    "pack_dummy_80x40x40": {
+      "solids": 1,
+      "volume_mm3": 26768.0,
+      "bbox_mm": [
+        54.2,
+        -40.0,
+        225.0,
+        94.2,
+        40.0,
+        265.0
+      ]
+    }
+  }
+}

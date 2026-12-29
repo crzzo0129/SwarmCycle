@@ -1,0 +1,59 @@
+{
+  "M5_relief": {
+    "solids": 1,
+    "volume_mm3": 43838.197431,
+    "bbox_mm": [
+      -50.0,
+      15.0,
+      211.415932,
+      50.0,
+      49.0,
+      299.415932
+    ],
+    "step_volume_delta_mm3": -8.731149137020111e-11,
+    "triangles": 1820,
+    "each_edge_twice": true
+  },
+  "service_floor": {
+    "solids": 1,
+    "volume_mm3": 109449.362758,
+    "bbox_mm": [
+      -90.0,
+      -77.0,
+      308.0,
+      90.0,
+      77.0,
+      317.0
+    ],
+    "step_volume_delta_mm3": -1.4551915228366852e-11,
+    "triangles": 3828,
+    "each_edge_twice": true
+  },
+  "STEP": {
+    "leaves": 259,
+    "volume_delta_mm3": 6.379559636116028e-08,
+    "sum_individual_volume_delta_mm3": 1.5832483768463135e-08,
+    "invalid_after_import": []
+  },
+  "docking": {
+    "head_-30": [],
+    "coupled_-30": [],
+    "head_-25": [],
+    "head_-20": [],
+    "head_-15": [],
+    "head_-10": [],
+    "head_-5": [],
+    "head_0": [],
+    "coupled_0": [],
+    "head_5": [],
+    "head_10": [],
+    "head_15": [],
+    "head_20": [],
+    "head_25": [],
+    "head_30": [],
+    "coupled_30": [],
+    "side_0": [],
+    "side_15": [],
+    "side_-15": []
+  }
+}

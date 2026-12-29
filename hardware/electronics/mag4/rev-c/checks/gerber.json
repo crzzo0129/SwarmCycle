@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "method": "KiCad 10.0.8 X2 Gerber and Excellon parsed independently with Gerbonara. Shapely copper regions on each layer joined at plated holes. Compared connected pads against exported XML schematic, including no-connects. Measurements rounded to 0.001 mm.",
+  "revision": "C",
+  "gerber_sha256": "3eb327fc48ee3f6c76f98a794b8705cfb8427d97411fd0ee3bf4b59974607f66",
+  "pcb_sha256": "a5749370b78c8770faefa7be512e73b38586148c2708c5613ef39d3a1c7f6767",
+  "same_outline_and_all_original_drills_as_B": true,
+  "retained_placements": 46,
+  "retained_track_segments": 197,
+  "track_segments": 255,
+  "electrical_pads": 154,
+  "connected_nets": 27,
+  "isolated_nc": 36,
+  "unassigned_copper_groups": 0,
+  "shorts": 0,
+  "opens": 0,
+  "thru_hole_connectors": 6,
+  "plated_hole_counts_mm": {
+    "1.2": 8,
+    "1.8": 2,
+    "0.32": 8,
+    "0.4": 4,
+    "0.3": 19,
+    "1.0": 40
+  },
+  "nonplated_hole_counts_mm": {
+    "2.7": 4
+  },
+  "u5_mask_web_mm": 0.15,
+  "u5_pad_count": 14,
+  "u5_per_edge_mask_expansion_mm": 0.05,
+  "u5_paste": "1:1",
+  "smt_footprints": 40,
+  "paste_areas": 104,
+  "smt_bom_lines": 15,
+  "clearances_mm": {
+    "different_nets": [
+      0.20139,
+      "B",
+      "/IMU_SDA",
+      "/PI_GND"
+    ],
+    "logic_vs_power_excluding_nc": [
+      0.7,
+      "B",
+      "/PGND",
+      "/PI_GND"
+    ],
+    "imu_and_pi_supply_vs_power": [
+      0.7,
+      "B",
+      "/PGND",
+      "/PI_GND"
+    ]
+  },
+  "u5": {
+    "1": "/PI_GND",
+    "2": "unconnected-(U5-RESV-Pad2)",
+    "3": "unconnected-(U5-RESV-Pad3)",
+    "4": "unconnected-(U5-INT1-Pad4)",
+    "5": "/PI_3V3",
+    "6": "/PI_GND",
+    "7": "/PI_GND",
+    "8": "/PI_3V3",
+    "9": "/PI_GND",
+    "10": "unconnected-(U5-RESV-Pad10)",
+    "11": "unconnected-(U5-RESV-Pad11)",
+    "12": "/PI_3V3",
+    "13": "/IMU_SCL",
+    "14": "/IMU_SDA"
+  },
+  "gpio": {
+    "1": "/PI_3V3",
+    "3": "/IMU_SDA",
+    "5": "/IMU_SCL",
+    "6": "/PI_GND",
+    "35": "/PWM_F",
+    "36": "/PWM_B",
+    "37": "/PWM_L",
+    "38": "/PWM_R",
+    "39": "/PI_GND"
+  }
+}

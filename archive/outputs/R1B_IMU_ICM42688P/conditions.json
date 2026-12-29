@@ -1,0 +1,109 @@
+{
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "2.2.6",
+    "mujoco": "4.1.0",
+    "scipy": "1.18.1"
+  },
+  "motion_model": "R1B single, 152 mm, rev_b inertias, Rev C IMU site only",
+  "imu_site_m": [
+    -0.0005,
+    0.04635499999999999,
+    0.281
+  ],
+  "vehicle_from_sensor": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "control_hz": 100,
+  "physics_hz": 1000,
+  "case_count": 520,
+  "fields": [
+    "UI_FILT_BW",
+    "cutoff_hz",
+    "noise_bw_hz",
+    "DC_group_delay_ms"
+  ],
+  "ui_filters": {
+    "normal": {
+      "100": [
+        0,
+        49.3,
+        52.0,
+        6.5
+      ],
+      "200": [
+        1,
+        92.3,
+        89.5,
+        5.1
+      ],
+      "500": [
+        2,
+        95.8,
+        95.0,
+        4.7
+      ],
+      "1000": [
+        4,
+        97.1,
+        102.8,
+        3.7
+      ]
+    },
+    "fast": {
+      "500": [
+        0,
+        246.7,
+        259.6,
+        1.3
+      ],
+      "1000": [
+        1,
+        230.7,
+        223.7,
+        2.1
+      ]
+    },
+    "medium": {
+      "500": [
+        1,
+        115.3,
+        111.9,
+        4.1
+      ],
+      "1000": [
+        3,
+        117.5,
+        122.7,
+        3.2
+      ]
+    }
+  },
+  "plant_input_sha256": {
+    "control/swarmcycle_controllers.py": "8857ea2ad17e1bd7c79cedad9c62014271ecae208ec0bf75d8e2dbe1dcfafe27",
+    "control/fit_balance.py": "88c9a7837df91ebb897ebead113238bb0b1540518bb87d08dcd4ca9ac5b170d1",
+    "simulation/r1b_fit/run.py": "b544c2a1f6490a8938490090b3f3cf7b7408ddae1ae8dfaab1831b7f878de6a5",
+    "simulation/r1b_fit/runtime.py": "fde310a63701d006b7da9bb1c972ec98687ef1f64d405a240002fb169336fabd",
+    "simulation/r1b_fit/dynamics_results.json": "1d50df6990a94b014d389920234cdb36a77a5deefdc75496e42695345e6deef8",
+    "simulation/r1b_fit/mjcf.py": "302f531ed1db977ef063abf534a203bdffd9a9c6e34a3989a647baa931f77132",
+    "simulation/r1b_fit/model.py": "fda9012475535e0896d52b3aa6a49cd9b70dcfc9b6a171b7bb04a2d5fff56865",
+    "simulation/r1b_fit/swarmcycle_r1b.xml": "e16202617f0ae31c4406e676e9c087ef219b2735c9c453d6fd9688c070838e67",
+    "hardware/electronics/mag4/rev-c/checks/mechanical.json": "d94bfb412ffbb4aac51824c7cb9ebfeeba9c827d1d0527ce3cfe21f8c3b2fc4e",
+    "simulation/r1b_fit/inertia_summary.json": "d6efc851d3bdf86937b20048450ecedc530131f0a8324e6e939756ffa5f85ad6"
+  },
+  "self_tests": "pass"
+}

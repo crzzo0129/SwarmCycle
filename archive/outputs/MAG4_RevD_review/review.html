@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAG4 Rev D · 走线与线圈电流</title>
+<style>
+:root{color-scheme:light dark;--fg:var(--foreground,light-dark(#1c2833,#e9ebef));--sub:color-mix(in srgb,var(--fg) 72%,transparent);--line:var(--border,light-dark(#d3dae2,#404853));--soft:var(--secondary,light-dark(#edf1f5,#272e36));--clock:var(--chart-1,light-dark(#1667a3,#73baff));--select:var(--chart-2,light-dark(#b4561c,#f7b87a));--highlight:var(--chart-3,light-dark(#0f8073,#6fdec8))}
+*{box-sizing:border-box} body{margin:0;font:14px/1.55 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif);color:var(--fg)} main{max-width:850px;margin:0 auto}nav,.actions,.metrics,.legend,.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);gap:19px;margin-bottom:12px}button,select{font:inherit;color:var(--fg);border:1px solid var(--line);background:transparent;cursor:pointer;padding:4px 9px;border-radius:var(--radius,7px)}
+nav button{border-radius:0;padding:5px 0 8px;border:0;border-bottom:2px solid transparent;color:var(--sub);font-weight:550}
+nav button[aria-pressed=true]{border-color:var(--fg);color:var(--fg)}button:hover,.pick button[aria-pressed=true]{background:var(--soft)}.pick{gap:5px}.pick button{font-size:12px}.actions{justify-content:space-between;gap:8px}
+select{color:inherit;font-variant-numeric:tabular-nums}option{color:CanvasText;background:Canvas}h2{font-size:15px;margin:0;font-weight:600}p{margin:8px 0 0}
+small,.muted,.legend{color:var(--sub);font-size:12.5px}.legend{gap:14px;line-height:1.5;margin:7px 0 2px}.swatch{display:inline-block;width:19px;vertical-align:middle;border-bottom:3px solid var(--clock);margin-right:5px}
+#board{width:100%;display:block;height:268px;margin:3px 0;overflow:hidden}
+#board text{font-family:var(--font-mono,Consolas,monospace);text-anchor:middle;dominant-baseline:central;fill:var(--fg);font-size:.465px;font-weight:540}
+.focus{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#board[data-show="back"] .top,#board[data-show="front"] .bottom{display:none}
+#board[data-show="both"] #sclk{stroke-dasharray:.31 .31;stroke-linecap:butt}
+#board[data-show="both"] #cs{stroke-width:.245}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px}
+.metrics b{font-size:20px;display:block;letter-spacing:-.03em;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}.metrics em{font-style:normal;font-size:13px}
+.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.inputs label{font-size:12.5px;color:var(--sub)}.inputs select{display:block;color:var(--fg);margin-top:3px;width:100%;font-size:14px}
+#curve{height:216px;width:100%;display:block}
+#curve text{font:12px var(--font-mono,monospace);fill:var(--sub)}
+code{font-size:12px}.hint{border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+@media(max-width:560px){#board{height:190px}.inputs{grid-template-columns:1fr 1fr;gap:6px 12px}.metrics{font-size:12px;gap:5px}.metrics b{font-size:17px}.metrics em{font-size:12px}.legend{gap:4px 11px}nav{gap:14px}#board text{font-size:.54px}body{font-size:13px}}
+@media(max-width:410px){#board{height:150px}}
+</style></head><body>
+<main>
+<nav aria-label="查看项目"><button id="to-board" aria-pressed="true">SPI 排针局部</button><button id="to-coil" aria-pressed="false">线圈电流估算</button></nav>
+<section id="layout">
+<div class="actions"><h2>J1 第 23、24 脚附近</h2><div class="pick" id="layer" aria-label="铜层"><button data-layer="both" aria-pressed="true">叠看</button><button data-layer="front" aria-pressed="false">顶层</button><button data-layer="back" aria-pressed="false">底层</button></div></div>
+<div class="legend"><span><i class="swatch"></i>顶层 SCLK</span><span><i class="swatch" style="border-color:var(--select)"></i>底层 CE0</span><span>从元件面俯视 · 局部等比例</span></div>
+<svg id="board" viewBox="119.4 70.65 19.1 9.15" data-show="both" role="img" aria-label="源自 Rev D 走线中心坐标的 J1 局部，两层走线在不同板面平行重叠">
+<g id="pads"></g>
+<g class="focus bottom" stroke="var(--select)" stroke-width=".21">
+<path id="cs" d="M136.664 72.584 L137.58 73.5 V75.48 L137.02 76.04 H123.46 L122.9 76.6 V80"/>
+</g>
+<g class="focus top" stroke="var(--clock)" stroke-width=".22">
+<path d="M136.31 75.27 V75.49 L135.76 76.04 M122.925 76.635 V77.48 M121.275 77.48 V78.135 L121.55 78.41"/>
+<path id="sclk" d="M135.76 76.04 H123.52 L122.925 76.635"/>
+<rect x="120.875" y="77.005" width=".8" height=".95" rx=".2" stroke="none" fill="var(--clock)"/>
+<rect x="122.525" y="77.005" width=".8" height=".95" rx=".2" stroke="none" fill="var(--clock)"/>
+<path d="M121.275 77.48 H122.925" stroke="var(--fg)" stroke-width=".13" stroke-dasharray=".13 .1"/>
+<circle cx="121.55" cy="78.41" r=".23" stroke-width=".14"/></g>
+<g class="bottom"><circle cx="136.31" cy="72.23" r=".93" fill="none" stroke="var(--select)" stroke-width=".1"/></g>
+<g class="top"><circle cx="136.31" cy="74.77" r=".93" fill="none" stroke="var(--clock)" stroke-width=".1"/><text x="121.3" y="79.22">R18 33Ω</text></g>
+<g class="measure"><path d="M123.52 76.56 V77.51 M135.76 76.56 V77.51 M123.52 77.25 H135.76" stroke="var(--sub)" stroke-width=".037" fill="none"/>
+<text x="129.64" y="77.95" style="font-size:.56px">12.24 mm</text></g>
+</svg>
+<div class="metrics"><div>J1 至 R18 线长<b>15.42 <em>mm</em></b></div><div>正对片选铜箔<b>14.08 <em>mm</em></b></div><div>其中直线重合<b>12.24 <em>mm</em></b></div></div>
+<p class="hint">两条线隔着板材，投影重合不会造成短路。用示波器同时观察 U5 的时钟和片选，检查片选在整帧读取期间是否一直保持低电平。</p>
+<p class="muted">只画时钟、片选和相关焊盘。叠看时交替着色，隐藏其余走线和覆铜。线长按 PCB 中心线计算，正对长度含斜段与焊盘投影。</p>
+</section>
+<section id="model" hidden>
+<div class="inputs">
+<label>J6 输入<select id="vin"><option value="21">21.0 V</option><option value="22.2">22.2 V</option><option value="24" selected>24.0 V</option><option value="25.2">25.2 V</option></select></label>
+<label>假设电阻<select id="res"><option value="120">120 Ω</option><option value="160" selected>160 Ω</option><option value="200">200 Ω</option><option value="240">240 Ω</option></select></label>
+<label>假设电感<select id="ind"><option value="20">20 mH</option><option value="100" selected>100 mH</option><option value="500">500 mH</option></select></label>
+<label>500 Hz 占空比<select id="duty"><option value="25">25%</option><option value="45" selected>45%</option><option value="70">70%</option><option value="100">100%</option></select></label>
+</div>
+<div class="legend"><span><i class="swatch"></i>单路线圈电流</span><span><i class="swatch" style="border-color:var(--select);border-bottom-style:dashed"></i>平均值</span><span>阴影为 MOS 导通区</span></div>
+<svg id="curve" role="img" aria-label="三个稳态 PWM 周期的理论电流，横轴时间毫秒，纵轴电流毫安"></svg>
+<div class="metrics" aria-live="polite"><div>线圈平均电流<b id="avg"></b></div><div>线圈有效电流<b id="rms"></b></div><div>单只铜耗<b id="power"></b></div></div>
+<p class="hint" id="detail"></p>
+<p class="muted">固定 R、L 的理想模型，D9 压降 0.35 V，续流管压降 0.30 V，MOS 导通电阻 0.10 Ω。电感与电阻未实测。结果不能换算吸力、温升或机械释放时间。</p>
+</section></main>
+<script>
+const el=id=>document.getElementById(id), fmt=(x,n)=>x.toFixed(n);
+const pin=(x,y,n)=>'<g><circle cx="'+x+'" cy="'+y+'" r=".67" fill="none" stroke="var(--sub)" opacity=".38" stroke-width=".35"/><text x="'+x+'" y="'+y+'">'+n+'</text></g>';
+for(let i=0;i<7;i++){let x=121.07+2.54*i;el('pads').innerHTML+=pin(x,72.23,12+2*i)+pin(x,74.77,11+2*i)}
+for(let bt of document.querySelectorAll('#layer button'))bt.onclick=()=>{
+  el('board').dataset.show=bt.dataset.layer;
+  for(let b of document.querySelectorAll('#layer button'))b.setAttribute('aria-pressed',String(b===bt))
+};
+function circuit(V,R,L,d){
+  const freq=500,on=d/freq,off=(1-d)/freq,t1=L/(R+.1),t2=L/R,
+    dc=(V-.35)/(R+.1),k=.30/R, a=Math.exp(-on/t1),b=Math.exp(-off/t2),
+    lo=Math.max(0,(dc*b*(1-a)-k*(1-b))/(1-a*b)),hi=dc+(lo-dc)*a,free=Math.min(off,t2*Math.log1p(hi/k));
+  const part=(K,I,T,t)=>[K*T+(I-K)*t*(-Math.expm1(-T/t)), K*K*T+2*K*(I-K)*t*(-Math.expm1(-T/t))+(I-K)**2*t*(-Math.expm1(-2*T/t))/2];
+  const p=part(dc,lo,on,t1),q=part(-k,hi,free,t2),avg=(p[0]+q[0])*freq,rms=Math.sqrt((p[1]+q[1])*freq);
+  const trace=t=>{let s=(t%2)/1000;return s<on ? dc+(lo-dc)*Math.exp(-s/t1) : Math.max(0,(hi+k)*Math.exp(-(s-on)/t2)-k)};
+  return {trace,avg,rms,lo,hi,heat:rms*rms*R,fromBattery:p[0]*freq,decay:1000*t2*Math.log((dc+k)/(.1*dc+k))}
+}
+function chart(){
+  if(el('model').hidden)return;
+  let [v,r,l,d]=['vin','res','ind','duty'].map(i=>+el(i).value);d/=100;
+  const m=circuit(v,r,l/1000,d),svg=el('curve'),w=Math.max(280,svg.clientWidth),h=216,top=18,base=h-31,dx=(w-64)/6,x=t=>43+t*dx,
+    step=Math.max(10,Math.ceil(m.hi*1000/40)*10),y=i=>base-i*1000/(4*step)*(base-top);
+  let content='';
+  for(let j=0;j<3;j++)content+='<rect x="'+x(j*2)+'" y="'+top+'" width="'+(2*d*dx)+'" height="'+(base-top)+'" fill="var(--clock)" opacity=".085"/>';
+  for(let j=0;j<=4;j++)content+='<path d="M43 '+y(j*step/1000)+' H'+x(6)+'" stroke="var(--line)"/><text x="34" y="'+(y(j*step/1000)+4)+'" text-anchor="end">'+step*j+'</text>';
+  for(let j=0;j<=6;j++)content+='<text x="'+x(j)+'" y="'+(base+19)+'" text-anchor="middle">'+j+'</text>';
+  content+='<text x="3" y="11">mA</text><text x="'+(w-1)+'" y="'+(base+30)+'" text-anchor="end">ms</text>';
+  let path='';for(let i=0;i<=600;i++){const t=i/100;path+=(i?'L':'M')+x(t)+' '+y(m.trace(t))}
+  content+='<path d="'+path+'" stroke="var(--clock)" stroke-linejoin="round" stroke-width="2.5" fill="none"/><path d="M43 '+y(m.avg)+' H'+x(6)+'" stroke="var(--select)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=content;
+  const val=(a,unit,n=1)=>fmt(a,n)+' <em>'+unit+'</em>';
+  el('avg').innerHTML=val(m.avg*1000,'mA');el('rms').innerHTML=val(m.rms*1000,'mA');el('power').innerHTML=val(m.heat,'W',3);
+  el('detail').textContent='线圈电流范围 '+fmt(1000*m.lo,1)+'–'+fmt(1000*m.hi,1)+' mA。仅这只线圈从 J6 取电的平均电流约 '+fmt(1000*m.fromBattery,1)+' mA。从全开稳态关断到原电流的 10% 约需 '+fmt(m.decay,2)+' ms。';
+}
+function show(which){
+  const isCoil=which==='coil';el('layout').hidden=isCoil;el('model').hidden=!isCoil;
+  el('to-coil').setAttribute('aria-pressed',String(isCoil));el('to-board').setAttribute('aria-pressed',String(!isCoil));chart()
+}
+el('to-board').onclick=()=>show('board');el('to-coil').onclick=()=>show('coil');
+for(const s of document.querySelectorAll('select'))s.onchange=chart;
+window.addEventListener('resize',chart);show('board');
+</script></body></html>

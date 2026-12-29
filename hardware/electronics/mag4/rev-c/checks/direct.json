@@ -1,0 +1,123 @@
+{
+  "model": "Mag4-C-Pi5.step",
+  "sha256": "f7b704dbe842ce4af6f247be2f2b87d36ffc0604a1e4904df3bdf03cacfdf94c",
+  "r1b_source_sha256": "0d25707e36c96efb984b99e858dc01727eafb0df76a7e6328d92a9aa4ef61750",
+  "rev_c_source_sha256": "d6b6e0e85423c53005d81c6ab5e5f769edda26084594baface6316d74a589d68",
+  "units": "mm",
+  "datum": "R1B-direct vehicle frame",
+  "selected": {
+    "01 Raspberry Pi 5 and Active Cooler": [
+      "Pi 5 PCB",
+      "Active Cooler",
+      "GPIO",
+      "USB and RJ45",
+      "Pi edge ports"
+    ],
+    "02 MAG4 Rev C": [
+      "MAG4 C / FR4 1.00 mm / 2L",
+      "J1 underside socket body 13.5",
+      "J1 tails 3.0 mm",
+      "J1 solder envelope",
+      "U1 VOS618A-8T",
+      "Q1 IRLML0060TRPBF",
+      "D1 PMEG6010CEH-Q",
+      "D5 BZT52C12S",
+      "R1 1k",
+      "R5 10k",
+      "R9 15k",
+      "R13 10k",
+      "U2 VOS618A-8T",
+      "Q2 IRLML0060TRPBF",
+      "D2 PMEG6010CEH-Q",
+      "D6 BZT52C12S",
+      "R2 1k",
+      "R6 10k",
+      "R10 15k",
+      "R14 10k",
+      "U3 VOS618A-8T",
+      "Q3 IRLML0060TRPBF",
+      "D3 PMEG6010CEH-Q",
+      "D7 BZT52C12S",
+      "R3 1k",
+      "R7 10k",
+      "R11 15k",
+      "R15 10k",
+      "U4 VOS618A-8T",
+      "Q4 IRLML0060TRPBF",
+      "D4 PMEG6010CEH-Q",
+      "D8 BZT52C12S",
+      "R4 1k",
+      "R8 10k",
+      "R12 15k",
+      "R16 10k",
+      "D9 PMEG6030EP",
+      "D10 SMAJ26A",
+      "C1 4.7u / 50V X7R",
+      "C2 100n / 100V X7R"
+    ],
+    "03 MAG4 terminals and mating plugs": [
+      "J2 1844210 MC 1.5-2-G-3.5",
+      "J3 1844210 MC 1.5-2-G-3.5",
+      "J4 1844210 MC 1.5-2-G-3.5",
+      "J5 1844210 MC 1.5-2-G-3.5",
+      "J6 XT30UPB-M body",
+      "J6.1 1.60 pin",
+      "J6.2 1.60 pin",
+      "J2.1 slotted screw",
+      "J2.2 slotted screw",
+      "J2 removable 1840366 plug keepout",
+      "J3.1 slotted screw",
+      "J3.2 slotted screw",
+      "J3 removable 1840366 plug keepout",
+      "J4.1 slotted screw",
+      "J4.2 slotted screw",
+      "J4 removable 1840366 plug keepout",
+      "J5.1 slotted screw",
+      "J5.2 slotted screw",
+      "J5 removable 1840366 plug keepout",
+      "J6 XT30U-F clearance body"
+    ],
+    "05 RB-RA edge rails": [
+      "Edge rail lower",
+      "Edge rail upper"
+    ],
+    "06 RB-PIS mounting screws": [
+      "P1 / bolt M2.5x30",
+      "P2 / bolt M2.5x30",
+      "P3 / bolt M2.5x30",
+      "P4 / bolt M2.5x30"
+    ],
+    "07 RB-PIN nuts": [
+      "P1 / nut M2.5",
+      "P2 / nut M2.5",
+      "P3 / nut M2.5",
+      "P4 / nut M2.5"
+    ],
+    "04 IMU and passives": [
+      "C3 100n / X7R",
+      "C4 2.2u / X7R",
+      "C5 10n / X7R",
+      "U5 ICM-42688-P"
+    ],
+    "08 R02 fork sections at screw seats": [
+      "P1 / R02 section only",
+      "P2 / R02 section only",
+      "P3 / R02 section only",
+      "P4 / R02 section only"
+    ]
+  },
+  "leaf_count": 83,
+  "Rev_C_boards": 1,
+  "Pi_boards": 1,
+  "board_separation_mm": 16.0,
+  "cooler_to_FR4_mm": 1.0,
+  "gpio_to_socket_gap_mm": 0.0,
+  "socket_body_mm": 13.5,
+  "steps_verified": [
+    "STEP roundtrip names, extents, volume and color presence",
+    "GPIO housing seated on J1 at Y=31.3",
+    "Four contact chains from bolt to R02, FR4, rail, Pi, nut and bolt",
+    "New 10 x 10 x 1.2 IMU envelope clears support and original parts"
+  ],
+  "scope": "Static fit only. Pi, GPIO and Active Cooler are clearance models. Individual internal contacts are omitted. Mating plugs are envelopes. R02 geometry is clipped to a 3.3 mm radius about each bolt. These four fragments belong to the vehicle fork and must not be fabricated separately. No loose wires or legacy adapters."
+}

@@ -1,0 +1,37 @@
+﻿类别,项目,位号或位置,单机净用量,单位,厂家或参考,订货型号或图号,规格,装配与采购注意,立创料号参考,资料或料号链接
+背面插件,直插排母,J1,1,件,Kiwi Electronics,KW-1502 或等尺寸,2×20 直排母，2.54 mm 间距，塑壳 13.5 mm，焊尾 3 mm,装板底，实插后两板净距 16 mm。尾针焊后总露高 ≤2.4 mm，先试配再焊。,,https://www.kiwi-electronics.com/en/40-pin-gpio-header-2x20-female-extra-tall-1163
+正面贴片,电磁铁座,"J2,J3,J4,J5",4,件,JST,BM02B-ACHSS-GAN-ETF(LF)(SN),ACH 2P，1.2 mm，压入式，低矮侧出线,前后左右各一。1 为 VMAG，2 为独立开关回路。配套线见下。,C5118738,https://www.lcsc.com/product-detail/C5118738.html
+正面贴片,支路电源座,J6,1,件,JST,BM03B-ACHSS-GAN-ETF(LF)(SN),ACH 3P，1.2 mm，压入式，低矮侧出线,1 接带熔断的正极，2 空，3 接电源负极。插合后含焊锡 ≤1.5 mm。,C5118705,https://www.lcsc.com/product-detail/C5118705.html
+正面贴片,光耦,"U1,U2,U3,U4",4,件,Vishay,VOS618A-8T,SSOP-4，脚距 1.27 mm，4.4 × 2.6 mm 本体,选 -8 分档。圆点为 1 脚。含焊锡高度 ≤2.4 mm。,C17283685,https://www.lcsc.com/product-detail/C17283685.html
+正面贴片,N 沟道 MOSFET,"Q1,Q2,Q3,Q4",4,件,Infineon,IRLML0060TRPBF,SOT-23，60 V，1 G / 2 S / 3 D,功率侧低边开关。栅源极限 ±16 V。,C3280953,https://www.lcsc.com/product-detail/C3280953.html
+正面贴片,线圈续流,"D1,D2,D3,D4",4,件,Nexperia,PMEG6010CEH-QX,SOD-123F，60 V，1 A，肖特基,1 脚阴极接 VMAG。-QX 为 -Q 的订货型号。,C5311567,https://www.lcsc.com/product-detail/C5311567.html
+正面贴片,栅源钳位,"D5,D6,D7,D8",4,件,Diodes Incorporated,BZT52C12S-7-F,SOD-323，12 V 稳压管,1 脚阴极接栅极。核对末尾 S，避免混入 SOD-123。,C124208,https://www.lcsc.com/product-detail/C124208.html
+正面贴片,串联防反接,D9,1,件,Nexperia,"PMEG6030EP,115",SOD-128，60 V，3 A，肖特基,1 脚阴极接 VMAG，2 脚阳极接 J6.1。检查四路全开温升。,C456127,https://www.lcsc.com/product-detail/C456127.html
+正面贴片,电源瞬态钳位,D10,1,件,Littelfuse,SMAJ26A,SMA，单向，反向工作电压 26 V,1 脚阴极接 VMAG。含焊锡高度 ≤2.4 mm。不可持续过压。,C148225,https://www.lcsc.com/product-detail/C148225.html
+正面贴片,输入滤波,C1,1,件,Samsung,CL32B475KBUYNNE,1210，4.7 µF，50 V，X7R，±10%,低矮型，本体最大 2.0 mm。确认直流偏压下有效电容和纹波。,C170099,https://www.lcsc.com/product-detail/C170099.html
+正面贴片,输入旁路,C2,1,件,Samsung,CL21B104KCFNNNE,0805，100 nF，100 V，X7R，±10%,靠近电源回路。,C28233,https://www.lcsc.com/product-detail/C28233.html
+正面贴片,厚膜电阻,"R1,R2,R3,R4",4,件,UNI-ROYAL,0603WAF1001T5E,0603，1kΩ，1%，0.1 W,光耦 LED 限流,C21190,https://www.lcsc.com/product-detail/C21190.html
+正面贴片,厚膜电阻,"R5,R6,R7,R8,R13,R14,R15,R16",8,件,UNI-ROYAL,0603WAF1002T5E,0603，10kΩ，1%，0.1 W,R5–8 为 GPIO 下拉，R13–16 为栅极下拉,C25804,https://www.lcsc.com/product-detail/C25804.html
+正面贴片,厚膜电阻,"R9,R10,R11,R12",4,件,UNI-ROYAL,0603WAF1502T5E,0603，15kΩ，1%，0.1 W,光耦集电极串联限流,C22809,https://www.lcsc.com/product-detail/C22809.html
+制板,电路板,MAG4,1,块,自制,Mag4.epro,65 × 56 × 1.0 mm，FR-4 双层，外层 1 oz,C 形外轮廓，4 个 Ø2.7 非金属化孔。打样前核对实际叠高。,,
+配线,双位插壳,J2–J5 线端,4,个,JST,ACHR-02V-S,配 ACH 2P 板座,优先买成品预压线，已带壳则不用另买。分前后左右贴标。,C398510,https://www.lcsc.com/product-detail/C398510.html
+配线,三位插壳,J6 线端,1,个,JST,ACHR-03V-S,配 ACH 3P 板座,只用 1、3 两位，2 号腔留空。成品线已带壳则不用另买。,C274397,https://www.lcsc.com/product-detail/C274397.html
+配线,预压端子短线,J2–J6 线端,10,根,JST,SACH-003G-P0.2,选 AWG28，绝缘外径 0.50–0.63 mm,每根一端压接，共 5 对。确认线长、极性和端子拉脱力。若整束带壳预压，此行已包含。,,https://www.jst-mfg.com/product/pdf/eng/eACH.pdf
+配线,线圈散线过渡,J2–J5 线端,8,处,,单线绝缘接续或预制线束,每只两处，接续件须同时兼容 AWG28 和实际线圈引线,两根线分别接至同一只双位插头。接点错开并分别绝缘。若已定制整束则不另购。,,
+配线,电源支路转接,J6 线端,1,套,,XT30 带线对插或两根散线二选一,板端为 ACH 3P，仅 1 正和 3 负有线，2 空,XT30 在夹层外，供电侧触点须有防护。配套线与 AWG28 做绝缘过渡，核对已有 P07，勿重复买。,,
+配线,绝缘和固定,线束,1,套,,按实车走线配,热缩管、扎线座、线号,每对线并行或绞合。过渡点离开夹层，固定在车体上。避免端子承力。,,
+电源,支路直流保险及座,J6 上游,1,套,,取电点串联,至少 32 V DC，电流与分断能力待实测选型,核对短路电流、最细引线耐受、线束温度及时间电流曲线。不能只靠整车总保险。,,https://www.littelfuse.com/assetdocs/fuseology-selection-guide?assetguid=d812dff2-1c47-4dc3-bce7-07a4001ddc32
+电源,独立断电手段,J6 上游,1,套,,可沿用合规的现有支路开关,按实际直流负载及浪涌选型,不依赖 Pi 或应用程序。断电会释放，先落实机械防坠。,,
+散热,主动散热器,K02 散热部分,1,套,Raspberry Pi,Active Cooler for Raspberry Pi 5,带导热垫和专用四针风扇线,首选。已有铝壳仅在尺寸、接口和封舱热测全部达标时保留。两者二选一。,,https://www.raspberrypi.com/products/active-cooler/
+基础安装,圆形双内牙支柱,H1–H4,4,件,,M2.5 × 16,外径 ≤4.7 mm，两端有效牙深须大于实际拧入量,替换 E03 的 L20。按 Pi 实际板厚校核背面螺钉，不得顶底。,,
+基础安装,Pi 背面低头螺钉,H1–H4,4,件,,M2.5 × 6,头径 ≤4.7 mm，高 ≤1.7 mm,E03 若已有合适规格可沿用。检查 Raspberry Pi 背面元件。,,
+独立台架,板面螺钉及绝缘垫,H1–H4,4,套,,M2.5 × 5，垫厚约 0.5 mm,仅不装转接片的台架使用,与下方 R1B 的 M2.5 沉头固定方案二选一。核对啮合深度。,,
+R1B 转接,夹装转接片,A,1,片,,Mag4-rails.dxf,304 不锈钢，厚 1.20 mm，13.5 × 55，带双耳，出线侧,DXF 仅通孔和轮廓。按 PDF 第 2 页从相反两面加工两种沉头，去毛刺。,,
+R1B 转接,夹装转接片,B,1,片,,Mag4-rails.dxf,304 不锈钢，厚 1.20 mm，6 × 55，直条，USB 侧,DXF 仅通孔和轮廓。按 PDF 第 2 页从相反两面加工两种沉头，去毛刺。,,
+R1B 转接,绝缘环,H1–H4,4,件,,尼龙或 PEEK,外径 4.9，内径 2.7，厚 2.0 mm,夹在控制板元件面和转接片之间。,,
+R1B 转接,支柱侧沉头螺钉,H1–H4,4,件,,M2.5 × 8，90°,头径 ≤4.7 mm，含头总长 8 mm,从叉臂侧穿入转接片，装后齐平。核对实测头径，DIN 965 型。,,
+R1B 转接,槽侧沉头螺钉,F1–F4,4,件,,M2 × 12，90°,头径 ≤3.8 mm，含头总长 12 mm,从控制板侧穿入转接片，预装。核对实测头径，DIN 965 型。,,
+R1B 转接,薄垫圈,F1–F4,4,件,,M2,外径 5，内径 2.2，厚 0.5 mm,从右叉臂外侧安装。加大外径可能碰到 M6 框。,,
+R1B 转接,防松螺母,F1–F4,4,件,,M2,对边 4，高 2.8 mm,实测槽位壁厚和锁紧后露牙。,,
+沿用,电磁铁,M01,4,只,朗硕达,LSD-P34/18 DC 24 V,单只标称 0.15 A、3.5 W，Ø34 × 18 mm，M4，两根 300 mm 散线,四只在 24 V 全通约 0.60 A。核对冷态电流和温升。板载 D1–D4 续流，省去原 M03、M04、M_E04。,,https://www.100y.com.tw/pdf_file/29-LSD-Px.pdf#page=4
+沿用,主控与供电,K01 / P05,1,套,,Pi 5 及独立 USB-C 降压供电,含已配置的启动卡，核对线缆、供电协商与实际负载,单独给 Pi 供电。J6 不给 Pi 供电。,,

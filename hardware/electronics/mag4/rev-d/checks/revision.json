@@ -1,0 +1,71 @@
+{
+  "prior_files": {
+    "rev-b": 15,
+    "rev-c": 23
+  },
+  "all_prior_files_byte_identical": true,
+  "sha256_before_and_after": {
+    "rev-b/BOM.csv": "7678d8088f4ce28423b63715814386ac3c8a2e8d64b0329b403760b0583b5d0a",
+    "rev-b/Mag4-B-Assembly.png": "30cbeefb42ffec08af33cc8afeff3090fc15c1dceb8ef64ef484ddcfa9d362c9",
+    "rev-b/Mag4-B-CPL.csv": "6cea31a412969156c77c8cde365bdf35ace3e81331eedd29010e212357d634ee",
+    "rev-b/Mag4-B-fit.pdf": "74e38c7a877d12f025f961cb954e860867ae1ea366964d9736fc3c2aaa9f17b3",
+    "rev-b/Mag4-B-Gerber.zip": "f2cfa2068260936220a57e2f3d72f0b97c8cd446142b7abd55bf439d3b73b3af",
+    "rev-b/Mag4-B-GPIO-side.png": "89ed289abb0d4fa2478a5a9b1e372ca4756994671b1d3241c9fd74f4b40acdb4",
+    "rev-b/Mag4-B-GPIO-views.html": "f395d1556a97490f4c3e0ca65d79df1353bd9c566bcd614036420058dbe47e34",
+    "rev-b/Mag4-B-SMT-BOM.csv": "874ea9bf039e08e86c94491f2a41c2a53c7f023ef0ef9eb363f9a20e59c48741",
+    "rev-b/Mag4-B-Views.zip": "da1aeea3b7ff7dd2a5975615db28c53b3f4f7f7c2e498663d5969c59161d8ea0",
+    "rev-b/Mag4-B.epro": "c9fcd4111fa7b820a9f18dcce03c89f86bdf359df82fee613b6eadaaec436c8d",
+    "rev-b/Mag4-B.step": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "rev-b/ordering.md": "7edf8581c993a190eac4ba2771d552e9545781281fc61ed7ed4d92fffe0cc229",
+    "rev-b/README.md": "77c93550b95b6cf4e94c9d8fb8f4f5113dfec7a6467e219d6d9ac98940d77f56",
+    "rev-b/options/Mag4-B-SMT-BOM-VOS618A-3T-trial.csv": "29aae1557f35e2b287758fc74d0a2cdf21eab2aedc109576e5a93ff4de2532c8",
+    "rev-b/source/Mag4-B-KiCad.zip": "1d6f110e0c2f95b16ee6d24a74e3adfd999182bf057e807140d3652ed4d5ed34",
+    "rev-c/BOM.csv": "c060c35525890f1325854ad2662aa6ec1fc86cdd2be28cc366a41bb2652d8d73",
+    "rev-c/Mag4-C-bottom.png": "3df36c5707d2c10a6494548d61f5b51887fab101c528d0e08e6e10b575fa83a5",
+    "rev-c/Mag4-C-CPL.csv": "08c4e26ea67c1f6c1067a9a27fbdf52437032f4ac20b0ca97ce926351a62a029",
+    "rev-c/Mag4-C-Gerber.zip": "3eb327fc48ee3f6c76f98a794b8705cfb8427d97411fd0ee3bf4b59974607f66",
+    "rev-c/Mag4-C-IMU.png": "03d681443a295c525dd01fb66505ff31c7cc513adb8379fe1d0c6a964b25ebae",
+    "rev-c/Mag4-C-Pi5.step": "f7b704dbe842ce4af6f247be2f2b87d36ffc0604a1e4904df3bdf03cacfdf94c",
+    "rev-c/Mag4-C-release.zip": "692ec3c2be1499062b495cf1c2c9dbc96561de58d5c35467cfacc25745c1451a",
+    "rev-c/Mag4-C-schematic.pdf": "a0136f28547077cbe83c880b7de69c67a2abeec5c3c3d8288ded6db8670442d1",
+    "rev-c/Mag4-C-SMT-BOM.csv": "95bf45f481969d6b034fcfe6194f1db054797d775066d102206a8021612e3d9f",
+    "rev-c/Mag4-C-top.png": "9fe1874281fa74236baeca3f200b706979fdd2974d82846487211827a685f3e3",
+    "rev-c/Mag4-C.epro": "4130fd4a9f29c0bb70e47f3d160c8e4952bc747b64e6ee9466f73eae01335410",
+    "rev-c/Mag4-C.step": "d6b6e0e85423c53005d81c6ab5e5f769edda26084594baface6316d74a589d68",
+    "rev-c/ordering.md": "565392e1a30a7e9b4f5230e59db0c3f83660bb3280033952e6661dcab6f448bb",
+    "rev-c/README.md": "7edce9d2a1d21b4dc88ed57f5eef236b4f967da97cb4f0f6034e2e54c08e2837",
+    "rev-c/SHA256SUMS.txt": "d6c9a70efbe56bc4454b3c5e4487ccadaacd8b877714576c260741ae5f59468e",
+    "rev-c/checks/direct.json": "3112bcafc2e7f59c906aa9103fa0a289c26b719af04ff7379f3f08d79fb709d3",
+    "rev-c/checks/drc.txt": "bfbde014b2b58c0cc7d45c399d671228ee70cd3d0d85307a85f7209b6b6cdf1b",
+    "rev-c/checks/epro.txt": "85fb812f8f299ca97a9baed2c32d7e2d96cb0a01ab545b1baf50ad69603976a3",
+    "rev-c/checks/erc.txt": "026c1eec03e6044dde83ac58651417a101df77dc4d5c71c44974ed9145327968",
+    "rev-c/checks/gerber.json": "6fe11241e8fba31a3a677ad328ac5dca8ff3c19c1098c15a0b37abe9f0770377",
+    "rev-c/checks/mechanical.json": "d94bfb412ffbb4aac51824c7cb9ebfeeba9c827d1d0527ce3cfe21f8c3b2fc4e",
+    "rev-c/checks/revision.json": "df4cc41d825d6b8e25ab133aba15d7af93e69f81645d3be74d4ec28b60ba4e70",
+    "rev-c/source/Mag4-C-KiCad.zip": "1b7709324742fec84b6eedf821d4037c5638f586df62829baec3a7f3fe7b529a"
+  },
+  "reexport_from_KiCad_10_source": {
+    "source_zip_sha256": "e85cd62ea48d5812f662be19bea683160d88d27a66d90ab94042e2ab07b18861",
+    "source_files": 24,
+    "all_ten_gerbers_and_drill_files_except_timestamps_identical": true,
+    "placement_export_identical": true,
+    "schematic_pin_net_assignments_identical": 158,
+    "ERC_DRC_and_schematic_parity_pass": true
+  },
+  "SMT": {
+    "unchanged_placements_rotations_and_part_numbers": 40,
+    "new_refs": [
+      "R17",
+      "R18"
+    ],
+    "top_side": 42,
+    "part_types": 16
+  },
+  "board": {
+    "revision": "D",
+    "stackup": "2-layer 1.0 mm",
+    "Rev_C_existing_footprints_with_same_pads_and_locations": 50,
+    "unchanged_U5_center_and_axes": true,
+    "same_edges_cooler_cutout_and_connectors": true
+  }
+}

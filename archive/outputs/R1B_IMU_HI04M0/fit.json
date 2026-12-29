@@ -1,0 +1,180 @@
+{
+  "input_objects": 351,
+  "retained_objects": 344,
+  "usb_test": {
+    "assumption": "Plug and cable gauges only, not measured accessories. Excludes excess length.",
+    "inserted_plug_outside_mm": [
+      13,
+      8,
+      15
+    ],
+    "elbow_mm": [
+      45.5,
+      29.25,
+      266.4,
+      58.5,
+      37.25,
+      281.4
+    ],
+    "coupler_mm": [
+      -6.0,
+      24.25,
+      310.5,
+      51.0,
+      42.25,
+      321.5
+    ],
+    "body_to_drawer_with_play_mm": 0.6,
+    "body_to_canable_lead_mm": 3.0,
+    "sample_route_length_mm": [
+      45.69,
+      83.22
+    ],
+    "sample_diameter_mm": 4,
+    "clashes_mm3": [],
+    "straight_plug_20x8x15_conflicts_mm3": [
+      [
+        "Straight USB sample",
+        "CANable USB",
+        134.714872
+      ]
+    ]
+  },
+  "removed": [
+    "IMU reserve",
+    "IMU isolating pad",
+    "IMU pocket",
+    "IMU M2.5x10 -14.5",
+    "IMU M2.5x10 14.5",
+    "IMU insert M2.5 -14.5",
+    "IMU insert M2.5 14.5"
+  ],
+  "plate_mm": [
+    38.5,
+    -18.5,
+    308.0,
+    70.5,
+    18.5,
+    314.2
+  ],
+  "board_mm": [
+    34.5,
+    -12.0,
+    314.2,
+    68.5,
+    12.0,
+    320.51
+  ],
+  "hardware_count": 13,
+  "mount_xy_mm": [
+    [
+      52.5,
+      -14.5
+    ],
+    [
+      52.5,
+      14.5
+    ]
+  ],
+  "pcb_xy_mm": [
+    [
+      42.5,
+      0
+    ],
+    [
+      66.5,
+      -10
+    ],
+    [
+      66.5,
+      10
+    ]
+  ],
+  "manufacturer_board_step_hole_mm": 2.2,
+  "manual_hole_mm": [
+    1.9,
+    2.1
+  ],
+  "old_reservation_mm": [
+    46.5,
+    -11.0,
+    291.0,
+    58.5,
+    11.0,
+    300.0
+  ],
+  "gaps_mm": {
+    "nominal_board_to_lid": 2.49,
+    "max_height_board_to_lid": 2.3,
+    "plug_gauge_to_lid": 1.0
+  },
+  "tested_plug_envelope_mm": [
+    4.5,
+    -13.0,
+    314.0,
+    34.5,
+    1.0,
+    322.0
+  ],
+  "tray_stroke_mm": [
+    -0.25,
+    135
+  ],
+  "tray_play_yz_mm": 0.4,
+  "clashes_mm3": {
+    "inside": [],
+    "cabin": [],
+    "local_plug": [],
+    "max_board_external": [],
+    "tray_and_pack_sweep": [],
+    "upper_tool_without_lid": [],
+    "lower_tool_without_tray_and_pack": []
+  },
+  "tool_clashes_with_loaded_tray_mm3": [
+    [
+      "under key 0",
+      "38 x 77.4 x 38.5 mm",
+      358.302613
+    ],
+    [
+      "under key 0",
+      "M7 / thin slide trial",
+      79.84085
+    ],
+    [
+      "under key 1",
+      "38 x 77.4 x 38.5 mm",
+      358.302613
+    ],
+    [
+      "under key 1",
+      "M7 / thin slide trial",
+      65.26746
+    ]
+  ],
+  "notes": [
+    "Geometric checks only. Remove the lid and loaded tray for access.",
+    "Actual wiring, manufacturing tolerances, strength and live performance remain unverified.",
+    "Clear the nominal mounting holes on the printed bracket only. Do not drill the PCB."
+  ],
+  "input_sha256": {
+    "EVAL.step": "c4208719ae6168bc92c380f6308e624801d50387d4774af91578e677cd4a60c7",
+    "R1B-direct.step": "0d25707e36c96efb984b99e858dc01727eafb0df76a7e6328d92a9aa4ef61750"
+  },
+  "print": {
+    "triangles": 2184,
+    "each_edge_twice": true,
+    "solid_volume_mm3": 4439.468,
+    "size_mm": [
+      32,
+      37,
+      6.2
+    ]
+  },
+  "assembly_roundtrip": {
+    "file": "R1B-HI04-fit.step",
+    "parts": 20,
+    "max_extent_error_mm": 0.0,
+    "max_volume_error_mm3": 0.0
+  }
+}

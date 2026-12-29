@@ -1,0 +1,20 @@
+SwarmCycle MAG4 Rev C / EasyEDA Pro
+EPRO SHA-256 4130fd4a9f29c0bb70e47f3d160c8e4952bc747b64e6ee9466f73eae01335410
+Source PCB SHA-256 a5749370b78c8770faefa7be512e73b38586148c2708c5613ef39d3a1c7f6767
+
+Archive data and connectivity checks passed. No native JLCEDA Pro GUI, DRC or pour refill was run.
+KiCad 10 import yielded zero import errors and warnings, without disconnected pins. Round-trip DRC on the converted file reports the same four hole errors for B and C. KiCad interprets H1-H4 as plated, losing NPTH attributes, and drops individual mask expansion settings. Other conversion warnings include libraries, text and mirroring. The original EPRO stores nonplated holes and 0.05 mm per-edge U5 mask expansion. The independent Gerber check covers the native KiCad export.
+
+Use Mag4-C-Gerber.zip for fabrication. Do not use the result of importing the EPRO back into KiCad for production.
+
+new 154 pins 27 nets 36 NC 169 wires
+Project link, layers, mask, pads, coordinates and polarity OK
+Geometry OK Counter({'LINE': 255, 'PAD_NET': 158, 'STRING': 75, 'COMPONENT': 50, 'VIA': 31, 'NET': 27, 'POUR': 7})
+Pin-level KiCad SCH <> EPRO SCH <> EPRO PCB <> KiCad PCB all match: 154
+PI_GND ['C3.2', 'C4.2', 'C5.2', 'J1.39', 'J1.6', 'R5.2', 'R6.2', 'R7.2', 'R8.2', 'U1.2', 'U2.2', 'U3.2', 'U4.2', 'U5.1', 'U5.6', 'U5.7', 'U5.9']
+PI_3V3 ['C3.1', 'C4.1', 'C5.1', 'J1.1', 'U5.12', 'U5.5', 'U5.8']
+IMU_SDA ['J1.3', 'U5.14']
+IMU_SCL ['J1.5', 'U5.13']
+Mag4B KiCad re-import raw DRC Counter({('text_height', 'warning'): 47, ('lib_footprint_issues', 'warning'): 46, ('nonmirrored_text_on_back_layer', 'warning'): 19, ('annular_width', 'error'): 4, ('padstack', 'warning'): 4})
+Mag4C KiCad re-import raw DRC Counter({('text_height', 'warning'): 54, ('lib_footprint_issues', 'warning'): 50, ('nonmirrored_text_on_back_layer', 'warning'): 20, ('annular_width', 'error'): 4, ('padstack', 'warning'): 4})
+KiCad imported board successful: all pin/track/via coordinates and nets intact

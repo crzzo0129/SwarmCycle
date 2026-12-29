@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAG4 · Pi 5 散热壳尺寸初筛</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#182932,#e2ebef));--sub:var(--muted-foreground,light-dark(#536875,#a5b8c4));--line:var(--border,light-dark(#d7e0e4,#334551));--accent-text:var(--success,light-dark(#087a69,#56d3bb));--alert:var(--destructive,light-dark(#a73722,#ff917d))}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--font-sans,"Microsoft YaHei UI",sans-serif)}
+main{max-width:920px;margin:auto}
+nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav{flex-wrap:wrap;margin:3px 0 12px}
+nav strong{font-size:13px;letter-spacing:.04em}
+button,input{font:inherit;color:inherit}
+button{border:none;border-radius:6px;background:transparent;cursor:pointer;padding:5px 12px;font-size:13px}
+button[aria-pressed=true]{background:var(--secondary,light-dark(#dbefed,#244544));font-weight:650;color:var(--secondary-foreground,var(--ink))}
+button:hover{box-shadow:inset 0 0 0 1px var(--line)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring,#308ca0)}
+.controls{display:flex;gap:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 175px;align-items:center;gap:18px}
+svg{width:100%;display:block;overflow:visible}
+svg text{font:600 2.05px/1 "Segoe UI","Microsoft YaHei",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg .mono{font-family:Consolas,monospace;font-weight:700}
+svg .outer{fill:var(--sub)}
+svg .lid{fill:#d5dde1;stroke:#788e9a;stroke-width:.16}
+svg .white{fill:#f5fffd}
+svg .lite{fill:#d7e6e5}
+#rails,#underPins,#vents{display:none}
+[data-view=mounted] #rails,[data-view=mounted] #vents,[data-view=base] #underPins{display:inline}
+[data-view=base] #pcb{display:none}
+[data-view=base] #rim{fill:none;stroke-dasharray:.8 .65;stroke:#feeb87;stroke-width:.42}
+#fitForm{color:var(--sub);font-size:12px;line-height:1.4}
+.eyebrow,#source{font-weight:650;color:var(--ink);font-size:13px}
+#reset{padding:3px 5px;font-size:12px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+.fields{display:grid;gap:8px;margin:11px 0}
+label{display:flex;align-items:center;justify-content:space-between;gap:4px}
+input{width:70px;padding:5px 3px 5px 5px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:6px}
+.note{margin:0;color:var(--sub);font-size:12px}
+.readout{margin:13px 0 9px;border-block:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr 1.1fr 1.5fr;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.val{font-weight:630;font-size:19px;letter-spacing:-.03em}
+.val small{font-size:12px;font-weight:500;letter-spacing:0}
+#verdict{font-size:14px;font-weight:650}
+.good{color:var(--accent-text)}
+.warn{color:var(--alert)}
+@media(max-width:600px){
+.layout{grid-template-columns:minmax(0,1fr);gap:10px}
+.fields{grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0}
+input{width:63px;padding:4px}
+nav{margin-bottom:8px}
+nav strong{font-size:12px}
+button{padding:5px 7px;font-size:12px}
+.readout{grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#outcome{grid-column:1/-1}
+#verdict,#reason{display:inline}
+#reason{margin-left:5px}
+}
+</style>
+</head>
+<body>
+<main data-view="pcb">
+<nav>
+<strong>MAG4　/　Pi 5</strong>
+<div class="controls" role="group" aria-label="查看装配层">
+<button type="button" data-layer="base" aria-pressed="false">看散热器</button>
+<button type="button" data-layer="pcb" aria-pressed="true">插上板</button>
+<button type="button" data-layer="mounted" aria-pressed="false">加转接片</button>
+</div>
+</nav>
+<div class="layout">
+<svg viewBox="-10.3 -6.4 99.8 67" role="img" aria-label="从扩展板元件面看，右方为 USB，左侧四只 2 针插头和最下方的 3 针电源座。风扇轮廓随输入变化。">
+<defs>
+<linearGradient id="core" x2=".95" y2="1"><stop stop-color="#106e61"/><stop offset="1" stop-color="#064c4c"/></linearGradient>
+<linearGradient id="metal" x2="1" y2=".28"><stop stop-color="#a2b5c2"/><stop offset=".44" stop-color="#edf2f4"/><stop offset="1" stop-color="#a1b3bf"/></linearGradient>
+<linearGradient id="rail" x2="1" y2=".25"><stop stop-color="#889da8"/><stop offset=".5" stop-color="#d7e1e7"/><stop offset="1" stop-color="#a9bbc6"/></linearGradient>
+<pattern id="vanes" width="3.5" height="4.7" patternUnits="userSpaceOnUse"><rect width="3.5" height="4.7" fill="#708592"/><rect x=".2" y=".12" width=".68" height="4" rx=".2" fill="#e4ebec"/><rect x="1.35" y=".12" width=".68" height="4" rx=".2" fill="#d5dee3"/><rect x="2.5" y=".12" width=".68" height="4" rx=".2" fill="#d9e0e3"/></pattern>
+<pattern id="blocked" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width=".65" height="1.5" fill="#fa6049"/></pattern>
+<path id="edge" d="M3 0H62A3 3 0 0 1 65 3V6.5A1.5 1.5 0 0 1 63.5 8H28A1.5 1.5 0 0 0 26.5 9.5V39A1.5 1.5 0 0 0 28 40.5H63.5A1.5 1.5 0 0 1 65 42V53A3 3 0 0 1 62 56H3A3 3 0 0 1 0 53V3A3 3 0 0 1 3 0Z"/>
+<g id="screw"><circle r="2.24" stroke="#5b737e" stroke-width=".18" fill="url(#metal)"/><path d="M-1 0H1M0 -1V1" stroke="#516570" stroke-width=".48" transform="rotate(25)"/></g>
+<path id="ear" d="M.5 2.5Q.5 .5 2.5 .5H4.5Q6.5 .5 6.5 2.5V9.35Q6.5 10.35 7.5 10.35H12Q14 10.35 14 12.35V14.35Q14 16.35 12 16.35H7.5Q6.5 16.35 6.5 17.35V30.35Q6.5 31.35 7.5 31.35H12Q14 31.35 14 33.35V35.35Q14 37.35 12 37.35H7.5Q6.5 37.35 6.5 38.35V53.5Q6.5 55.5 4.5 55.5H2.5Q.5 55.5 .5 53.5Z"/>
+<clipPath id="airCrop"><circle id="fanCrop"/></clipPath>
+<clipPath id="boardCrop"><use href="#edge"/></clipPath>
+<clipPath id="railCrop"><rect x="58.5" y=".5" width="6" height="55" rx="2"/></clipPath>
+</defs>
+<g stroke="currentColor" opacity=".44" stroke-width=".13" fill="none"><path d="M0 -1V-4M0 -2.7H23M42 -2.7H65M65 -1V-4"/><path d="M-1 0H-4M-2.7 0V5"/></g>
+<text class="outer" x="32.5" y="-2.8">65 mm　·　GPIO</text>
+<text class="outer" x="-6.2" y=".2">原点</text>
+<rect width="85" height="56" rx="3" fill="#357958" stroke="#225842" stroke-width=".27"/>
+<g fill="#d3e5d8" font-size="2"><path d="M67 4V52M68 6V36M69 7V35" fill="none" stroke="#4d906a" stroke-width=".4"/><rect x="6.7" y="49.6" width="9" height="7.6" class="lid" rx=".6"/><rect x="22" y="50.4" width="7.5" height="6.8" class="lid" rx=".45"/><rect x="35.4" y="50.4" width="7.5" height="6.8" class="lid" rx=".45"/></g>
+<text x="11.2" y="59" class="outer">USB-C</text>
+<g id="ports"></g>
+<path d="M.7 46L7 39.7V6.5H58L64.2 10V34Q64.2 37.5 61 37.5H46.4L38 46H.7Z" fill="#b6c5cd" stroke="#607685" stroke-width=".2"/>
+<path d="M7 6.6H27.4V46H7Z" fill="url(#vanes)"/>
+<rect x="27.2" y="7.4" width="30" height="30" rx="1.3" fill="url(#metal)" stroke="#748d9c" stroke-width=".22"/>
+<g id="blower"></g>
+<g id="underPins"></g>
+<g id="pcb">
+<use href="#edge" fill="url(#core)" stroke="#084440" stroke-width=".22"/>
+<g id="traces" stroke="#43978b" stroke-width=".17" opacity=".54" fill="none"></g>
+<g id="pins"></g>
+<g id="parts"></g>
+<g fill="#f6ffff">
+<text x="42.5" y="46.9" style="font-size:3.1px;letter-spacing:.18px">MAG4</text>
+<text x="42.5" y="51.1" style="font-size:1.65px;letter-spacing:.08px">R1B　/　REV A</text>
+<path d="M31 43.1H54M31 54H54" stroke="#8bc5b8" stroke-width=".13"/>
+</g>
+</g>
+<use href="#edge" id="rim" fill="none" stroke="#0d4b42" stroke-width=".15"/>
+<g id="holes"></g>
+<g id="rails">
+<g fill="url(#rail)" stroke="#69808e" stroke-width=".22"><use href="#ear"/><rect x="58.5" y=".5" width="6" height="55" rx="2"/></g>
+<g id="bolts"></g>
+<text x="3.5" y="23" fill="#354f5d">A</text><text x="61.5" y="23" fill="#354f5d">B</text>
+<circle id="maskB" clip-path="url(#railCrop)" fill="url(#blocked)"/>
+</g>
+<g id="vents" clip-path="url(#airCrop)" opacity=".74" fill="#9babb6" stroke="#ccdde2" stroke-width=".12"><path d="M8.5 0H76.5V12H8.5Z M8.5 14.7H76.5V19H8.5Z M8.5 21.7H76.5V26H8.5Z M8.5 28.7H76.5V33H8.5Z M8.5 35.7H76.5V40H8.5Z M8.5 42.7H76.5V56H8.5Z"/></g>
+<circle id="maskA" clip-path="url(#boardCrop)" fill="url(#blocked)"/>
+<circle id="inlet" fill="none" stroke="#eeae50" stroke-width=".42" stroke-dasharray=".85 .46"/>
+</svg>
+<section id="fitForm" aria-label="散热器尺寸，单位毫米">
+<div class="flex"><span id="source">官方参考 · mm</span><button type="button" id="reset">复位</button></div>
+<div class="fields">
+<label>进风中心 X<input id="cx" type="number" inputmode="decimal" min="0" max="85" step="0.1" value="42"></label>
+<label>进风中心 Y<input id="cy" type="number" inputmode="decimal" min="0" max="56" step="0.1" value="21.9"></label>
+<label>进风口直径<input id="diam" type="number" inputmode="decimal" min="3" max="56" step="0.1" value="21.2"></label>
+<label>覆盖区高度<input id="height" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="15"></label>
+</div>
+<p class="note">从 Pi 左上角向右量 X、向下量 Y。高度从 Pi 元件面量到板下壳体最高点。</p>
+</section>
+</div>
+<div class="readout" aria-live="polite">
+<div><div class="note">板下余量</div><div class="val" id="vertical"></div></div>
+<div><div class="note">进风口最小边距</div><div class="val" id="horizontal"></div></div>
+<div id="outcome"><span id="verdict"></span><div class="note" id="reason"></div></div>
+</div>
+<p class="note" id="caption">按 16 mm 板间距初筛。虚线圆为进风口，背景散热器为官方示意。还需核对支柱、风扇接线、侧出风和封舱温升。</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const main = document.querySelector('main');
+const fields = [...document.querySelectorAll('input')];
+const modes = [...document.querySelectorAll('[data-layer]')];
+const emit = (id, body) => $(id).insertAdjacentHTML('beforeend', body);
+const rect = (x,y,w,h,fill,r=.16) =>
+  '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
+const dot = (x,y,r,fill) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+const label = (x,y,v,fill='#ecffff',sz=2) =>
+  '<text x="'+x+'" y="'+y+'" fill="'+fill+'" style="font-size:'+sz+'px">'+v+'</text>';
+const place = (id,x,y,scale=1) => '<use href="#'+id+'" transform="translate('+x+' '+y+') scale('+scale+')"/>';
+const dark='#182e38', tin='#dce6e9', brass='#dcb76c';
+for (const [x, y, w, h, name] of [[70.5,2,17.5,14,'USB'],[70.5,19.8,17.5,14,'USB'],[66.5,37.9,21.5,16,'LAN']]){
+  emit('ports',rect(x,y,w,h,'url(#metal)',.5)+rect(x+w-1.1,y+.35,.65,h-.7,'#718b99')+
+    label(x+w/2-.6,y+h/2,name,'#355060',2.2));
+  for(const dy of [1.6,h-2.5]) emit('ports',rect(x+w-6,y+dy,3.4,.85,'#637b86'));
+}
+emit('underPins',rect(7,.95,51,5.09,dark));
+for(let i=0;i<40;i++){
+  const x=8.37+2.54*Math.floor(i/2),y=i%2?2.23:4.77;
+  let ring = i>=34 && i<39?'#ffb450':'#d7bb77';
+  emit('pins',(i===0?rect(x-.86,y-.86,1.72,1.72,'#fff1b0',0):dot(x,y,.84,ring))+dot(x,y,.50,dark));
+  emit('underPins',rect(x-.34,y-.34,.68,.68,brass,.02));
+}
+emit('pins',label(6.1,4.76,'1',tin,1.55)+label(58.8,2.32,'40',tin,1.36));
+for (const [x,y] of [[3.5,3.5],[61.5,3.5],[3.5,52.5],[61.5,52.5]]) {
+  emit('holes',dot(x,y,1.9,brass)+dot(x,y,1.36,'#1c3942'));
+  emit('bolts',place('screw',x,y));
+}
+for(const x of [11,61.5]) for(const y of [13.35,34.35])
+  emit('bolts',dot(x,y,1.95,'#748b96')+dot(x,y,1.15,'#3b5461')+dot(x,y,.88,tin));
+const rows=[11.2,20.3,29.4,38.5,46.05], names=['前','后','左','右','电源'];
+for (let i=0; i<5; i++){
+  const y=rows[i],pwr=(i===4),dy=pwr?1.2:.6;
+  let parts=rect(.6,y-dy-1.5,4.5,2*dy+3,'#f8f8f6',.32)+rect(.97,y-dy-.77,2.3,2*dy+1.54,'#dce2e3');
+  parts+='<text x="-7.3" y="'+y+'" class="outer" style="font-size:2.2px">'+names[i]+'</text>';
+  for(const s of [-1,1]){
+    parts+=rect(-4.7,y+s*dy-.32,7.45,.64,s<0?'#d35a41':'#576f85',.24)+dot(4.2,y+s*dy,.29,s<0?'#ce593a':dark);
+  }
+  if(pwr) parts+=dot(4.2,y,.25,'#acbab7');
+  if(!pwr){
+    const gpio=[19,16,26,20][i],a=23.4+i*.68;
+    emit('traces','<path d="M'+(51.55+2.54*(i>1))+' 5.6 L'+(50.8+i*.2)+' '+(6+i*.34)+' H'+(a+1.1)+' L'+a+' '+(7.1+i*.34)+' V'+y+' H14 M5 '+(y-dy)+' H9 V'+(y+.3)+' H14"/>');
+    parts+=rect(6.38,y-1.75,1.75,3.5,tin)+rect(6.38,y-1.36,1.75,2.72,dark)+rect(6.45,y-1.05,1.6,.32,tin);
+    parts+=rect(9.05,y-1.94,3.06,2.5,tin)+rect(9.68,y-2.39,1.8,3.03,dark);
+    parts+=rect(9.15,y+1.5,2.1,.85,tin)+rect(9.5,y+1.5,1.4,.85,dark);
+    for(const s of [-1,1])parts+=rect(13.4,y+s*.635-.27,7,.54,tin);
+    parts+=rect(14.6,y-1.35,4.6,2.7,dark)+dot(18.64,y+.78,.22,tin);
+    for (const off of [-1.5,.635]) parts+=rect(21.9,y+off-.37,1.9,.74,tin)+rect(22.29,y+off-.37,1.1,.74,'#514842');
+    parts+=label(16.9,y+2.91,'GPIO '+gpio,tin,1.75)+label(3,y+3.15,'J'+(i+2),tin,1.53);
+  }else{
+    parts+=rect(7.02,y-1.45,5.45,2.63,tin)+rect(7.7,y-1.45,4,2.63,dark)+rect(11,y-1.4,.4,2.53,tin);
+    for(const [x,w,length,color] of [[17.25,2.76,4.45,dark],[22,2.5,3.28,'#b19a7d'],[25.55,1.3,2.05,'#b19a7d']])
+      parts+=rect(x-w/2,48.9-length/2-.48,w,length+.96,tin)+rect(x-w/2,48.9-length/2,w,length,color);
+    parts+=label(10,50.2,'J6  ·  6S',tin,1.76);
+  }
+  emit('parts',parts);
+}
+let fan=dot(0,0,10.6,'#213843')+dot(0,0,9.85,'#0c202c');
+for(let a=0;a<360;a+=40)
+  fan+='<path transform="rotate('+a+')" d="M-1.2 -2.8 Q-1 -6.3 3 -9.2 Q5.9 -8.1 6.8 -6.7 Q2.6 -6.2 .8 -2.4Z" fill="#647987"/>';
+fan+=dot(0,0,3.6,'#364e5e')+dot(0,0,2.92,'#263d49')+label(0,0,'FAN','#e2edf1',1.55);
+emit('blower',fan);
+function clearance(x,y,d,z,mounted) {
+  const radius=d/2;
+  const gaps=[['开口左边',x-radius-26.5],['开口上边',y-radius-8],['开口下边',40.5-y-radius],
+    [mounted?'B 转接片':'右侧接口预留区',(mounted?58.5:65)-x-radius]];
+  gaps.sort((a,b)=>a[1]-b[1]);
+  return {gap:16-z,side:gaps[0][0],margin:gaps[0][1]};
+}
+function ventFraction(y,r) {
+  // Integrate the disk within the M1 slots. Only valid inside the opening.
+  const segment=z=>{
+    const a=Math.max(-1,Math.min(1,(z-y)/r));
+    return Math.asin(a)+a*Math.sqrt(Math.max(0,1-a*a));
+  };
+  return [12,19,26,33,40].reduce((sum,z)=>sum+segment(z+2.7)-segment(z),0)/Math.PI;
+}
+function refresh(){
+  const [x,y,d,h]=fields.map(el=>el.valueAsNumber);
+  const preset=fields.every(el=>el.valueAsNumber===Number(el.defaultValue));
+  const valid=fields.every(el=>el.value!==''&&el.validity.valid&&Number.isFinite(el.valueAsNumber));
+  const dims=valid && x>=d/2 && x+d/2<=85 && y>=d/2 && y+d/2<=56;
+  $('source').textContent=preset?'官方参考 · mm':'自填尺寸 · mm';
+  for(const id of ['inlet','maskA','maskB','blower','vents']) $(id).style.visibility=dims?'visible':'hidden';
+  const number=(id,n,limit)=>{
+    $(id).innerHTML=dims?n.toFixed(1)+' <small>mm</small>':'—';
+    $(id).className='val'+(dims&&n<limit?' warn':'');
+  };
+  const {gap,side,margin}=clearance(x,y,d,h,main.dataset.view==='mounted');
+  number('vertical',gap,1);
+  number('horizontal',margin,1);
+  let title='请复核输入',why='进风圆须落在主板范围内，尺寸保留一位小数。';
+  if(dims){
+    for (const id of ['inlet','maskA','maskB','fanCrop']){
+      const c=$(id);
+      c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',d/2);
+    }
+    $('blower').setAttribute('transform','translate('+x+' '+y+') scale('+d/21.2+')');
+    $('inlet').setAttribute('stroke',margin<1?'#fa6246':'#ffe29a');
+    if(gap<1 || margin<1){
+      title=margin<0?'进风口超出预留区':'实测余量不足';
+      why=[gap<1?'板底净空不足 1 mm':'',margin<1?'检查'+side:''].filter(Boolean).join('，')+'。';
+    }else{
+      title='尺寸可进入试装';
+      why='进风口最靠近'+side+'。';
+    }
+  }
+  const showVents=main.dataset.view==='mounted' && dims && margin>=0;
+  $('caption').textContent=showVents ?
+    '按 R1B 标称位置，圆内灰色为叉臂遮挡，通风槽正投影约占 '+Math.round(ventFraction(y,d/2)*100)+'%。外侧还有实心侧壁，需保留侧向风道并做封舱热测。' :
+    '按 16 mm 板间距初筛。虚线圆为进风口，背景散热器为官方示意。还需核对支柱、风扇接线、侧出风和封舱温升。';
+  $('verdict').textContent=title;
+  $('verdict').className=dims&&gap>=1&&margin>=1?'good':'warn';
+  $('reason').textContent=why;
+}
+for(const b of modes) b.addEventListener('click',()=>{
+  main.dataset.view=b.dataset.layer;
+  for(const el of modes) el.setAttribute('aria-pressed',String(el===b));
+  refresh();
+});
+for(const el of fields)el.addEventListener('input',refresh);
+$('reset').addEventListener('click',()=>{for (const el of fields) el.value=el.defaultValue; refresh()});
+refresh();
+</script>
+</body>
+</html>

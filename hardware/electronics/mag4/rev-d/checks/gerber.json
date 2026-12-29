@@ -1,0 +1,138 @@
+{
+  "result": "PASS",
+  "method": "KiCad 10.0.8 X2 Gerber and Excellon parsed independently with Gerbonara. Shapely copper regions on each layer joined at plated holes. Compared connected pads against exported XML schematic, including no-connects. Measurements rounded to 0.001 mm.",
+  "revision": "D",
+  "gerber_sha256": "c5c7c5c0ca9d362a0b0d4683dd73fcda6d58cfae5fa1e356e4683494cbcae1d6",
+  "pcb_sha256": "e6d0a495899486abd073904b49b46ace51fa32642bf32230af720d982d75121d",
+  "same_outline_mount_and_header_holes_as_C": true,
+  "identical_power_net_tracks": true,
+  "retained_placements": 50,
+  "retained_track_segments": 202,
+  "track_segments": 293,
+  "electrical_pads": 158,
+  "connected_nets": 31,
+  "isolated_nc": 30,
+  "unassigned_copper_groups": 0,
+  "shorts": 0,
+  "opens": 0,
+  "thru_hole_connectors": 6,
+  "plated_hole_counts_mm": {
+    "1.2": 8,
+    "1.8": 2,
+    "0.32": 8,
+    "0.4": 4,
+    "0.3": 31,
+    "1.0": 40
+  },
+  "nonplated_hole_counts_mm": {
+    "2.7": 4
+  },
+  "u5_mask_web_mm": 0.15,
+  "u5_pad_count": 14,
+  "u5_per_edge_mask_expansion_mm": 0.05,
+  "u5_paste": "1:1",
+  "smt_footprints": 42,
+  "paste_areas": 108,
+  "smt_bom_lines": 16,
+  "clearances_mm": {
+    "different_nets": [
+      0.21466,
+      "F",
+      "unconnected-(U5-RESV-Pad10)",
+      "/PI_GND"
+    ],
+    "logic_vs_power_excluding_nc": [
+      0.8,
+      "B",
+      "/PGND",
+      "/PI_GND"
+    ],
+    "imu_and_pi_supply_vs_power": [
+      0.8,
+      "B",
+      "/PGND",
+      "/PI_GND"
+    ]
+  },
+  "u5": {
+    "1": "/IMU_MISO",
+    "2": "unconnected-(U5-RESV-Pad2)",
+    "3": "unconnected-(U5-RESV-Pad3)",
+    "4": "/IMU_INT1",
+    "5": "/PI_3V3",
+    "6": "/PI_GND",
+    "7": "/PI_GND",
+    "8": "/PI_3V3",
+    "9": "/PI_GND",
+    "10": "unconnected-(U5-RESV-Pad10)",
+    "11": "unconnected-(U5-RESV-Pad11)",
+    "12": "/IMU_CS_N",
+    "13": "/IMU_SCLK",
+    "14": "/IMU_MOSI"
+  },
+  "gpio": {
+    "1": "/PI_3V3",
+    "6": "/PI_GND",
+    "9": "/PI_GND",
+    "11": "/IMU_INT1",
+    "19": "/IMU_MOSI",
+    "20": "/PI_GND",
+    "21": "/IMU_MISO",
+    "23": "/SPI0_SCLK",
+    "24": "/IMU_CS_N",
+    "35": "/PWM_F",
+    "36": "/PWM_B",
+    "37": "/PWM_L",
+    "38": "/PWM_R",
+    "39": "/PI_GND"
+  },
+  "bus_pin_groups": {
+    "IMU_MOSI": [
+      "J1.19",
+      "U5.14"
+    ],
+    "IMU_MISO": [
+      "J1.21",
+      "U5.1"
+    ],
+    "SPI0_SCLK": [
+      "J1.23",
+      "R18.1"
+    ],
+    "IMU_SCLK": [
+      "R18.2",
+      "U5.13"
+    ],
+    "IMU_CS_N": [
+      "J1.24",
+      "R17.2",
+      "U5.12"
+    ],
+    "IMU_INT1": [
+      "J1.11",
+      "U5.4"
+    ],
+    "PI_3V3": [
+      "C3.1",
+      "C4.1",
+      "C5.1",
+      "J1.1",
+      "R17.1",
+      "U5.5",
+      "U5.8"
+    ]
+  },
+  "trace_length_excl_pads_vias_mm": {
+    "IMU_MOSI": 71.634,
+    "IMU_MISO": 76.337,
+    "SPI0_SCLK": 15.424,
+    "IMU_SCLK": 57.137,
+    "IMU_CS_N": 77.401,
+    "IMU_INT1": 65.991
+  },
+  "PI_GND_pour_per_layer": {
+    "F.Cu": 1,
+    "B.Cu": 1
+  },
+  "tented_vias_outside_mask_and_paste": 43
+}

@@ -1,0 +1,323 @@
+{
+  "placement_zone_on_continuous_fr4": true,
+  "gap_to_fan_cutout_mm": 2.5,
+  "gap_to_outer_edge_mm": 3.0,
+  "model": "Mag4-C.step",
+  "units": "mm",
+  "datum": "R1B vehicle +X forward, +Y control board side, +Z towards top deck",
+  "kicad_to_vehicle": "For top-side parts (u,v) in PCB editor mm, (X,Y,Z) = (u-142.5, 45.8+h, v+177). h is height above top surface.",
+  "rev_b_step_sha256": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+  "rev_c_step_sha256": "d6b6e0e85423c53005d81c6ab5e5f769edda26084594baface6316d74a589d68",
+  "retained_leaves": 116,
+  "rev_c_leaf_count": 120,
+  "pcb_outline_size_mm": [
+    90,
+    56,
+    1
+  ],
+  "datum_check": "All original KiCad footprint positions, rotations and layers match Rev B. U5 and C3 to C5 were compared with the Rev C KiCad PCB and the local STEP models.",
+  "sensor_note": "Apply vehicle_from_sensor to raw acceleration and angular rate in sensor coordinates. The nominal package center is not a calibrated inertial center.",
+  "gauge_limits": "Top-side XZ 10 x 10 and maximum installed height 1.2. Validation distances are to this conservative box. The active cooler lies on the other side of the PCB.",
+  "sizing_notes": "The FR4 body is inherited and omits small vias. XZ extents of the capacitors include their solder pads. Size estimates are nominal unless noted.",
+  "added_parts_orientation": "Pin 1 is marked on the top of U5 with a white dot. Nominal sensor +X is vehicle +X, +Y is vehicle -Z, +Z is vehicle +Y.",
+  "package_land_dimensions_mm": {
+    "capacitors": [
+      0.9,
+      0.95
+    ],
+    "pitch_0603": 1.55
+  },
+  "electrical_detail": "STEP omits tracks and vias. Use Gerber and KiCad files for manufacture.",
+  "retained_leaf_volume_bbox_and_color_check": "pass",
+  "added_parts": {
+    "C3": {
+      "board_xy_mm": [
+        145.4,
+        118.75
+      ],
+      "vehicle_seating_xyz_mm": [
+        2.9,
+        45.8,
+        295.75
+      ],
+      "package_drawing_rotation_deg": 0,
+      "installed_height_mm": 0.9,
+      "nominal_size_xz_mm": [
+        1.6,
+        0.8
+      ],
+      "step_bbox_mm": [
+        1.675,
+        45.8,
+        295.275,
+        4.125,
+        46.7,
+        296.225
+      ],
+      "nearest_new_component": {
+        "part": "U5",
+        "gap_mm": 0.67766
+      }
+    },
+    "C4": {
+      "board_xy_mm": [
+        145.4,
+        120.4
+      ],
+      "vehicle_seating_xyz_mm": [
+        2.9,
+        45.8,
+        297.4
+      ],
+      "package_drawing_rotation_deg": 0,
+      "installed_height_mm": 0.9,
+      "nominal_size_xz_mm": [
+        1.6,
+        0.8
+      ],
+      "step_bbox_mm": [
+        1.675,
+        45.8,
+        296.925,
+        4.125,
+        46.7,
+        297.875
+      ],
+      "nearest_new_component": {
+        "part": "C5",
+        "gap_mm": 0.675
+      }
+    },
+    "C5": {
+      "board_xy_mm": [
+        142.275,
+        120.8
+      ],
+      "vehicle_seating_xyz_mm": [
+        -0.225,
+        45.8,
+        297.8
+      ],
+      "package_drawing_rotation_deg": 0,
+      "installed_height_mm": 0.9,
+      "nominal_size_xz_mm": [
+        1.6,
+        0.8
+      ],
+      "step_bbox_mm": [
+        -1.45,
+        45.8,
+        297.325,
+        1.0,
+        46.7,
+        298.275
+      ],
+      "nearest_new_component": {
+        "part": "C4",
+        "gap_mm": 0.675
+      }
+    },
+    "U5": {
+      "board_xy_mm": [
+        142,
+        118
+      ],
+      "vehicle_seating_xyz_mm": [
+        -0.5,
+        45.8,
+        295.0
+      ],
+      "package_drawing_rotation_deg": 0,
+      "installed_height_mm": 1.01,
+      "nominal_size_xz_mm": [
+        3.0,
+        2.5
+      ],
+      "vehicle_package_center_estimate_mm": [
+        -0.5,
+        46.355,
+        295.0
+      ],
+      "pin1_marker_xz_mm": [
+        -1.61,
+        294.08
+      ],
+      "vehicle_from_sensor": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "step_bbox_mm": [
+        -2.0,
+        45.8,
+        293.75,
+        1.0,
+        46.81,
+        296.25
+      ],
+      "nearest_new_component": {
+        "part": "C3",
+        "gap_mm": 0.67766
+      }
+    }
+  },
+  "body_reference": "TDK DS-000347 Rev 1.8 pp.54-56. +0.10 solder assumption under U5. Passive shapes schematic.",
+  "pcb_bbox_mm": [
+    -67.5,
+    44.8,
+    247.0,
+    22.5,
+    45.8,
+    303.0
+  ],
+  "assembly_bbox_incl_sample_leads_mm": [
+    -85.65,
+    8.8,
+    247.0,
+    22.5,
+    59.8,
+    303.0
+  ],
+  "vehicle_mount": "Replace the standalone 03 to 06 groups with vehicle mounts and wire paths when using the direct layout.",
+  "scope": "Clearance check for additions only. Material, solder and placement tolerances beyond the gauge were not evaluated. No physical test.",
+  "placement_envelope_bbox_mm": [
+    -5.5,
+    45.8,
+    290.0,
+    4.5,
+    47.0,
+    300.0
+  ],
+  "validation": {
+    "standalone_nearby": [
+      {
+        "part": "C2 100n / 100V X7R",
+        "gap_mm": 10.725
+      },
+      {
+        "part": "B  front  1.2 mm SS / CSK on alternate faces",
+        "gap_mm": 11.52779
+      },
+      {
+        "part": "W4 insulation L2",
+        "gap_mm": 12.05
+      },
+      {
+        "part": "P4 M2.5 spacer L16",
+        "gap_mm": 12.19108
+      },
+      {
+        "part": "P4 CSK M2.5 x 8",
+        "gap_mm": 12.31351
+      },
+      {
+        "part": "C1 4.7u / 50V X7R",
+        "gap_mm": 13.65
+      },
+      {
+        "part": "R4 1k",
+        "gap_mm": 13.77765
+      },
+      {
+        "part": "R8 10k",
+        "gap_mm": 14.46001
+      }
+    ],
+    "R1B-direct.step": {
+      "sha256": "0d25707e36c96efb984b99e858dc01727eafb0df76a7e6328d92a9aa4ef61750",
+      "nearby": [
+        {
+          "part": "Active Cooler",
+          "gap_mm": 2.0
+        },
+        {
+          "part": "R02",
+          "gap_mm": 2.0
+        },
+        {
+          "part": "Edge rail upper",
+          "gap_mm": 3.54683
+        },
+        {
+          "part": "MF-022 / 15 mm integral rim",
+          "gap_mm": 8.05
+        },
+        {
+          "part": "Pi edge ports",
+          "gap_mm": 9.5
+        },
+        {
+          "part": "B39 / C2 100n / 100V X7R",
+          "gap_mm": 10.725
+        },
+        {
+          "part": "P4 / bolt M2.5x30",
+          "gap_mm": 13.25
+        },
+        {
+          "part": "B38 / C1 4.7u / 50V X7R",
+          "gap_mm": 13.65
+        }
+      ]
+    },
+    "R1B-xIMU3.step": {
+      "sha256": "31cbfba68f59febd3afb10db7811f355fa96926c03c23f2bd34a7db67ead5940",
+      "nearby": [
+        {
+          "part": "Active Cooler",
+          "gap_mm": 2.0
+        },
+        {
+          "part": "R02",
+          "gap_mm": 2.0
+        },
+        {
+          "part": "Edge rail upper",
+          "gap_mm": 3.54683
+        },
+        {
+          "part": "XI-01 bridge",
+          "gap_mm": 8.0
+        },
+        {
+          "part": "MF-022 / 15 mm integral rim",
+          "gap_mm": 8.05
+        },
+        {
+          "part": "Pi edge ports",
+          "gap_mm": 9.5
+        },
+        {
+          "part": "B39 / C2 100n / 100V X7R",
+          "gap_mm": 10.725
+        },
+        {
+          "part": "x-IMU3 housing GAUGE",
+          "gap_mm": 12.56971
+        }
+      ]
+    }
+  },
+  "original_footprint_count": 46,
+  "u5_step_to_pcb": {
+    "pads_checked": 14,
+    "pitch_mm": 0.5,
+    "pin_1_xy_mm": [
+      -1.1625,
+      -0.75
+    ],
+    "center_and_size_match": true
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "units": "mm",
+  "source_sha256": {
+    "source/Mag4-D-KiCad.zip": "e85cd62ea48d5812f662be19bea683160d88d27a66d90ab94042e2ab07b18861",
+    "Mag4-D-Gerber.zip": "c5c7c5c0ca9d362a0b0d4683dd73fcda6d58cfae5fa1e356e4683494cbcae1d6"
+  },
+  "scope": "Geometric projection only. The original Gerber geometry was parsed with Gerbonara and Shapely, linked at plated holes and compared with a fresh XML netlist from the released KiCad source. The reconstructed gerber.json matched the published check.",
+  "U5_pkg_body": "For each family, minimum in-plane gap between the nominal 3 x 2.5 mm U5 package rectangle and copper on either face. Includes projection onto back copper.",
+  "spi_and_int": "Minimum same-layer gap to routed SPI or INT1 copper. For each gap, fields are distance, side, target, nearest copper. Families /VMAG and /LED_ also include VIN_FUSED and PWM_ respectively.",
+  "track": "Lengths of routed segment centerlines, excluding pads and vias. Opposite coverage = centerline intersection with opposite copper. No field solver, timing result or current-path claim. Ground pours include via barrels before subtracting drills.",
+  "copper": "Straight distances between pad centers. Not routed distances or copper-edge clearances.",
+  "clock_xy_kicad_mm": {
+    "top_SCLK": [
+      [
+        136.31,
+        74.77
+      ],
+      [
+        136.31,
+        75.49
+      ],
+      [
+        135.76,
+        76.04
+      ],
+      [
+        123.52,
+        76.04
+      ],
+      [
+        122.925,
+        76.635
+      ],
+      [
+        122.925,
+        77.48
+      ]
+    ],
+    "bottom_CS_partial": [
+      [
+        136.31,
+        72.23
+      ],
+      [
+        137.58,
+        73.5
+      ],
+      [
+        137.58,
+        75.48
+      ],
+      [
+        137.02,
+        76.04
+      ],
+      [
+        123.46,
+        76.04
+      ],
+      [
+        122.9,
+        76.6
+      ],
+      [
+        122.9,
+        107.2
+      ]
+    ],
+    "common_horizontal_run": 12.24
+  },
+  "measurements": {
+    "U5_pkg_body": {
+      "/SW_": [
+        31.42394,
+        "F",
+        "U5",
+        "/SW_R"
+      ],
+      "/VMAG": [
+        13.6,
+        "F",
+        "U5",
+        "/VMAG"
+      ],
+      "/PGND": [
+        12.5,
+        "B",
+        "U5",
+        "/PGND"
+      ],
+      "/LED_": [
+        17.97324,
+        "F",
+        "U5",
+        "/PWM_R"
+      ],
+      "/GATE_": [
+        26.83116,
+        "F",
+        "U5",
+        "/COL_R"
+      ]
+    },
+    "spi_and_int": {
+      "/SW_": [
+        8.30079,
+        "F",
+        "/IMU_INT1",
+        "/SW_R"
+      ],
+      "/VMAG": [
+        1.42,
+        "F",
+        "/IMU_INT1",
+        "/VMAG"
+      ],
+      "/PGND": [
+        1.755,
+        "B",
+        "/IMU_INT1",
+        "/PGND"
+      ],
+      "/LED_": [
+        0.235,
+        "F",
+        "/SPI0_SCLK",
+        "/PWM_F"
+      ],
+      "/GATE_": [
+        3.43765,
+        "F",
+        "/IMU_INT1",
+        "/COL_R"
+      ]
+    },
+    "track": {
+      "/IMU_MOSI": {
+        "total": 71.6342,
+        "opposite_PI_GND": 51.3717,
+        "opposite_other": {
+          "/IMU_MISO": 7.347
+        },
+        "widths": [
+          0.21
+        ]
+      },
+      "/IMU_MISO": {
+        "total": 76.3374,
+        "opposite_PI_GND": 50.3252,
+        "opposite_other": {
+          "/IMU_INT1": 0.308,
+          "/IMU_MOSI": 7.347
+        },
+        "widths": [
+          0.21
+        ]
+      },
+      "/IMU_CS_N": {
+        "total": 77.4006,
+        "opposite_PI_GND": 52.568,
+        "opposite_other": {
+          "/SPI0_SCLK": 14.603
+        },
+        "widths": [
+          0.21
+        ]
+      },
+      "/IMU_SCLK": {
+        "total": 57.137,
+        "opposite_PI_GND": 49.0136,
+        "opposite_other": {},
+        "widths": [
+          0.22
+        ]
+      },
+      "/SPI0_SCLK": {
+        "total": 15.4243,
+        "opposite_PI_GND": 0.0,
+        "opposite_other": {
+          "/IMU_CS_N": 14.075
+        },
+        "widths": [
+          0.22
+        ]
+      },
+      "/IMU_INT1": {
+        "total": 65.9914,
+        "opposite_PI_GND": 58.8588,
+        "opposite_other": {
+          "/IMU_MISO": 0.278
+        },
+        "widths": [
+          0.22
+        ]
+      },
+      "/PI_3V3": {
+        "total": 88.307,
+        "opposite_PI_GND": 75.1534,
+        "opposite_other": {},
+        "widths": [
+          0.2,
+          0.25,
+          0.3
+        ]
+      },
+      "/SW_F": {
+        "total": 33.1523,
+        "opposite_PI_GND": 0.0,
+        "opposite_other": {
+          "/PGND": 3.866,
+          "/VMAG": 8.456
+        },
+        "widths": [
+          0.46
+        ]
+      },
+      "/SW_R": {
+        "total": 33.1523,
+        "opposite_PI_GND": 0.0,
+        "opposite_other": {
+          "/PGND": 5.351,
+          "/VMAG": 16.036
+        },
+        "widths": [
+          0.46
+        ]
+      },
+      "/VIN_FUSED": {
+        "total": 26.2321,
+        "opposite_PI_GND": 0.0,
+        "opposite_other": {
+          "/PGND": 1.485,
+          "/VMAG": 7.1
+        },
+        "widths": [
+          1.05
+        ]
+      }
+    },
+    "copper": {
+      "U5.5 to C5.1": 1.8875,
+      "U5.8 to C3.1": 1.4625,
+      "U5.8 to C4.1": 2.2049,
+      "J6.2 to D9.2": 23.3441,
+      "D9.1 to D10.1": 5.403,
+      "J2.2 to D1.2": 26.5637,
+      "D1.2 to Q1.3": 3.3049
+    }
+  }
+}

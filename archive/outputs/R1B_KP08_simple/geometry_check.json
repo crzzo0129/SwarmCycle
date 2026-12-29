@@ -1,0 +1,59 @@
+{
+  "items": 75,
+  "solids": 75,
+  "invalid": [],
+  "errors": [],
+  "overlaps": [],
+  "tolerance_mm3": 1e-06,
+  "positions": [
+    {
+      "travel_mm": 0,
+      "candidates": 2775,
+      "boolean_checks": 165,
+      "overlaps": 0,
+      "errors": 0
+    },
+    {
+      "travel_mm": -2,
+      "candidates": 1711,
+      "boolean_checks": 49,
+      "overlaps": 0,
+      "errors": 0
+    },
+    {
+      "travel_mm": 2,
+      "candidates": 1711,
+      "boolean_checks": 49,
+      "overlaps": 0,
+      "errors": 0
+    }
+  ],
+  "scope": "Both sides shifted outward by the signed travel. Belts only at zero. Pairs undergoing the same translation are evaluated once at zero.",
+  "ok": true,
+  "clearances_mm": {
+    "LP_KP08_cast / MF037_40T_L": {
+      "0": 3.0
+    },
+    "LP_slotted_bracket / MF037_40T_L": {
+      "-2": 2.0,
+      "0": 2.0,
+      "2": 2.0
+    },
+    "LP_inner_race / MF028_disk_L": {
+      "0": 2.5
+    },
+    "LP_slotted_bracket / MF028_disk_L": {
+      "-2": 5.5,
+      "0": 5.5,
+      "2": 5.5
+    },
+    "LP_slotted_bracket / MF038_belt_L": {
+      "0": 2.0
+    },
+    "LP_KP08_cast / LP_root_M4_0": {
+      "-2": 1.42,
+      "0": 3.42,
+      "2": 5.42
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Offline synthetic SPI and interrupt events only. No Raspberry Pi, physical IMU or real latency measurements.",
+  "sha256": "076b8519e92559d6b3c4b475a2782004c9ab47816aceddf41ff83c822773adc7",
+  "simulated_cases": {
+    "read-only": "pass",
+    "id-mismatch": "pass",
+    "busy": "pass",
+    "normal": "pass",
+    "bad-register": "pass",
+    "timeout": "pass",
+    "invalid-frame": "pass",
+    "sequence-gap": "pass",
+    "slow-irq": "pass",
+    "backlog": "pass"
+  }
+}

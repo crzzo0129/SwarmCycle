@@ -1,0 +1,36 @@
+{
+  "rev_b_file_count": 15,
+  "before_equals_after": true,
+  "rev_b_sha256_before_and_after": {
+    "BOM.csv": "7678d8088f4ce28423b63715814386ac3c8a2e8d64b0329b403760b0583b5d0a",
+    "Mag4-B-Assembly.png": "30cbeefb42ffec08af33cc8afeff3090fc15c1dceb8ef64ef484ddcfa9d362c9",
+    "Mag4-B-CPL.csv": "6cea31a412969156c77c8cde365bdf35ace3e81331eedd29010e212357d634ee",
+    "Mag4-B-fit.pdf": "74e38c7a877d12f025f961cb954e860867ae1ea366964d9736fc3c2aaa9f17b3",
+    "Mag4-B-Gerber.zip": "f2cfa2068260936220a57e2f3d72f0b97c8cd446142b7abd55bf439d3b73b3af",
+    "Mag4-B-GPIO-side.png": "89ed289abb0d4fa2478a5a9b1e372ca4756994671b1d3241c9fd74f4b40acdb4",
+    "Mag4-B-GPIO-views.html": "f395d1556a97490f4c3e0ca65d79df1353bd9c566bcd614036420058dbe47e34",
+    "Mag4-B-SMT-BOM.csv": "874ea9bf039e08e86c94491f2a41c2a53c7f023ef0ef9eb363f9a20e59c48741",
+    "Mag4-B-Views.zip": "da1aeea3b7ff7dd2a5975615db28c53b3f4f7f7c2e498663d5969c59161d8ea0",
+    "Mag4-B.epro": "c9fcd4111fa7b820a9f18dcce03c89f86bdf359df82fee613b6eadaaec436c8d",
+    "Mag4-B.step": "ff9210642985a92e401a06b69474f076950f88c6a75ec603ff51b001506b02f3",
+    "ordering.md": "7edf8581c993a190eac4ba2771d552e9545781281fc61ed7ed4d92fffe0cc229",
+    "README.md": "77c93550b95b6cf4e94c9d8fb8f4f5113dfec7a6467e219d6d9ac98940d77f56",
+    "options/Mag4-B-SMT-BOM-VOS618A-3T-trial.csv": "29aae1557f35e2b287758fc74d0a2cdf21eab2aedc109576e5a93ff4de2532c8",
+    "source/Mag4-B-KiCad.zip": "1d6f110e0c2f95b16ee6d24a74e3adfd999182bf057e807140d3652ed4d5ed34"
+  },
+  "reexport_from_kicad_zip": {
+    "all_10_plot_files_except_timestamps_identical": true,
+    "component_position_export_identical": true,
+    "schematic_pin_net_assignments_identical": true
+  },
+  "SMT": {
+    "all_rev_b_positions_and_rotations_retained": 36,
+    "additions": [
+      "U5",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "topside_components": 40
+  }
+}

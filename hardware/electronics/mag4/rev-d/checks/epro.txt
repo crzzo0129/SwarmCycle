@@ -1,0 +1,27 @@
+MAG4 Rev D   |   EasyEDA / JLCEDA Pro
+EPRO SHA-256     6cf8754c237aed17dd8aff16012c588f2010999ec1484291ed4830e78220f1c6
+KiCad PCB SHA-256     e6d0a495899486abd073904b49b46ace51fa32642bf32230af720d982d75121d
+
+EPRO internal object and connectivity checks passed. The Rev D archive has distinct schematic, PCB, device, footprint and symbol IDs from Rev C.
+Independent extraction checked the circuit graph, non-plated flags, mask flags, pad geometry, rotations, nets, tracks, vias and pour outlines.
+JLCEDA Pro native GUI, native DRC, pour refill and factory DFM have not been run.
+
+KiCad 10.0.8 imported the EPRO without import errors or warnings. A subsequent DRC of that converted copy is NOT clean.
+Both Rev C and Rev D imports lose non-plated attributes on all four mounting holes: 2.70 mm drill and 2.70 mm diameter interpreted as PTH. KiCad reports four annular ring errors. The converter also drops U5 mask expansion and generates library, silkscreen and pad warnings. Pad and hole checks on the original EPRO and on native Gerbers are independent of that conversion.
+Use the released Mag4-D-Gerber.zip, never the round-tripped board. If modifying the EPRO, re-pour and run DRC inside JLCEDA before plotting.
+
+new 158 pins 31 nets 30 NC 177 wires
+Project link, layers, mask, pads, coordinates and polarity OK
+Geometry OK Counter({'LINE': 293, 'PAD_NET': 162, 'STRING': 77, 'COMPONENT': 52, 'VIA': 43, 'NET': 31, 'POUR': 8})
+Pin-level KiCad SCH <> EPRO SCH <> EPRO PCB <> KiCad PCB all match: 158
+PI_GND ['C3.2', 'C4.2', 'C5.2', 'J1.20', 'J1.39', 'J1.6', 'J1.9', 'R5.2', 'R6.2', 'R7.2', 'R8.2', 'U1.2', 'U2.2', 'U3.2', 'U4.2', 'U5.6', 'U5.7', 'U5.9']
+PI_3V3 ['C3.1', 'C4.1', 'C5.1', 'J1.1', 'R17.1', 'U5.5', 'U5.8']
+IMU_MISO ['J1.21', 'U5.1']
+IMU_MOSI ['J1.19', 'U5.14']
+SPI0_SCLK ['J1.23', 'R18.1']
+IMU_SCLK ['R18.2', 'U5.13']
+IMU_CS_N ['J1.24', 'R17.2', 'U5.12']
+IMU_INT1 ['J1.11', 'U5.4']
+Mag4C KiCad re-import raw DRC Counter({('text_height', 'warning'): 74, ('lib_footprint_issues', 'warning'): 50, ('nonmirrored_text_on_back_layer', 'warning'): 20, ('annular_width', 'error'): 4, ('padstack', 'warning'): 4})
+Mag4D KiCad re-import raw DRC Counter({('text_height', 'warning'): 76, ('lib_footprint_issues', 'warning'): 52, ('nonmirrored_text_on_back_layer', 'warning'): 20, ('annular_width', 'error'): 4, ('padstack', 'warning'): 4})
+KiCad imported board successful: all pin/track/via coordinates and nets intact
